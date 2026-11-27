@@ -1,0 +1,38 @@
+{
+  "artifacts": {},
+  "constraint_violations": {
+    "mission.energy_wh": -30.46958835820903,
+    "mission.power_w": -379.48389170666786,
+    "mission.time_s": -45.94395625338808,
+    "static.cost_usd": -205.0,
+    "static.mass_kg": -1.04,
+    "static.supply_power_w": -582.0,
+    "static.thrust_to_weight": -0.4995270216298804
+  },
+  "diagnostics": {
+    "model": "Synthetic illustrative data and toy equations; not real UAV performance."
+  },
+  "failure_code": null,
+  "failure_message": null,
+  "metrics": {
+    "cost_usd": 295.0,
+    "energy_wh": 5.530411641790969,
+    "mass_kg": 0.9600000000000001,
+    "success": true,
+    "time_s": 134.05604374661192
+  },
+  "provenance": {
+    "backend": "mock-v1",
+    "candidate_id": "5a1a9c2f07e8be7c0cf9d48541f7b83d646929321214484acec6d60f1aa829b8",
+    "environment_id": "synthetic_course_v1",
+    "fidelity": "synthetic",
+    "inner_loop_settings": {},
+    "request_id": "f2439e9297719a7a10861ca1b07af69bd72c3883a962c35e1b5c24805393ff45",
+    "schema_version": "1.0",
+    "seed": 42,
+    "task_id": "racing",
+    "vehicle_model_version": "synthetic-fixture-v1"
+  },
+  "schema_version": "1.0",
+  "status": "ok"
+}

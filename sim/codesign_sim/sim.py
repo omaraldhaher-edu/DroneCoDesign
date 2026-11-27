@@ -13,12 +13,13 @@ from .track import Figure8, Reference
 
 class QuadSim:
     def __init__(self, design: DroneDesign | None = None, lap_time: float = 9.0,
-                 n_gates: int = 6, start=(0.0, -3.0, 0.1)):
+                 n_gates: int = 6, start=(0.0, -3.0, 0.1), model_xml: str | None = None,
+                 path: Figure8 | None = None, track=None):
         self.design = design or DroneDesign()
-        self.path = Figure8()
-        self.track = self.path.track(n_gates)
+        self.path = path if path is not None else Figure8()
+        self.track = track if track is not None else self.path.track(n_gates)
         self.model = mujoco.MjModel.from_xml_string(
-            build_mjcf(self.design, self.track, start_pos=start))
+            model_xml if model_xml is not None else build_mjcf(self.design, self.track, start_pos=start))
         self.data = mujoco.MjData(self.model)
         self.ctrl = QuadController(self.model, self.design)
         self.ref = Reference(self.path, start, lap_time=lap_time)

@@ -57,6 +57,7 @@ class QuadController:
         y_d = np.cross(z_d, x_c)
         y_d /= np.linalg.norm(y_d)
         R_d = np.column_stack([np.cross(y_d, z_d), y_d, z_d])
+        self._desired_attitude = R_d  # Exposed to the optional feedforward controller.
 
         thrust = self.mass * float(a_cmd @ R[:, 2])
         e_R = 0.5 * _vee(R_d.T @ R - R.T @ R_d)

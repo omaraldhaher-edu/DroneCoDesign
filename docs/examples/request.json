@@ -1,0 +1,50 @@
+{
+  "backend": "mock-v1",
+  "fidelity": "synthetic",
+  "inner_loop_settings": {},
+  "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "synthetic_course_v1",
+    "max_cost_usd": 500.0,
+    "max_mass_kg": 2.0,
+    "max_time_s": 180.0,
+    "min_thrust_to_weight": 1.2,
+    "path_length_m": 1000.0,
+    "payload_mass_kg": 0.05,
+    "task_id": "racing"
+  },
+  "schema_version": "1.0",
+  "seed": 42,
+  "vehicle": {
+    "arm_length_m": 0.13,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 40.0,
+    "battery_max_current_a": 75.0,
+    "components": {
+      "battery_id": "battery_4s",
+      "frame_id": "frame_small",
+      "propulsion_pair_id": "pair_eco"
+    },
+    "cost_breakdown_usd": {
+      "battery": 65.0,
+      "fixed_avionics": 40.0,
+      "four_motor_prop_esc_units": 140.0,
+      "frame": 50.0
+    },
+    "inertia_diagonal_kg_m2": [
+      0.0035910000000000004,
+      0.0035910000000000004,
+      0.006126000000000001
+    ],
+    "model_version": "synthetic-fixture-v1",
+    "nominal_voltage_v": 14.8,
+    "payload_mass_kg": 0.05,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 520.0,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9600000000000001,
+    "total_max_thrust_n": 16.0
+  }
+}

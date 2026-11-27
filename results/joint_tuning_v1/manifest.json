@@ -1,0 +1,127 @@
+{
+  "archive_provenance": {
+    "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T06:50:22.693508+00:00"
+  },
+  "backend_evaluations": 335,
+  "candidate_trials": 675,
+  "cells": 25,
+  "execution_provenance": null,
+  "execution_provenance_note": "Historical run did not record generating code fingerprint; archive-time fingerprint is not generating provenance",
+  "files": {
+    "catalog_sources.json": {
+      "bytes": 5127,
+      "sha256": "68b2332fdee2d539a31c9313acd12b339612c704422e514e70c2f8a73f98f00c"
+    },
+    "cells.csv": {
+      "bytes": 5269,
+      "sha256": "a3a9b06e6a7827ec1ac01df8ee07b042d8c71e28419fc887b0b9831d43a6869a"
+    },
+    "comparison.png": {
+      "bytes": 104343,
+      "sha256": "517c81534618a1f19eda6134ee2b0ee69f99211d5506c155788be01246497f5b"
+    },
+    "comparison.svg": {
+      "bytes": 80338,
+      "sha256": "15b28c8f0cd4b33b937ae79ce1bfd38a70a865865961d443df2ef98d30b23fed"
+    },
+    "payload_gap.png": {
+      "bytes": 329569,
+      "sha256": "e757dcee6207eccb06516422bc08d6b226b8aceb2e3bffe0722ff048ee904847"
+    },
+    "payload_gap.svg": {
+      "bytes": 210157,
+      "sha256": "1f2111538d3acd570ac1e42d3f93b8f4d5931258e455b85f2f7a4a0de7c7ef3d"
+    },
+    "previous_sweep.json": {
+      "bytes": 72814,
+      "sha256": "14eefbfa1e70e6ea0aa2152db8803cd1e668d7b02e83f67b317c60e7e30148a7"
+    },
+    "searches.jsonl.gz": {
+      "bytes": 10604,
+      "sha256": "420290afa73f7541dc001114cfacd424e4edef3827d73cd6fa226c800692abd1"
+    },
+    "sweep.json": {
+      "bytes": 56409,
+      "sha256": "3e9c4e7ee2ebb370c100bcfe4056d5e49044b6d981ff2e3084b3fd3f8cb6c713"
+    },
+    "trials.jsonl.gz": {
+      "bytes": 1219003,
+      "sha256": "4008c18fec32c48cf3ec8339c326ff22b5593dd1d3aeb0732799189105e7d900"
+    },
+    "winners/payload_0.3_gap_0.35/best_flight.json": {
+      "bytes": 137403,
+      "sha256": "9259677164224dddf0dd7c20b072948c1453ef3d53685c6ab05644aff0ebc060"
+    },
+    "winners/payload_0.3_gap_0.43/best_flight.json": {
+      "bytes": 105185,
+      "sha256": "bd94f85b7665b18eb5cd98bfec5b2b5ff3309baaeb03146c4b5617651c4a05c5"
+    },
+    "winners/payload_0.3_gap_0.5/best_flight.json": {
+      "bytes": 94075,
+      "sha256": "50f5eb5616084b99c6a3515e828626b35cd36adc3f32cfdd7838eeae082ee67e"
+    },
+    "winners/payload_0.3_gap_0.7/best_flight.json": {
+      "bytes": 93306,
+      "sha256": "ad8580b0e162915b4ef655e5ed69cb5f1a1dfa744f4f5f85716627d6c460079f"
+    },
+    "winners/payload_0.6_gap_0.35/best_flight.json": {
+      "bytes": 132977,
+      "sha256": "17bb8978a118be094d86041711fc0ffc210b5bdce7ddc13fd08972ba56c4c48c"
+    },
+    "winners/payload_0.6_gap_0.43/best_flight.json": {
+      "bytes": 109929,
+      "sha256": "5e0d13db01bc056be9cb528125a3c150bc5d8e38a7b371ceb50e552b87847db9"
+    },
+    "winners/payload_0.6_gap_0.5/best_flight.json": {
+      "bytes": 105437,
+      "sha256": "a410f6fd6bfa34cb0b5545232dde5b4516a8748e505c3a432fac19635f4fe3fc"
+    },
+    "winners/payload_0.6_gap_0.7/best_flight.json": {
+      "bytes": 95151,
+      "sha256": "128de7eb3bca1b3f25285d872af404e66e30f1b36a354103f0dfa3b10c241f4e"
+    },
+    "winners/payload_0.8_gap_0.35/best_flight.json": {
+      "bytes": 133032,
+      "sha256": "55e35a53077e256cbfdbfcf1be71cdc8677ff4ec753283c9843adc00b1cbe2d6"
+    },
+    "winners/payload_0.8_gap_0.43/best_flight.json": {
+      "bytes": 107428,
+      "sha256": "2845dd0d24976e23efd00bb59e9543d46ab4496991ab6713d4d069fe85072082"
+    },
+    "winners/payload_0.8_gap_0.5/best_flight.json": {
+      "bytes": 106274,
+      "sha256": "a20d5da52d90bddd65d226a546c00d037d04d71684d412580dd44d4192143a80"
+    },
+    "winners/payload_0.8_gap_0.7/best_flight.json": {
+      "bytes": 100654,
+      "sha256": "d94d7bb861e0a5967e1a12a1f595f31450b410e6f99193ad6bb7fe28d8aafce9"
+    },
+    "winners/payload_0_gap_0.35/best_flight.json": {
+      "bytes": 141545,
+      "sha256": "e3392fb47550f0aa69f5cf7a6cc71344c0c65fb0ad2d3ded730ca4bba74cc8d5"
+    },
+    "winners/payload_0_gap_0.43/best_flight.json": {
+      "bytes": 103225,
+      "sha256": "79649409e9d1f504fccf6bde926491ad4455d14f8701de29d1c2eadf8628729c"
+    },
+    "winners/payload_0_gap_0.5/best_flight.json": {
+      "bytes": 91699,
+      "sha256": "397ab03457218a17cb1e53be504f7c316468572263fa70d93213ff68c198e62a"
+    },
+    "winners/payload_0_gap_0.7/best_flight.json": {
+      "bytes": 89619,
+      "sha256": "6ac1b23558f8ba6009cd212db8f8c1a02b22220dc68d1ff21384e9f80339df7e"
+    }
+  },
+  "format": "task2drone-evidence-v1",
+  "physics_rollouts": 6048,
+  "replay_validation_rollouts": 16
+}

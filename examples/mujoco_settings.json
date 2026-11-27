@@ -1,0 +1,6 @@
+{
+  "lap_time_step_s": 0.5,
+  "max_lap_time_s": 8.0,
+  "max_wall_time_s": 90.0,
+  "min_lap_time_s": 4.0
+}

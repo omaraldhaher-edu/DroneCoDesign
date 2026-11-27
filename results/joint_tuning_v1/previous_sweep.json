@@ -1,0 +1,2320 @@
+{
+  "accounting_scope": "All completed cells; separate replay/render costs excluded",
+  "backend": "alan-mujoco-4.0.0-v3",
+  "backend_evaluations": 335,
+  "billing_complete": true,
+  "cache_policy": "Fresh independent evaluator/cache per cell; full enumeration; no cross-cell score reuse",
+  "catalog": {
+    "batteries": {
+      "tattu_1050_6s": {
+        "cost_usd": 33.99,
+        "energy_wh": 23.31,
+        "mass_kg": 0.18,
+        "max_current_a": 136.5,
+        "nominal_voltage_v": 22.2
+      },
+      "tattu_1300_6s": {
+        "cost_usd": 35.99,
+        "energy_wh": 28.86,
+        "mass_kg": 0.203,
+        "max_current_a": 208.0,
+        "nominal_voltage_v": 22.2
+      },
+      "tattu_2200_6s": {
+        "cost_usd": 45.99,
+        "energy_wh": 48.84,
+        "mass_kg": 0.346,
+        "max_current_a": 330.0,
+        "nominal_voltage_v": 22.2
+      }
+    },
+    "catalog_id": "emax-tattu-bench-v1",
+    "frames": {
+      "estimated_5in": {
+        "arm_length_m": 0.105,
+        "cost_usd": 45.0,
+        "mass_kg": 0.1
+      },
+      "estimated_6in": {
+        "arm_length_m": 0.12,
+        "cost_usd": 60.0,
+        "mass_kg": 0.14
+      },
+      "estimated_7in": {
+        "arm_length_m": 0.15,
+        "cost_usd": 80.0,
+        "mass_kg": 0.2
+      }
+    },
+    "propulsion_pairs": {
+      "emax_2207_1700_hq5543": {
+        "max_voltage_v": 22.2,
+        "min_voltage_v": 22.2,
+        "propeller_diameter_m": 0.1397,
+        "unit_cost_usd": 21.990000000000002,
+        "unit_mass_kg": 0.0514,
+        "unit_max_power_w": 616.7950340136053,
+        "unit_max_thrust_n": 15.069218607142856
+      },
+      "emax_2207_1900_dal5046": {
+        "max_voltage_v": 22.2,
+        "min_voltage_v": 22.2,
+        "propeller_diameter_m": 0.127,
+        "unit_cost_usd": 21.990000000000002,
+        "unit_mass_kg": 0.05159999999999999,
+        "unit_max_power_w": 699.4938095238094,
+        "unit_max_thrust_n": 15.373647265873014
+      },
+      "emax_2807_1300_hq743": {
+        "max_voltage_v": 22.2,
+        "min_voltage_v": 22.2,
+        "propeller_diameter_m": 0.1778,
+        "unit_cost_usd": 29.49,
+        "unit_mass_kg": 0.06960000000000001,
+        "unit_max_power_w": 882.1202721088434,
+        "unit_max_thrust_n": 20.092291476190475
+      }
+    },
+    "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+  },
+  "cells": [
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.3",
+      "failure_counts": {
+        "GATE_CLEARANCE": 20,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "GATE_CLEARANCE"
+        ],
+        "feasible": false,
+        "mass_kg": 0.6294,
+        "thrust_to_weight": 9.962985300041,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.3,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 20,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.5796920018375336,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.7724,
+        "thrust_to_weight": 8.118465753295967,
+        "time_s": 12.015920943635757
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.35",
+      "failure_counts": {
+        "GATE_CLEARANCE": 17,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 3,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.4773651606861332,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.6294,
+        "thrust_to_weight": 9.962985300041,
+        "time_s": 12.017142543140311
+      },
+      "gap_to_second_s": 0.0012215995045536943,
+      "gap_width_m": 0.35,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 3,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 18,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 17,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.499771401489548,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.7724,
+        "thrust_to_weight": 8.118465753295967,
+        "time_s": 10.020491022109532
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.43",
+      "failure_counts": {
+        "GATE_CLEARANCE": 8,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 12,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.4114215365529759,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.6294,
+        "thrust_to_weight": 9.962985300041,
+        "time_s": 10.022316606730854
+      },
+      "gap_to_second_s": 1.4504054384190113e-06,
+      "gap_width_m": 0.43,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 12,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 72,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 8,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.43987716561468626,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.7724,
+        "thrust_to_weight": 8.118465753295967,
+        "time_s": 8.03242675222429
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.5",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 20,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.3583987622489605,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.6294,
+        "thrust_to_weight": 9.962985300041,
+        "time_s": 8.035087172640168
+      },
+      "gap_to_second_s": 1.833657792715826e-06,
+      "gap_width_m": 0.5,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 11,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 120,
+      "positive_constraint_counts": {
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.43987716561468626,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.7724,
+        "thrust_to_weight": 8.118465753295967,
+        "time_s": 8.03242675222429
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.7",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 20,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.3583987622489605,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.6294,
+        "thrust_to_weight": 9.962985300041,
+        "time_s": 8.035087172640168
+      },
+      "gap_to_second_s": 1.833657792715826e-06,
+      "gap_width_m": 0.7,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        }
+      ],
+      "near_optimal_count": 20,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 120,
+      "positive_constraint_counts": {
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.3",
+      "failure_counts": {
+        "GATE_CLEARANCE": 20,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "GATE_CLEARANCE"
+        ],
+        "feasible": false,
+        "mass_kg": 0.9294,
+        "thrust_to_weight": 6.747044273559076,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.3,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.3,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 20,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.7022043600985716,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.9294,
+        "thrust_to_weight": 6.747044273559076,
+        "time_s": 12.015122366723364
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.35",
+      "failure_counts": {
+        "GATE_CLEARANCE": 17,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 3,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.7022043600985716,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.9294,
+        "thrust_to_weight": 6.747044273559076,
+        "time_s": 12.015122366723364
+      },
+      "gap_to_second_s": 9.85822455561447e-05,
+      "gap_width_m": 0.35,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 2,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.3,
+      "physics_rollouts": 18,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 17,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.6754515021745526,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.0715999999999999,
+        "thrust_to_weight": 5.7358441696947535,
+        "time_s": 10.018505357892515
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.43",
+      "failure_counts": {
+        "GATE_CLEARANCE": 8,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 12,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.6139830003518628,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.9294,
+        "thrust_to_weight": 6.747044273559076,
+        "time_s": 10.019281036230389
+      },
+      "gap_to_second_s": 4.4140126220781895e-07,
+      "gap_width_m": 0.43,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 12,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.3,
+      "physics_rollouts": 72,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 8,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.6016536421830462,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.0715999999999999,
+        "thrust_to_weight": 5.7358441696947535,
+        "time_s": 8.029498147553905
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.5",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 20,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.5534004913705224,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.9294,
+        "thrust_to_weight": 6.747044273559076,
+        "time_s": 8.030641968186455
+      },
+      "gap_to_second_s": 8.093941055165033e-07,
+      "gap_width_m": 0.5,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 8,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.3,
+      "physics_rollouts": 120,
+      "positive_constraint_counts": {
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 20,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.6016536421830462,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.0715999999999999,
+        "thrust_to_weight": 5.7358441696947535,
+        "time_s": 8.029498147553905
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.7",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 1
+      },
+      "feasible_count": 20,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.5534004913705224,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 0.9294,
+        "thrust_to_weight": 6.747044273559076,
+        "time_s": 8.030641968186455
+      },
+      "gap_to_second_s": 8.093941055165033e-07,
+      "gap_width_m": 0.7,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        }
+      ],
+      "near_optimal_count": 20,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.3,
+      "physics_rollouts": 120,
+      "positive_constraint_counts": {
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 19,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.3",
+      "failure_counts": {
+        "GATE_CLEARANCE": 19,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 2
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "GATE_CLEARANCE"
+        ],
+        "feasible": false,
+        "mass_kg": 1.2294,
+        "thrust_to_weight": 5.100620585526114,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.3,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.6,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 19,
+        "static.mass_kg": 1,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 19,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 1.3277218980875056,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.3723999999999998,
+        "thrust_to_weight": 4.569151084119649,
+        "time_s": 14.013711270876167
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.35",
+      "failure_counts": {
+        "GATE_CLEARANCE": 16,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 2
+      },
+      "feasible_count": 3,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 1.1576943371064685,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.2294,
+        "thrust_to_weight": 5.100620585526114,
+        "time_s": 14.013891066762246
+      },
+      "gap_to_second_s": 0.00017979588607985875,
+      "gap_width_m": 0.35,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 3,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.6,
+      "physics_rollouts": 18,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 16,
+        "static.mass_kg": 1,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 19,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.9048614302359212,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.3716,
+        "thrust_to_weight": 4.481285077460555,
+        "time_s": 10.017444134323338
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.43",
+      "failure_counts": {
+        "GATE_CLEARANCE": 7,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 2
+      },
+      "feasible_count": 12,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.8817825967913436,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.2294,
+        "thrust_to_weight": 5.100620585526114,
+        "time_s": 10.017879620222367
+      },
+      "gap_to_second_s": 7.921552072076565e-07,
+      "gap_width_m": 0.43,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 12,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.6,
+      "physics_rollouts": 72,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 7,
+        "static.mass_kg": 1,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 19,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.8166237671295248,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.3716,
+        "thrust_to_weight": 4.481285077460555,
+        "time_s": 8.027933071421312
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.5",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 2
+      },
+      "feasible_count": 19,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.7895160582143661,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.2294,
+        "thrust_to_weight": 5.100620585526114,
+        "time_s": 8.028575483818258
+      },
+      "gap_to_second_s": 1.275148818535854e-06,
+      "gap_width_m": 0.5,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 6,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.6,
+      "physics_rollouts": 114,
+      "positive_constraint_counts": {
+        "static.mass_kg": 1,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 19,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 218.95000000000002,
+        "energy_wh": 0.8166237671295248,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.3716,
+        "thrust_to_weight": 4.481285077460555,
+        "time_s": 8.027933071421312
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.7",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 2
+      },
+      "feasible_count": 19,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.7895160582143661,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.2294,
+        "thrust_to_weight": 5.100620585526114,
+        "time_s": 8.028575483818258
+      },
+      "gap_to_second_s": 1.275148818535854e-06,
+      "gap_width_m": 0.7,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        }
+      ],
+      "near_optimal_count": 19,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.6,
+      "physics_rollouts": 114,
+      "positive_constraint_counts": {
+        "static.mass_kg": 1,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 8,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.3",
+      "failure_counts": {
+        "GATE_CLEARANCE": 8,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 13
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "GATE_CLEARANCE"
+        ],
+        "feasible": false,
+        "mass_kg": 1.4294,
+        "thrust_to_weight": 4.386947633864422,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.3,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.8,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 8,
+        "static.mass_kg": 13,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 8,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 1.3954951308498615,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4294,
+        "thrust_to_weight": 4.386947633864422,
+        "time_s": 14.013650746909374
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.35",
+      "failure_counts": {
+        "GATE_CLEARANCE": 6,
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 13
+      },
+      "feasible_count": 2,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 1.3954951308498615,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4294,
+        "thrust_to_weight": 4.386947633864422,
+        "time_s": 14.013650746909374
+      },
+      "gap_to_second_s": 2.3753509058366262e-05,
+      "gap_width_m": 0.35,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 2,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.8,
+      "physics_rollouts": 12,
+      "positive_constraint_counts": {
+        "static.gate_clearance_m": 6,
+        "static.mass_kg": 13,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 8,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.9518168003424776,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4286,
+        "thrust_to_weight": 4.30248537886385,
+        "time_s": 10.017297504149262
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.43",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 13
+      },
+      "feasible_count": 8,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 1.0651399077779473,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4294,
+        "thrust_to_weight": 4.386947633864422,
+        "time_s": 10.017298303406445
+      },
+      "gap_to_second_s": 7.992571831039186e-07,
+      "gap_width_m": 0.43,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 8,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.8,
+      "physics_rollouts": 48,
+      "positive_constraint_counts": {
+        "static.mass_kg": 13,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 8,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.8632893617427642,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4286,
+        "thrust_to_weight": 4.30248537886385,
+        "time_s": 8.02771719649298
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.5",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 13
+      },
+      "feasible_count": 8,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.9682583807824419,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4294,
+        "thrust_to_weight": 4.386947633864422,
+        "time_s": 8.02771847522445
+      },
+      "gap_to_second_s": 1.2787314709328257e-06,
+      "gap_width_m": 0.5,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 4,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.8,
+      "physics_rollouts": 48,
+      "positive_constraint_counts": {
+        "static.mass_kg": 13,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 8,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "conservative_diameter_m": 0.3497,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.8632893617427642,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4286,
+        "thrust_to_weight": 4.30248537886385,
+        "time_s": 8.02771719649298
+      },
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.7",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 13
+      },
+      "feasible_count": 8,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": 0.9682583807824419,
+        "failure_codes": [
+          null
+        ],
+        "feasible": true,
+        "mass_kg": 1.4294,
+        "thrust_to_weight": 4.386947633864422,
+        "time_s": 8.02771847522445
+      },
+      "gap_to_second_s": 1.2787314709328257e-06,
+      "gap_width_m": 0.7,
+      "infeasibility_proven": false,
+      "near_optimal_candidates": [
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        }
+      ],
+      "near_optimal_count": 8,
+      "no_success_reason": null,
+      "optimality_proven": true,
+      "outcomes_known": true,
+      "payload_mass_kg": 0.8,
+      "physics_rollouts": 48,
+      "positive_constraint_counts": {
+        "static.mass_kg": 13,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "feasible"
+    },
+    {
+      "backend_evaluations": 0,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.3",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 21
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "STATIC_CONSTRAINT_VIOLATION"
+        ],
+        "feasible": false,
+        "mass_kg": 1.6294,
+        "thrust_to_weight": 3.8484736392818246,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.3,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 1.0,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.mass_kg": 21,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 0,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.35",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 21
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "STATIC_CONSTRAINT_VIOLATION"
+        ],
+        "feasible": false,
+        "mass_kg": 1.6294,
+        "thrust_to_weight": 3.8484736392818246,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.35,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 1.0,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.mass_kg": 21,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 0,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.43",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 21
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "STATIC_CONSTRAINT_VIOLATION"
+        ],
+        "feasible": false,
+        "mass_kg": 1.6294,
+        "thrust_to_weight": 3.8484736392818246,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.43,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 1.0,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.mass_kg": 21,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 0,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.5",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 21
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "STATIC_CONSTRAINT_VIOLATION"
+        ],
+        "feasible": false,
+        "mass_kg": 1.6294,
+        "thrust_to_weight": 3.8484736392818246,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.5,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 1.0,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.mass_kg": 21,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    },
+    {
+      "backend_evaluations": 0,
+      "baseline_policy": "Same full-cap evaluation from the exhaustive run; no extra tuning",
+      "best": null,
+      "cache_hits": 0,
+      "candidate_count": 27,
+      "enumeration_complete": true,
+      "environment_id": "technical_gap_v1:0.7",
+      "failure_counts": {
+        "PROPELLER_CLEARANCE": 6,
+        "STATIC_CONSTRAINT_VIOLATION": 21
+      },
+      "feasible_count": 0,
+      "fixed_hardware": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "conservative_diameter_m": 0.33699999999999997,
+        "cost_usd": 208.95000000000002,
+        "energy_wh": null,
+        "failure_codes": [
+          "STATIC_CONSTRAINT_VIOLATION"
+        ],
+        "feasible": false,
+        "mass_kg": 1.6294,
+        "thrust_to_weight": 3.8484736392818246,
+        "time_s": null
+      },
+      "gap_to_second_s": null,
+      "gap_width_m": 0.7,
+      "infeasibility_proven": true,
+      "near_optimal_candidates": [],
+      "near_optimal_count": 0,
+      "no_success_reason": "static_limits_only",
+      "optimality_proven": false,
+      "outcomes_known": true,
+      "payload_mass_kg": 1.0,
+      "physics_rollouts": 0,
+      "positive_constraint_counts": {
+        "static.mass_kg": 21,
+        "static.supply_power_w": 1
+      },
+      "proof_scope": "Finite fixed-controller reference grid",
+      "status": "infeasible"
+    }
+  ],
+  "cost_budget_usd": 300.0,
+  "execution_state": "complete",
+  "failed_cells": [],
+  "fidelity": "rigid-body-estimated-energy-v1",
+  "gaps_m": [
+    0.3,
+    0.35,
+    0.43,
+    0.5,
+    0.7
+  ],
+  "inner_loop_settings": {
+    "lap_time_step_s": 2.0,
+    "max_lap_time_s": 16.0,
+    "max_wall_time_s": 90.0,
+    "min_lap_time_s": 6.0
+  },
+  "max_mass_kg": 1.5,
+  "near_optimal_tolerance_s": 0.02,
+  "payloads_kg": [
+    0.0,
+    0.3,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "physics_rollouts": 1134,
+  "replay_validation_rollouts": 16,
+  "scope": "Centered passive payload, technical figure-eight and one square opening. No success means no catalog design completes the tested controller/pace grid under these mission limits, not physical impossibility."
+}

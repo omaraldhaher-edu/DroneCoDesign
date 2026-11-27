@@ -1,0 +1,51 @@
+{
+  "batteries": {
+    "battery_light": {
+      "cost_usd": 45.0,
+      "energy_wh": 22.2,
+      "mass_kg": 0.18,
+      "max_current_a": 90.0,
+      "nominal_voltage_v": 14.8
+    },
+    "battery_long": {
+      "cost_usd": 70.0,
+      "energy_wh": 44.4,
+      "mass_kg": 0.3,
+      "max_current_a": 110.0,
+      "nominal_voltage_v": 14.8
+    }
+  },
+  "catalog_id": "synthetic-mujoco-racing-v1",
+  "frames": {
+    "frame_compact": {
+      "arm_length_m": 0.12,
+      "cost_usd": 60.0,
+      "mass_kg": 0.12
+    },
+    "frame_wide": {
+      "arm_length_m": 0.16,
+      "cost_usd": 80.0,
+      "mass_kg": 0.18
+    }
+  },
+  "propulsion_pairs": {
+    "pair_5in": {
+      "max_voltage_v": 17.0,
+      "min_voltage_v": 14.0,
+      "propeller_diameter_m": 0.127,
+      "unit_cost_usd": 45.0,
+      "unit_mass_kg": 0.045,
+      "unit_max_power_w": 180.0,
+      "unit_max_thrust_n": 9.0
+    },
+    "pair_6in": {
+      "max_voltage_v": 17.0,
+      "min_voltage_v": 14.0,
+      "propeller_diameter_m": 0.1524,
+      "unit_cost_usd": 60.0,
+      "unit_mass_kg": 0.06,
+      "unit_max_power_w": 260.0,
+      "unit_max_thrust_n": 12.0
+    }
+  }
+}

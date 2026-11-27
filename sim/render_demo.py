@@ -17,8 +17,11 @@ if "--viewer" not in sys.argv and sys.platform.startswith("linux"):
 import mujoco
 import numpy as np
 
-from DroneCoDesign.sim.codesign_sim.drone_model import DroneDesign
-from DroneCoDesign.sim.codesign_sim.sim import QuadSim
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from sim.codesign_sim.drone_model import DroneDesign
+from sim.codesign_sim.sim import QuadSim
 
 TRAIL_RGBA = np.array([0.1, 0.9, 1.0, 0.9], dtype=np.float32)
 REF_RGBA = np.array([1.0, 1.0, 1.0, 0.25], dtype=np.float32)

@@ -1,4 +1,7 @@
 * text=auto
+
+# Evidence manifests hash exact bytes, including generated CSV/SVG line endings.
+results/** -text -diff
 *.sh text eol=lf
 *.py text eol=lf
 *.pdf binary

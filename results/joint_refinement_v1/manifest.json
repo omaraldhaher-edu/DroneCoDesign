@@ -1,0 +1,37 @@
+{
+  "format": "task2drone-refinement-v1",
+  "files": {
+    "convergence.png": {
+      "bytes": 96055,
+      "sha256": "123ffe6ce0a670273b1fb785750e5c1914e7ac80e4bd8e2f16791a42cb177220"
+    },
+    "convergence.svg": {
+      "bytes": 95913,
+      "sha256": "960cde857ca08d1c7c60750b9ea04179042e42a34a6b1b5e21fb906764309873"
+    },
+    "summary.json": {
+      "bytes": 5169,
+      "sha256": "10ab60634868080e059f1e8217496597b44872f7da15f3999e72866906d80220"
+    },
+    "trials.jsonl.gz": {
+      "bytes": 90903,
+      "sha256": "6b277e82e4e1865f7334de16e32fa0261dcaeec1e90c2626363faac1482c2878"
+    },
+    "winners/case_0/best_flight.json": {
+      "bytes": 208501,
+      "sha256": "6f9d39cdea3bb84afc53856e3af2db95ae1ffeba663b3dae842c5ea9a30d95b8"
+    },
+    "winners/case_1/best_flight.json": {
+      "bytes": 182641,
+      "sha256": "b615eb6732c220dcfeeff601ff7cfd47a38c5e6ed472628bb367036af75a4f4b"
+    },
+    "winners/case_2/best_flight.json": {
+      "bytes": 175848,
+      "sha256": "8f4bb890e10c8b80043346fa1c41012c7e120f2e1436e9e767635a37d199efb5"
+    },
+    "winners/case_3/best_flight.json": {
+      "bytes": 177190,
+      "sha256": "5ec86d35314578bff34c49d99cf5c89729649f1f4b0e68ae2472c24fed8dbf35"
+    }
+  }
+}

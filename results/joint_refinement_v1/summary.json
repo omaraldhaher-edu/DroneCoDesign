@@ -1,0 +1,159 @@
+{
+  "physics_rollouts": 384,
+  "records": [
+    {
+      "best_flight": "winners/case_0/best_flight.json",
+      "candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "execution_provenance": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:50:05.859916+00:00"
+      },
+      "execution_provenance_end": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:51:20.234105+00:00"
+      },
+      "gap_width_m": 0.35,
+      "improvement_fraction": 0.18112723168402678,
+      "payload_mass_kg": 0.8,
+      "physics_rollouts": 96,
+      "prefix_32_reproduced": true,
+      "time_32_s": 9.343458730668731,
+      "time_96_s": 7.651103916428752,
+      "winner_reproduced": true
+    },
+    {
+      "best_flight": "winners/case_1/best_flight.json",
+      "candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "execution_provenance": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:50:05.860349+00:00"
+      },
+      "execution_provenance_end": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:50:55.204043+00:00"
+      },
+      "gap_width_m": 0.43,
+      "improvement_fraction": 0.07442224509710349,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 96,
+      "prefix_32_reproduced": true,
+      "time_32_s": 5.037095349342289,
+      "time_96_s": 4.662223404676057,
+      "winner_reproduced": true
+    },
+    {
+      "best_flight": "winners/case_2/best_flight.json",
+      "candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "execution_provenance": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:50:05.861641+00:00"
+      },
+      "execution_provenance_end": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:51:35.351678+00:00"
+      },
+      "gap_width_m": 0.7,
+      "improvement_fraction": 0.030463374523515885,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 96,
+      "prefix_32_reproduced": true,
+      "time_32_s": 3.1600779544895135,
+      "time_96_s": 3.0638113162383935,
+      "winner_reproduced": true
+    },
+    {
+      "best_flight": "winners/case_3/best_flight.json",
+      "candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "execution_provenance": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:50:05.861641+00:00"
+      },
+      "execution_provenance_end": {
+        "code_sha256": "4acfb5d0a4826a79eb546be5f0188a3194640aef37e5eb594f37fc4abd781f13",
+        "software": {
+          "machine": "arm64",
+          "mujoco": "4.0.0",
+          "numpy": "2.4.6",
+          "python": "3.11.5",
+          "system": "Darwin"
+        },
+        "time_utc": "2026-11-27T06:51:35.351678+00:00"
+      },
+      "gap_width_m": 0.7,
+      "improvement_fraction": 0.0033423009968405193,
+      "payload_mass_kg": 0.0,
+      "physics_rollouts": 96,
+      "prefix_32_reproduced": true,
+      "time_32_s": 3.494124664177265,
+      "time_96_s": 3.4824462478291003,
+      "winner_reproduced": true
+    }
+  ],
+  "replay_validation_rollouts": 4,
+  "scope": "Four selected-hardware refinements, not full-catalog optima at 96 rollouts"
+}

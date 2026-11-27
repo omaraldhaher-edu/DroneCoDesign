@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from decimal import Decimal
 
 import numpy as np
 
@@ -74,14 +75,16 @@ def _f(v) -> str:
 
 
 def _gate_xml(i: int, g: Gate) -> str:
-    h = g.inner / 2 + g.bar / 2
+    # Preserve requested decimal openings instead of quantizing collision bars
+    # to 0.1 mm. Decimal source sizes also retain the old ordinary-width values.
+    h = float((Decimal(str(g.inner)) + Decimal(str(g.bar))) / 2)
     t = g.bar / 2
     # Gate body local frame: x = flight direction, opening spans y/z.
     bars = [
-        (f"0 {h:.4f} 0", f"{t} {t} {h + t}"),
-        (f"0 {-h:.4f} 0", f"{t} {t} {h + t}"),
-        (f"0 0 {h:.4f}", f"{t} {h + t} {t}"),
-        (f"0 0 {-h:.4f}", f"{t} {h + t} {t}"),
+        (f"0 {h!r} 0", f"{t} {t} {h + t}"),
+        (f"0 {-h!r} 0", f"{t} {t} {h + t}"),
+        (f"0 0 {h!r}", f"{t} {h + t} {t}"),
+        (f"0 0 {-h!r}", f"{t} {h + t} {t}"),
     ]
     geoms = "\n".join(
         f'      <geom class="gate" pos="{p}" size="{s}"/>' for p, s in bars
@@ -126,6 +129,7 @@ def build_mjcf(design: DroneDesign, track: Track | None = None,
 
     return f"""
 <mujoco model="codesign_quad">
+  <compiler angle="radian"/>
   <option timestep="{timestep}" integrator="implicitfast" density="1.225" viscosity="1.8e-5"/>
   <visual>
     <global offwidth="1920" offheight="1080"/>
