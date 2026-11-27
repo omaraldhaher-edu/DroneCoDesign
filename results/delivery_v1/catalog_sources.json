@@ -1,0 +1,162 @@
+{
+  "assumptions": {
+    "assembly": "Prop/ESC/frame values estimated; motor masses exclude leads; fixed avionics 120g/8W/$40. Centered payload; approximate inertia, drag, torque and motor lag.",
+    "battery": "Wh=Ah*22.2; cell current rating=Ah*C. C is an unvalidated manufacturer rating, not connector/harness capability. No burst rating used.",
+    "electrical": "Nominal voltage fixed; T scales V^2, P scales V^3; sparse linear interpolation incl. assumed (0,0). Full-power supply rejection; no derating.",
+    "esc_and_leads_mass_kg_per_rotor": 0.012,
+    "esc_cost_usd_per_rotor": 7.5,
+    "fidelity": "Manufacturer static bench-informed estimates; no in-flight power/voltage/thermal/drag validation.",
+    "pricing": "Regular displayed US prices, 2026-11-27 snapshot; exclude discounts, tax, shipping. Stock/fit/electrical certification unverified."
+  },
+  "batteries": {
+    "tattu_1050_6s": {
+      "c_rating": 130,
+      "capacity_ah": 1.05,
+      "mass_kg": 0.18,
+      "mass_tolerance_kg": 0.02,
+      "price_usd": 33.99,
+      "sku": "TAA10506S13X6",
+      "source": "https://www.genstattu.com/ta-rl4-130c-1050-6s1p"
+    },
+    "tattu_1300_6s": {
+      "c_rating": 160,
+      "capacity_ah": 1.3,
+      "mass_kg": 0.203,
+      "mass_tolerance_kg": 0.005,
+      "price_source": "https://www.genstattu.com/tattu-r-line-version-6-0-batteries/",
+      "price_usd": 35.99,
+      "sku": "TAA13006S16ST",
+      "source": "https://genstattu.com/blog/the-allnew-tattu-rline-version-6-0-a-bold-leap-in-fpv-battery-evolution/"
+    },
+    "tattu_2200_6s": {
+      "c_rating": 150,
+      "capacity_ah": 2.2,
+      "mass_kg": 0.346,
+      "mass_tolerance_kg": 0.02,
+      "price_usd": 45.99,
+      "sku": "TAA22006S15X6",
+      "source": "https://genstattu.com/tattu-r-line-version-5-0-2200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/"
+    }
+  },
+  "bench_voltage_v": 25.2,
+  "dataset": "emax-tattu-static-v1",
+  "frames_estimated": {
+    "estimated_5in": {
+      "arm_length_m": 0.105,
+      "cost_usd": 45.0,
+      "mass_kg": 0.1
+    },
+    "estimated_6in": {
+      "arm_length_m": 0.12,
+      "cost_usd": 60.0,
+      "mass_kg": 0.14
+    },
+    "estimated_7in": {
+      "arm_length_m": 0.15,
+      "cost_usd": 80.0,
+      "mass_kg": 0.2
+    }
+  },
+  "operating_voltage_v": 22.2,
+  "propulsion_pairs": {
+    "emax_2207_1700_hq5543": {
+      "diameter_m": 0.1397,
+      "motor": "EMAX ECO II 2207 1700KV",
+      "motor_mass_kg": 0.0334,
+      "motor_price_usd": 12.99,
+      "motor_source": "https://shop.emaxmodel.com/products/emax-eco-ii-series-2207-3-6s-1700kv-1900kv-2400kv-brushless-motor-for-rc-drone-fpv-racing",
+      "price_source": "https://shop.emax-usa.com/products/eco-ii-2207-brushless-motor-1700kv-1900kv-2400kv",
+      "prop": "HQ 5.5x4x3",
+      "prop_mass_kg_estimate": 0.006,
+      "prop_price_usd_estimate": 1.5,
+      "test_source": "https://cdn.shopify.com/s/files/1/0469/7358/3518/files/1-ECOII2207-1700KV_25.2V_V1.0_-01.jpg?v=1602852086",
+      "thrust_g_current_a": [
+        [
+          300,
+          2.6
+        ],
+        [
+          500,
+          4.9
+        ],
+        [
+          700,
+          7.9
+        ],
+        [
+          1980,
+          35.8
+        ]
+      ]
+    },
+    "emax_2207_1900_dal5046": {
+      "diameter_m": 0.127,
+      "motor": "EMAX ECO II 2207 1900KV",
+      "motor_mass_kg": 0.0336,
+      "motor_price_usd": 12.99,
+      "motor_source": "https://shop.emaxmodel.com/products/emax-eco-ii-series-2207-3-6s-1700kv-1900kv-2400kv-brushless-motor-for-rc-drone-fpv-racing",
+      "price_source": "https://shop.emax-usa.com/products/eco-ii-2207-brushless-motor-1700kv-1900kv-2400kv",
+      "prop": "DALPROP Cyclone 5046",
+      "prop_mass_kg_estimate": 0.006,
+      "prop_price_usd_estimate": 1.5,
+      "test_source": "https://cdn.shopify.com/s/files/1/0469/7358/3518/files/2-ECOII2207-1900KV_25.2V_V1.0_-01.jpg?v=1602852086",
+      "thrust_g_current_a": [
+        [
+          300,
+          2.8
+        ],
+        [
+          500,
+          5.5
+        ],
+        [
+          700,
+          8.9
+        ],
+        [
+          2020,
+          40.6
+        ]
+      ]
+    },
+    "emax_2807_1300_hq743": {
+      "diameter_m": 0.1778,
+      "motor": "EMAX ECO II 2807 1300KV",
+      "motor_mass_kg": 0.0476,
+      "motor_price_usd": 19.49,
+      "motor_source": "https://shop.emax-usa.com/products/eco-ii-2807-brushless-motor-1300kv-1500kv-1700kv",
+      "price_source": "https://shop.emax-usa.com/products/eco-ii-2807-brushless-motor-1300kv-1500kv-1700kv",
+      "prop": "HQ 7x4x3",
+      "prop_mass_kg_estimate": 0.01,
+      "prop_price_usd_estimate": 2.5,
+      "test_source": "https://cdn.shopify.com/s/files/1/0469/7358/3518/files/7-ECOII-2807-1300KV_25.2V_V1.0_-03.jpg?v=1602852152",
+      "thrust_g_current_a": [
+        [
+          300,
+          2.2
+        ],
+        [
+          500,
+          4.2
+        ],
+        [
+          700,
+          6.5
+        ],
+        [
+          900,
+          9.4
+        ],
+        [
+          1100,
+          13.4
+        ],
+        [
+          2640,
+          51.2
+        ]
+      ]
+    }
+  },
+  "retrieved_on": "2026-11-27"
+}

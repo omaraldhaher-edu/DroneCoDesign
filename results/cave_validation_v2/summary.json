@@ -1,0 +1,192 @@
+{
+  "format": "task2drone-cave-validation-v1",
+  "generating_source_sha256": {
+    "bench.py": "81c2bc924974753daf29e96e759720a4e0247145b730439daadd070143ca33c7",
+    "catalog.py": "6e7a3bbbf7b508952ab43cbbca0e7ab3c9c532c50177442fb73445df42021e53",
+    "cave.py": "f7bd946378501846904e5af1d344ff92a647fb25ca3808f1cd2948d12142009a",
+    "cave_perception.py": "ffbe462b05a5126dad78bec455369bad61379f8137350dcd1ab8505905a784e7",
+    "cave_study.py": "a88c63f335a65b3de3c6dcd1714241075e2d6717a924d70111bb324d8765c35e",
+    "cave_world.py": "bd91b8b545a978bd70fd385bb32b47003dd331a7eb41bebf20f6c820692db2b7",
+    "evaluation.py": "500ff7734694ec6aa8125b57ffe4118356793fc2402cd66aef8533706404956b",
+    "feasibility.py": "ff726c2f44c39b440e63d93aa61082ec39759d3f79a03071aff386e7fd1e6d7c",
+    "models.py": "b90d2846cfc5a0b4f61bf06a674d41472366268120d96b8882b263b7a4b6ecbb",
+    "provenance.py": "021f63f98fd17dff5c6e07d5d939581d846d64f1e2e0ed17a76fcd647786535f",
+    "search.py": "3216d8db428d9503c4fddf9e76f7f214355e34e4008510b8c023adbd56c63e9c",
+    "sensors.py": "2e5a5802d5c279c8e9e3c293c92b296c0d836f67258d04567da91d72d6f62155"
+  },
+  "physics_rollouts": 150,
+  "plans": [
+    {
+      "failures": {
+        "NO_OBSERVED_ROUTE": 1
+      },
+      "frozen_id": "passage_dark:c21a3393823a",
+      "roles": [
+        "winner_budget_450",
+        "fixed_2d_baseline"
+      ],
+      "successes": 7,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_OBSERVED_ROUTE": 1
+      },
+      "frozen_id": "passage_dark:056fda45d6f6",
+      "roles": [
+        "winner_budget_800"
+      ],
+      "successes": 7,
+      "trials": 8
+    },
+    {
+      "failures": {},
+      "frozen_id": "passage_dark:5c8b967521ee",
+      "roles": [
+        "winner_budget_1250"
+      ],
+      "successes": 8,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_FRONTIER": 5,
+        "NO_OBSERVED_ROUTE": 3
+      },
+      "frozen_id": "rescue_bright:056fda45d6f6",
+      "roles": [
+        "winner_budget_800"
+      ],
+      "successes": 0,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_FRONTIER": 2,
+        "NO_OBSERVED_ROUTE": 6
+      },
+      "frozen_id": "rescue_bright:0b504c83a7b1",
+      "roles": [
+        "winner_budget_1250"
+      ],
+      "successes": 0,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_FRONTIER": 5,
+        "NO_OBSERVED_ROUTE": 1,
+        "TIME_LIMIT": 1
+      },
+      "frozen_id": "rescue_bright:c21a3393823a",
+      "roles": [
+        "fixed_2d_baseline"
+      ],
+      "successes": 1,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_FRONTIER": 5,
+        "NO_OBSERVED_ROUTE": 3
+      },
+      "frozen_id": "rescue_dark:056fda45d6f6",
+      "roles": [
+        "winner_budget_800"
+      ],
+      "successes": 0,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_FRONTIER": 2,
+        "NO_OBSERVED_ROUTE": 6
+      },
+      "frozen_id": "rescue_dark:0b504c83a7b1",
+      "roles": [
+        "winner_budget_1250"
+      ],
+      "successes": 0,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_FRONTIER": 5,
+        "NO_OBSERVED_ROUTE": 1,
+        "TIME_LIMIT": 2
+      },
+      "frozen_id": "rescue_dark:c21a3393823a",
+      "roles": [
+        "fixed_2d_baseline"
+      ],
+      "successes": 0,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_OBSERVED_ROUTE": 3,
+        "UNOBSERVED_SPACE": 1
+      },
+      "frozen_id": "vault_dark:408ef3a714b8",
+      "roles": [
+        "winner_budget_800"
+      ],
+      "successes": 4,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_OBSERVED_ROUTE": 2,
+        "UNOBSERVED_SPACE": 1
+      },
+      "frozen_id": "vault_dark:1d2c5755071f",
+      "roles": [
+        "winner_budget_1250"
+      ],
+      "successes": 5,
+      "trials": 8
+    },
+    {
+      "failures": {
+        "NO_OBSERVED_ROUTE": 8
+      },
+      "frozen_id": "vault_dark:c21a3393823a",
+      "roles": [
+        "fixed_2d_baseline"
+      ],
+      "successes": 0,
+      "trials": 8
+    }
+  ],
+  "provenance": {
+    "code_sha256": "9a189b3d6355877c8eeda9f775b255aefff963a49860f1fb540568ed3885605f",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:39:36.579412+00:00"
+  },
+  "provenance_end": {
+    "code_sha256": "9a189b3d6355877c8eeda9f775b255aefff963a49860f1fb540568ed3885605f",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:40:34.349999+00:00"
+  },
+  "scope": "Eight declared layout/noise seed pairs per frozen hardware/behavior; limited procedural generalization, no calibrated population probability",
+  "source_files_sha256": {
+    "passage_dark/trials.jsonl.gz": "ba8a6e0f267ff22456baa4b2376cef28f6d52bd25264d1b313f3f74d3753887f",
+    "rescue_bright/trials.jsonl.gz": "754ce7da1b6603f2540c3b3ae4b661da081c82f682bc679fad3738df3813208b",
+    "rescue_dark/trials.jsonl.gz": "7361d649177efc8a96a6084270d2bc694240d5d73d641d42d7f7b23ae2cbe64e",
+    "summary.json": "e22406b814c56cf4f7fa791a7334f1531adfedfc9729f07fc9f3b013231df492",
+    "vault_dark/trials.jsonl.gz": "91fabca18d9b5f60a991b1bb162d4cb6358602c8417f8a050ec37e08613c8091"
+  },
+  "validation_source_sha256": "386c5393ad7da7ccb3e20770e94746a024c557e9423151d3ee51ee6c18db8678"
+}

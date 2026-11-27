@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task2drone"
+version = "0.2.0"
+description = "Task-driven drone hardware, behavior and sensing co-design"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+reports = ["matplotlib>=3.7"]
+sim = ["mujoco==4.0.0", "numpy>=1.24", "imageio", "imageio-ffmpeg"]
+
+[tool.setuptools.packages.find]
+include = ["task2drone*", "sim", "sim.codesign_sim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,720 @@
+{
+  "execution_provenance": {
+    "code_sha256": "26f5da665687fcde81ac2c085e4d3849586bddfce73b61e4af926bba931dea7f",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:21:56.969691+00:00"
+  },
+  "physics_rollouts": 6,
+  "scope": "Deterministic one-factor transfer checks for the nominal 300 g / 0.43 m pair",
+  "source": "results/delivery_v1",
+  "trials": [
+    {
+      "nominal_request_id": "3868b658d76f999307c035f41c608e98af8883d43aa7e6bfee5a45ffa21b3138",
+      "request": {
+        "backend": "alan-mujoco-4.0.0-delivery-v1",
+        "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+        "inner_loop_settings": {
+          "dwell_s": 2.0,
+          "max_wall_time_s": 90.0,
+          "payload_density_kg_m3": 300.0,
+          "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}",
+          "position_tolerance_m": 0.2,
+          "source_request_id": "f61a0e0821f8c6752d1e25df19507b2777993e280e43d14ad6812462ce98acac",
+          "speed_tolerance_m_s": 0.2
+        },
+        "mission": {
+          "energy_reserve_fraction": 0.1,
+          "environment_id": "technical_gap_v1:0.41",
+          "max_cost_usd": 300.0,
+          "max_mass_kg": 1.5,
+          "max_time_s": 40.0,
+          "min_thrust_to_weight": 2.0,
+          "path_length_m": 45.346252346531216,
+          "payload_mass_kg": 0.3,
+          "task_id": "pickup-deliver-return-v1"
+        },
+        "schema_version": "1.0",
+        "seed": 0,
+        "vehicle": {
+          "arm_length_m": 0.105,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "battery_energy_wh": 23.31,
+          "battery_max_current_a": 136.5,
+          "components": {
+            "battery_id": "tattu_1050_6s",
+            "frame_id": "estimated_5in",
+            "propulsion_pair_id": "emax_2207_1700_hq5543"
+          },
+          "cost_breakdown_usd": {
+            "battery": 33.99,
+            "fixed_avionics": 40.0,
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "frame": 45.0
+          },
+          "inertia_diagonal_kg_m2": [
+            0.00227337,
+            0.00227337,
+            0.0034067399999999997
+          ],
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "nominal_voltage_v": 22.2,
+          "payload_mass_kg": 0.3,
+          "propeller_diameter_m": 0.1397,
+          "propulsion_max_power_w": 2467.1801360544214,
+          "rotor_count": 4,
+          "topology": "quad_x",
+          "total_mass_kg": 0.9056,
+          "total_max_thrust_n": 60.276874428571425
+        }
+      },
+      "result": {
+        "artifacts": {},
+        "constraint_violations": {
+          "mission.energy_wh": -20.116735564343625,
+          "mission.required_dwells": 2.0,
+          "mission.required_gates": 4.0,
+          "mission.safety": 1.0,
+          "mission.time_s": 0.0,
+          "static.cost_usd": -93.04999999999998,
+          "static.loaded_gate_clearance_m": -0.04437374618850193,
+          "static.mass_kg": -0.5944,
+          "static.propeller_clearance_m": -0.0037924240491749904,
+          "static.supply_power_w": -555.1198639455783,
+          "static.thrust_to_weight": -4.787246700800462
+        },
+        "diagnostics": {
+          "energy_model": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "outcome": "{\n  \"battery_remaining_wh\": 22.447735564343624,\n  \"energy_wh\": 0.862264435656375,\n  \"events\": [\n    {\n      \"energy_wh\": 0.0,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"takeoff\",\n      \"position_m\": [\n        0.0,\n        -3.0,\n        0.1\n      ],\n      \"speed_m_s\": 0.0,\n      \"time_s\": 0.0\n    },\n    {\n      \"energy_wh\": 0.09712403184195514,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"pickup_dwell_started\",\n      \"position_m\": [\n        -7.644410732235439e-18,\n        -2.5003834247274646,\n        1.9969545397454314\n      ],\n      \"speed_m_s\": 0.009647775800950662,\n      \"time_s\": 2.7999999999999132\n    },\n    {\n      \"energy_wh\": 0.16635447671956424,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"payload_attached\",\n      \"position_m\": [\n        6.5293771092378996e-18,\n        -2.50000066558865,\n        2.00000047840989\n      ],\n      \"speed_m_s\": 4.35204326760547e-06,\n      \"time_s\": 4.799999999999693\n    },\n    {\n      \"energy_wh\": 0.40272771403679186,\n      \"gate_clearance_m\": 0.5651454951001478,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_0\",\n      \"position_m\": [\n        3.0008764379458346,\n        2.596558176301448,\n        3.185778945033448\n      ],\n      \"speed_m_s\": 2.765460876220928,\n      \"time_s\": 9.089571075570898\n    },\n    {\n      \"energy_wh\": 0.528695208905513,\n      \"gate_clearance_m\": 0.5303741883136044,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_1\",\n      \"position_m\": [\n        6.006113985142696,\n        -3.903127820947816e-17,\n        2.4581873152193534\n      ],\n      \"speed_m_s\": 3.5834421556128415,\n      \"time_s\": 10.11513924100363\n    }\n  ],\n  \"failure_code\": \"GATE_ORDER\",\n  \"failure_message\": \"A loaded gate crossing was out of order\",\n  \"final_phase\": \"carry\",\n  \"reserve_margin_wh\": 20.116735564343625,\n  \"success\": false,\n  \"time_s\": 11.962000000000664,\n  \"trajectory\": []\n}",
+          "physics_rollouts": "1",
+          "seed_policy": "Deterministic nominal physics",
+          "selected_plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}"
+        },
+        "failure_code": "GATE_ORDER",
+        "failure_message": "A loaded gate crossing was out of order",
+        "metrics": {
+          "cost_usd": 206.95000000000002,
+          "energy_wh": 0.862264435656375,
+          "mass_kg": 0.9056,
+          "success": false,
+          "time_s": 11.962000000000664
+        },
+        "provenance": {
+          "backend": "alan-mujoco-4.0.0-delivery-v1",
+          "candidate_id": "93e6aec4d898ed636e38f10db88764b22a71025091c569c241d32e323872646f",
+          "environment_id": "technical_gap_v1:0.41",
+          "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+          "inner_loop_settings": {
+            "dwell_s": 2.0,
+            "max_wall_time_s": 90.0,
+            "payload_density_kg_m3": 300.0,
+            "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}",
+            "position_tolerance_m": 0.2,
+            "source_request_id": "f61a0e0821f8c6752d1e25df19507b2777993e280e43d14ad6812462ce98acac",
+            "speed_tolerance_m_s": 0.2
+          },
+          "request_id": "1c3ee862eaf3ad178fcc4fbf167126bfb111afaaddabdb7d32502fa6973c0dbe",
+          "schema_version": "1.0",
+          "seed": 0,
+          "task_id": "pickup-deliver-return-v1",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+        },
+        "schema_version": "1.0",
+        "status": "ok"
+      },
+      "role": "winner",
+      "variant": "smaller_opening"
+    },
+    {
+      "nominal_request_id": "3868b658d76f999307c035f41c608e98af8883d43aa7e6bfee5a45ffa21b3138",
+      "request": {
+        "backend": "alan-mujoco-4.0.0-delivery-v1",
+        "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+        "inner_loop_settings": {
+          "dwell_s": 2.0,
+          "max_wall_time_s": 90.0,
+          "payload_density_kg_m3": 300.0,
+          "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}",
+          "position_tolerance_m": 0.2,
+          "source_request_id": "f61a0e0821f8c6752d1e25df19507b2777993e280e43d14ad6812462ce98acac",
+          "speed_tolerance_m_s": 0.2
+        },
+        "mission": {
+          "energy_reserve_fraction": 0.1,
+          "environment_id": "technical_gap_v1:0.43",
+          "max_cost_usd": 300.0,
+          "max_mass_kg": 1.5,
+          "max_time_s": 40.0,
+          "min_thrust_to_weight": 2.0,
+          "path_length_m": 45.346252346531216,
+          "payload_mass_kg": 0.35,
+          "task_id": "pickup-deliver-return-v1"
+        },
+        "schema_version": "1.0",
+        "seed": 0,
+        "vehicle": {
+          "arm_length_m": 0.105,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "battery_energy_wh": 23.31,
+          "battery_max_current_a": 136.5,
+          "components": {
+            "battery_id": "tattu_1050_6s",
+            "frame_id": "estimated_5in",
+            "propulsion_pair_id": "emax_2207_1700_hq5543"
+          },
+          "cost_breakdown_usd": {
+            "battery": 33.99,
+            "fixed_avionics": 40.0,
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "frame": 45.0
+          },
+          "inertia_diagonal_kg_m2": [
+            0.0024198394212230113,
+            0.0024198394212230113,
+            0.003553209421223011
+          ],
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "nominal_voltage_v": 22.2,
+          "payload_mass_kg": 0.35,
+          "propeller_diameter_m": 0.1397,
+          "propulsion_max_power_w": 2467.1801360544214,
+          "rotor_count": 4,
+          "topology": "quad_x",
+          "total_mass_kg": 0.9556,
+          "total_max_thrust_n": 60.276874428571425
+        }
+      },
+      "result": {
+        "artifacts": {},
+        "constraint_violations": {
+          "mission.energy_wh": -19.350748694935994,
+          "mission.required_dwells": 0.0,
+          "mission.required_gates": 0.0,
+          "mission.safety": 0.0,
+          "mission.time_s": 0.0,
+          "static.cost_usd": -93.04999999999998,
+          "static.loaded_gate_clearance_m": -0.06437374618850195,
+          "static.mass_kg": -0.5444,
+          "static.propeller_clearance_m": -0.0037924240491749904,
+          "static.supply_power_w": -555.1198639455783,
+          "static.thrust_to_weight": -4.432116588787042
+        },
+        "diagnostics": {
+          "energy_model": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "outcome": "{\n  \"battery_remaining_wh\": 21.681748694935994,\n  \"energy_wh\": 1.6282513050640044,\n  \"events\": [\n    {\n      \"energy_wh\": 0.0,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6056,\n      \"name\": \"takeoff\",\n      \"position_m\": [\n        0.0,\n        -3.0,\n        0.1\n      ],\n      \"speed_m_s\": 0.0,\n      \"time_s\": 0.0\n    },\n    {\n      \"energy_wh\": 0.09712403184195517,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6056,\n      \"name\": \"pickup_dwell_started\",\n      \"position_m\": [\n        5.844620989822396e-18,\n        -2.5003834247274646,\n        1.9969545397454314\n      ],\n      \"speed_m_s\": 0.009647775800950666,\n      \"time_s\": 2.7999999999999132\n    },\n    {\n      \"energy_wh\": 0.16635447671956427,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"payload_attached\",\n      \"position_m\": [\n        2.950978483620395e-18,\n        -2.50000066558865,\n        2.00000047840989\n      ],\n      \"speed_m_s\": 4.352043267621201e-06,\n      \"time_s\": 4.799999999999693\n    },\n    {\n      \"energy_wh\": 0.41783580585493724,\n      \"gate_clearance_m\": 0.5651197406036874,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"gate_0\",\n      \"position_m\": [\n        3.000860809000811,\n        2.5965852464282966,\n        3.1857531905369876\n      ],\n      \"speed_m_s\": 2.7652975297958324,\n      \"time_s\": 9.089521142735618\n    },\n    {\n      \"energy_wh\": 0.5541602653140741,\n      \"gate_clearance_m\": 0.5302158858211832,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"gate_1\",\n      \"position_m\": [\n        6.006426130669787,\n        -6.891189008317866e-16,\n        2.458029012726932\n      ],\n      \"speed_m_s\": 3.5834272780577643,\n      \"time_s\": 10.114990970094212\n    },\n    {\n      \"energy_wh\": 0.7030089951957993,\n      \"gate_clearance_m\": 0.0018544222092621576,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"gate_2\",\n      \"position_m\": [\n        3.014853849477928,\n        -2.5723485893695583,\n        1.77184722608746\n      ],\n      \"speed_m_s\": 3.664368151305202,\n      \"time_s\": 11.07007383829767\n    },\n    {\n      \"energy_wh\": 0.9151251217840035,\n      \"gate_clearance_m\": 0.5212324117967864,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"gate_3\",\n      \"position_m\": [\n        -3.011768035878113,\n        2.57769337530713,\n        1.7562252156749842\n      ],\n      \"speed_m_s\": 3.370340189198745,\n      \"time_s\": 11.957777066103304\n    },\n    {\n      \"energy_wh\": 1.0665836533289998,\n      \"gate_clearance_m\": 0.5347085888214944,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"gate_4\",\n      \"position_m\": [\n        -5.986840852413504,\n        2.6925076751505017e-15,\n        2.4625217157272434\n      ],\n      \"speed_m_s\": 3.576592693947404,\n      \"time_s\": 12.936538377534374\n    },\n    {\n      \"energy_wh\": 1.215171816589209,\n      \"gate_clearance_m\": 0.532297861909242,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"gate_5\",\n      \"position_m\": [\n        -3.015319224906566,\n        -2.5715425354825685,\n        3.1529313118425417\n      ],\n      \"speed_m_s\": 3.6323294711721887,\n      \"time_s\": 13.898044407309348\n    },\n    {\n      \"energy_wh\": 1.3314377695087705,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9556,\n      \"name\": \"delivery_dwell_started\",\n      \"position_m\": [\n        0.011675698908889334,\n        -0.009075127288372327,\n        3.299409069306372\n      ],\n      \"speed_m_s\": 0.07160939798623463,\n      \"time_s\": 14.902000000001646\n    },\n    {\n      \"energy_wh\": 1.439212005362207,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6056,\n      \"name\": \"payload_detached\",\n      \"position_m\": [\n        -6.7845661983604835e-06,\n        7.10469496773586e-07,\n        3.300000878786828\n      ],\n      \"speed_m_s\": 4.899708909945068e-05,\n      \"time_s\": 16.90200000000151\n    },\n    {\n      \"energy_wh\": 1.559070913748632,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6056,\n      \"name\": \"home_dwell_started\",\n      \"position_m\": [\n        -4.8463972048337194e-05,\n        -2.9983006841294735,\n        1.0026424586513591\n      ],\n      \"speed_m_s\": 0.005730770632181546,\n      \"time_s\": 20.301999999999627\n    },\n    {\n      \"energy_wh\": 1.6282513050640044,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6056,\n      \"name\": \"mission_complete\",\n      \"position_m\": [\n        1.2460125279402219e-08,\n        -2.9999984545622866,\n        0.999999668394661\n      ],\n      \"speed_m_s\": 8.394577257964748e-06,\n      \"time_s\": 22.301999999998518\n    }\n  ],\n  \"failure_code\": null,\n  \"failure_message\": null,\n  \"final_phase\": \"complete\",\n  \"reserve_margin_wh\": 19.350748694935994,\n  \"success\": true,\n  \"time_s\": 22.301999999998518,\n  \"trajectory\": []\n}",
+          "physics_rollouts": "1",
+          "seed_policy": "Deterministic nominal physics",
+          "selected_plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}"
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "metrics": {
+          "cost_usd": 206.95000000000002,
+          "energy_wh": 1.6282513050640044,
+          "mass_kg": 0.9556,
+          "success": true,
+          "time_s": 22.301999999998518
+        },
+        "provenance": {
+          "backend": "alan-mujoco-4.0.0-delivery-v1",
+          "candidate_id": "93e6aec4d898ed636e38f10db88764b22a71025091c569c241d32e323872646f",
+          "environment_id": "technical_gap_v1:0.43",
+          "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+          "inner_loop_settings": {
+            "dwell_s": 2.0,
+            "max_wall_time_s": 90.0,
+            "payload_density_kg_m3": 300.0,
+            "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}",
+            "position_tolerance_m": 0.2,
+            "source_request_id": "f61a0e0821f8c6752d1e25df19507b2777993e280e43d14ad6812462ce98acac",
+            "speed_tolerance_m_s": 0.2
+          },
+          "request_id": "f79a4f27469930cc8298088828317a9ec21ea9ce78045588c964c86feca83f3c",
+          "schema_version": "1.0",
+          "seed": 0,
+          "task_id": "pickup-deliver-return-v1",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+        },
+        "schema_version": "1.0",
+        "status": "ok"
+      },
+      "role": "winner",
+      "variant": "heavier_cargo"
+    },
+    {
+      "nominal_request_id": "3868b658d76f999307c035f41c608e98af8883d43aa7e6bfee5a45ffa21b3138",
+      "request": {
+        "backend": "alan-mujoco-4.0.0-delivery-v1",
+        "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+        "inner_loop_settings": {
+          "dwell_s": 2.5,
+          "max_wall_time_s": 90.0,
+          "payload_density_kg_m3": 300.0,
+          "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}",
+          "position_tolerance_m": 0.15,
+          "source_request_id": "f61a0e0821f8c6752d1e25df19507b2777993e280e43d14ad6812462ce98acac",
+          "speed_tolerance_m_s": 0.15
+        },
+        "mission": {
+          "energy_reserve_fraction": 0.1,
+          "environment_id": "technical_gap_v1:0.43",
+          "max_cost_usd": 300.0,
+          "max_mass_kg": 1.5,
+          "max_time_s": 40.0,
+          "min_thrust_to_weight": 2.0,
+          "path_length_m": 45.346252346531216,
+          "payload_mass_kg": 0.3,
+          "task_id": "pickup-deliver-return-v1"
+        },
+        "schema_version": "1.0",
+        "seed": 0,
+        "vehicle": {
+          "arm_length_m": 0.105,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "battery_energy_wh": 23.31,
+          "battery_max_current_a": 136.5,
+          "components": {
+            "battery_id": "tattu_1050_6s",
+            "frame_id": "estimated_5in",
+            "propulsion_pair_id": "emax_2207_1700_hq5543"
+          },
+          "cost_breakdown_usd": {
+            "battery": 33.99,
+            "fixed_avionics": 40.0,
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "frame": 45.0
+          },
+          "inertia_diagonal_kg_m2": [
+            0.00227337,
+            0.00227337,
+            0.0034067399999999997
+          ],
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "nominal_voltage_v": 22.2,
+          "payload_mass_kg": 0.3,
+          "propeller_diameter_m": 0.1397,
+          "propulsion_max_power_w": 2467.1801360544214,
+          "rotor_count": 4,
+          "topology": "quad_x",
+          "total_mass_kg": 0.9056,
+          "total_max_thrust_n": 60.276874428571425
+        }
+      },
+      "result": {
+        "artifacts": {},
+        "constraint_violations": {
+          "mission.energy_wh": -19.382633005498793,
+          "mission.required_dwells": 0.0,
+          "mission.required_gates": 0.0,
+          "mission.safety": 0.0,
+          "mission.time_s": 0.0,
+          "static.cost_usd": -93.04999999999998,
+          "static.loaded_gate_clearance_m": -0.06437374618850195,
+          "static.mass_kg": -0.5944,
+          "static.propeller_clearance_m": -0.0037924240491749904,
+          "static.supply_power_w": -555.1198639455783,
+          "static.thrust_to_weight": -4.787246700800462
+        },
+        "diagnostics": {
+          "energy_model": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "outcome": "{\n  \"battery_remaining_wh\": 21.713633005498792,\n  \"energy_wh\": 1.5963669945012062,\n  \"events\": [\n    {\n      \"energy_wh\": 0.0,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"takeoff\",\n      \"position_m\": [\n        0.0,\n        -3.0,\n        0.1\n      ],\n      \"speed_m_s\": 0.0,\n      \"time_s\": 0.0\n    },\n    {\n      \"energy_wh\": 0.09712403184195514,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"pickup_dwell_started\",\n      \"position_m\": [\n        -7.644410732235439e-18,\n        -2.5003834247274646,\n        1.9969545397454314\n      ],\n      \"speed_m_s\": 0.009647775800950662,\n      \"time_s\": 2.7999999999999132\n    },\n    {\n      \"energy_wh\": 0.18365410344459765,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"payload_attached\",\n      \"position_m\": [\n        -1.565052719901289e-18,\n        -2.5000001194637087,\n        1.9999999950839216\n      ],\n      \"speed_m_s\": 1.039543241161469e-06,\n      \"time_s\": 5.299999999999638\n    },\n    {\n      \"energy_wh\": 0.42002731291260403,\n      \"gate_clearance_m\": 0.5651454951003871,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_0\",\n      \"position_m\": [\n        3.00087643794667,\n        2.5965581763000016,\n        3.1857789450336873\n      ],\n      \"speed_m_s\": 2.7654608762225075,\n      \"time_s\": 9.589571075570888\n    },\n    {\n      \"energy_wh\": 0.5459948077813507,\n      \"gate_clearance_m\": 0.5303741883137252,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_1\",\n      \"position_m\": [\n        6.006113985142676,\n        -1.156193196738542e-15,\n        2.458187315219474\n      ],\n      \"speed_m_s\": 3.5834421556131426,\n      \"time_s\": 10.615139241003588\n    },\n    {\n      \"energy_wh\": 0.6835510355467881,\n      \"gate_clearance_m\": 0.001971014205528615,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_2\",\n      \"position_m\": [\n        3.0150209889632724,\n        -2.5720590952889997,\n        1.7719638180837265\n      ],\n      \"speed_m_s\": 3.6639895867223236,\n      \"time_s\": 11.570130367028115\n    },\n    {\n      \"energy_wh\": 0.8794054573601685,\n      \"gate_clearance_m\": 0.5510271704328942,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_3\",\n      \"position_m\": [\n        -3.0076232680590977,\n        2.584872323755233,\n        1.786019974311092\n      ],\n      \"speed_m_s\": 3.3497544575520317,\n      \"time_s\": 12.460191885560683\n    },\n    {\n      \"energy_wh\": 1.018161659325429,\n      \"gate_clearance_m\": 0.5353923578489845,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_4\",\n      \"position_m\": [\n        -5.9839368406782345,\n        -1.1423154089307275e-15,\n        2.4632054847547336\n      ],\n      \"speed_m_s\": 3.568204984157314,\n      \"time_s\": 13.436710542153264\n    },\n    {\n      \"energy_wh\": 1.155469586140724,\n      \"gate_clearance_m\": 0.532457617408229,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"gate_5\",\n      \"position_m\": [\n        -3.0153266824911404,\n        -2.5715296185671956,\n        3.1530910673415287\n      ],\n      \"speed_m_s\": 3.629963304315301,\n      \"time_s\": 14.398225512287322\n    },\n    {\n      \"energy_wh\": 1.2631646749798198,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9056,\n      \"name\": \"delivery_dwell_started\",\n      \"position_m\": [\n        0.011384025375283045,\n        -0.009334020243691147,\n        3.2994255675806072\n      ],\n      \"speed_m_s\": 0.07045530776651605,\n      \"time_s\": 15.402000000001813\n    },\n    {\n      \"energy_wh\": 1.3900259976056069,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"payload_detached\",\n      \"position_m\": [\n        3.115686317250427e-07,\n        -5.157679966000351e-07,\n        3.300000073879251\n      ],\n      \"speed_m_s\": 2.0338243628741503e-06,\n      \"time_s\": 17.902000000000957\n    },\n    {\n      \"energy_wh\": 1.5098869939265236,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"home_dwell_started\",\n      \"position_m\": [\n        -4.8623938664609356e-05,\n        -2.998300211468671,\n        1.002642404490006\n      ],\n      \"speed_m_s\": 0.005730970547786451,\n      \"time_s\": 21.301999999999072\n    },\n    {\n      \"energy_wh\": 1.5963669945012062,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6055999999999999,\n      \"name\": \"mission_complete\",\n      \"position_m\": [\n        -2.7108297134286793e-09,\n        -2.9999996392512194,\n        1.0000000066283212\n      ],\n      \"speed_m_s\": 3.142240838744821e-06,\n      \"time_s\": 23.801999999997687\n    }\n  ],\n  \"failure_code\": null,\n  \"failure_message\": null,\n  \"final_phase\": \"complete\",\n  \"reserve_margin_wh\": 19.382633005498793,\n  \"success\": true,\n  \"time_s\": 23.801999999997687,\n  \"trajectory\": []\n}",
+          "physics_rollouts": "1",
+          "seed_policy": "Deterministic nominal physics",
+          "selected_plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}"
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "metrics": {
+          "cost_usd": 206.95000000000002,
+          "energy_wh": 1.5963669945012062,
+          "mass_kg": 0.9056,
+          "success": true,
+          "time_s": 23.801999999997687
+        },
+        "provenance": {
+          "backend": "alan-mujoco-4.0.0-delivery-v1",
+          "candidate_id": "93e6aec4d898ed636e38f10db88764b22a71025091c569c241d32e323872646f",
+          "environment_id": "technical_gap_v1:0.43",
+          "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+          "inner_loop_settings": {
+            "dwell_s": 2.5,
+            "max_wall_time_s": 90.0,
+            "payload_density_kg_m3": 300.0,
+            "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 9.48,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 7.995679999999999,\n  \"kp\": 22.278399999999998,\n  \"reference_lap_time_s\": 5.66\n}",
+            "position_tolerance_m": 0.15,
+            "source_request_id": "f61a0e0821f8c6752d1e25df19507b2777993e280e43d14ad6812462ce98acac",
+            "speed_tolerance_m_s": 0.15
+          },
+          "request_id": "12795e710078a68c1cb880fcd8b8c1ce7ab2dcf2c741dc7bfc2db20bec640b26",
+          "schema_version": "1.0",
+          "seed": 0,
+          "task_id": "pickup-deliver-return-v1",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+        },
+        "schema_version": "1.0",
+        "status": "ok"
+      },
+      "role": "winner",
+      "variant": "stricter_dwell"
+    },
+    {
+      "nominal_request_id": "6a77898673e9fa6da0ba0169e02c08aa40de2e2adb24d6be6e7f47aef225c835",
+      "request": {
+        "backend": "alan-mujoco-4.0.0-delivery-v1",
+        "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+        "inner_loop_settings": {
+          "dwell_s": 2.0,
+          "max_wall_time_s": 90.0,
+          "payload_density_kg_m3": 300.0,
+          "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}",
+          "position_tolerance_m": 0.2,
+          "source_request_id": "f5ad3efa81942a90f7b238b762464ca644919083ee5144b75ac46d555a1e7b4d",
+          "speed_tolerance_m_s": 0.2
+        },
+        "mission": {
+          "energy_reserve_fraction": 0.1,
+          "environment_id": "technical_gap_v1:0.41",
+          "max_cost_usd": 300.0,
+          "max_mass_kg": 1.5,
+          "max_time_s": 40.0,
+          "min_thrust_to_weight": 2.0,
+          "path_length_m": 45.346252346531216,
+          "payload_mass_kg": 0.3,
+          "task_id": "pickup-deliver-return-v1"
+        },
+        "schema_version": "1.0",
+        "seed": 0,
+        "vehicle": {
+          "arm_length_m": 0.105,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "battery_energy_wh": 28.86,
+          "battery_max_current_a": 208.0,
+          "components": {
+            "battery_id": "tattu_1300_6s",
+            "frame_id": "estimated_5in",
+            "propulsion_pair_id": "emax_2207_1900_dal5046"
+          },
+          "cost_breakdown_usd": {
+            "battery": 35.99,
+            "fixed_avionics": 40.0,
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "frame": 45.0
+          },
+          "inertia_diagonal_kg_m2": [
+            0.0023145799999999997,
+            0.0023145799999999997,
+            0.0034523599999999994
+          ],
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "nominal_voltage_v": 22.2,
+          "payload_mass_kg": 0.3,
+          "propeller_diameter_m": 0.127,
+          "propulsion_max_power_w": 2797.9752380952377,
+          "rotor_count": 4,
+          "topology": "quad_x",
+          "total_mass_kg": 0.9294,
+          "total_max_thrust_n": 61.49458906349206
+        }
+      },
+      "result": {
+        "artifacts": {},
+        "constraint_violations": {
+          "mission.energy_wh": -25.016997709987834,
+          "mission.required_dwells": 2.0,
+          "mission.required_gates": 4.0,
+          "mission.safety": 1.0,
+          "mission.time_s": 0.0,
+          "static.cost_usd": -91.04999999999998,
+          "static.loaded_gate_clearance_m": -0.05685878358903018,
+          "static.mass_kg": -0.5706,
+          "static.propeller_clearance_m": -0.01649242404917498,
+          "static.supply_power_w": -1811.6247619047617,
+          "static.thrust_to_weight": -4.747044273559076
+        },
+        "diagnostics": {
+          "energy_model": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "outcome": "{\n  \"battery_remaining_wh\": 27.902997709987833,\n  \"energy_wh\": 0.9570022900121655,\n  \"events\": [\n    {\n      \"energy_wh\": 0.0,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"takeoff\",\n      \"position_m\": [\n        0.0,\n        -3.0,\n        0.1\n      ],\n      \"speed_m_s\": 0.0,\n      \"time_s\": 0.0\n    },\n    {\n      \"energy_wh\": 0.10794240844802472,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"pickup_dwell_started\",\n      \"position_m\": [\n        -7.792742205957538e-18,\n        -2.500421179116955,\n        1.9965669094997482\n      ],\n      \"speed_m_s\": 0.012563771735061666,\n      \"time_s\": 2.7999999999999132\n    },\n    {\n      \"energy_wh\": 0.18490908918021212,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"payload_attached\",\n      \"position_m\": [\n        2.878254949901935e-19,\n        -2.500000753443559,\n        2.0000044663683676\n      ],\n      \"speed_m_s\": 1.7205829240754675e-05,\n      \"time_s\": 4.799999999999693\n    },\n    {\n      \"energy_wh\": 0.45893591109785226,\n      \"gate_clearance_m\": 0.5722959347254071,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_0\",\n      \"position_m\": [\n        3.001270125035325,\n        2.5958762902601684,\n        3.186686865958443\n      ],\n      \"speed_m_s\": 2.7127531143265857,\n      \"time_s\": 9.110911520995277\n    },\n    {\n      \"energy_wh\": 0.5990060902396478,\n      \"gate_clearance_m\": 0.52727622716608,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_1\",\n      \"position_m\": [\n        6.000278071357534,\n        1.6115581091824538e-15,\n        2.448846835371565\n      ],\n      \"speed_m_s\": 3.532238954534405,\n      \"time_s\": 10.168592973776995\n    }\n  ],\n  \"failure_code\": \"GATE_ORDER\",\n  \"failure_message\": \"A loaded gate crossing was out of order\",\n  \"final_phase\": \"carry\",\n  \"reserve_margin_wh\": 25.016997709987834,\n  \"success\": false,\n  \"time_s\": 12.086000000000706,\n  \"trajectory\": []\n}",
+          "physics_rollouts": "1",
+          "seed_policy": "Deterministic nominal physics",
+          "selected_plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}"
+        },
+        "failure_code": "GATE_ORDER",
+        "failure_message": "A loaded gate crossing was out of order",
+        "metrics": {
+          "cost_usd": 208.95000000000002,
+          "energy_wh": 0.9570022900121655,
+          "mass_kg": 0.9294,
+          "success": false,
+          "time_s": 12.086000000000706
+        },
+        "provenance": {
+          "backend": "alan-mujoco-4.0.0-delivery-v1",
+          "candidate_id": "4a20dbb46ea2c32371a7198b89e7fcf36684d27108e79fda96ad7bc04264f923",
+          "environment_id": "technical_gap_v1:0.41",
+          "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+          "inner_loop_settings": {
+            "dwell_s": 2.0,
+            "max_wall_time_s": 90.0,
+            "payload_density_kg_m3": 300.0,
+            "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}",
+            "position_tolerance_m": 0.2,
+            "source_request_id": "f5ad3efa81942a90f7b238b762464ca644919083ee5144b75ac46d555a1e7b4d",
+            "speed_tolerance_m_s": 0.2
+          },
+          "request_id": "7f1bcb14386d5995444559c89435cceed1940ed5fe1c62fdd9505e7ca8019cfb",
+          "schema_version": "1.0",
+          "seed": 0,
+          "task_id": "pickup-deliver-return-v1",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+        },
+        "schema_version": "1.0",
+        "status": "ok"
+      },
+      "role": "fixed",
+      "variant": "smaller_opening"
+    },
+    {
+      "nominal_request_id": "6a77898673e9fa6da0ba0169e02c08aa40de2e2adb24d6be6e7f47aef225c835",
+      "request": {
+        "backend": "alan-mujoco-4.0.0-delivery-v1",
+        "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+        "inner_loop_settings": {
+          "dwell_s": 2.0,
+          "max_wall_time_s": 90.0,
+          "payload_density_kg_m3": 300.0,
+          "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}",
+          "position_tolerance_m": 0.2,
+          "source_request_id": "f5ad3efa81942a90f7b238b762464ca644919083ee5144b75ac46d555a1e7b4d",
+          "speed_tolerance_m_s": 0.2
+        },
+        "mission": {
+          "energy_reserve_fraction": 0.1,
+          "environment_id": "technical_gap_v1:0.43",
+          "max_cost_usd": 300.0,
+          "max_mass_kg": 1.5,
+          "max_time_s": 40.0,
+          "min_thrust_to_weight": 2.0,
+          "path_length_m": 45.346252346531216,
+          "payload_mass_kg": 0.35,
+          "task_id": "pickup-deliver-return-v1"
+        },
+        "schema_version": "1.0",
+        "seed": 0,
+        "vehicle": {
+          "arm_length_m": 0.105,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "battery_energy_wh": 28.86,
+          "battery_max_current_a": 208.0,
+          "components": {
+            "battery_id": "tattu_1300_6s",
+            "frame_id": "estimated_5in",
+            "propulsion_pair_id": "emax_2207_1900_dal5046"
+          },
+          "cost_breakdown_usd": {
+            "battery": 35.99,
+            "fixed_avionics": 40.0,
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "frame": 45.0
+          },
+          "inertia_diagonal_kg_m2": [
+            0.002461049421223011,
+            0.002461049421223011,
+            0.003598829421223011
+          ],
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "nominal_voltage_v": 22.2,
+          "payload_mass_kg": 0.35,
+          "propeller_diameter_m": 0.127,
+          "propulsion_max_power_w": 2797.9752380952377,
+          "rotor_count": 4,
+          "topology": "quad_x",
+          "total_mass_kg": 0.9793999999999999,
+          "total_max_thrust_n": 61.49458906349206
+        }
+      },
+      "result": {
+        "artifacts": {},
+        "constraint_violations": {
+          "mission.energy_wh": -24.1609048450821,
+          "mission.required_dwells": 0.0,
+          "mission.required_gates": 0.0,
+          "mission.safety": 0.0,
+          "mission.time_s": 0.0,
+          "static.cost_usd": -91.04999999999998,
+          "static.loaded_gate_clearance_m": -0.0768587835890302,
+          "static.mass_kg": -0.5206000000000001,
+          "static.propeller_clearance_m": -0.01649242404917498,
+          "static.supply_power_w": -1811.6247619047617,
+          "static.thrust_to_weight": -4.4025964343943285
+        },
+        "diagnostics": {
+          "energy_model": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "outcome": "{\n  \"battery_remaining_wh\": 27.0469048450821,\n  \"energy_wh\": 1.8130951549178995,\n  \"events\": [\n    {\n      \"energy_wh\": 0.0,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"takeoff\",\n      \"position_m\": [\n        0.0,\n        -3.0,\n        0.1\n      ],\n      \"speed_m_s\": 0.0,\n      \"time_s\": 0.0\n    },\n    {\n      \"energy_wh\": 0.10794240844802472,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"pickup_dwell_started\",\n      \"position_m\": [\n        -7.792742205957538e-18,\n        -2.500421179116955,\n        1.9965669094997482\n      ],\n      \"speed_m_s\": 0.012563771735061666,\n      \"time_s\": 2.7999999999999132\n    },\n    {\n      \"energy_wh\": 0.18490908918021212,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"payload_attached\",\n      \"position_m\": [\n        2.878254949901935e-19,\n        -2.500000753443559,\n        2.0000044663683676\n      ],\n      \"speed_m_s\": 1.7205829240754675e-05,\n      \"time_s\": 4.799999999999693\n    },\n    {\n      \"energy_wh\": 0.47728449847183435,\n      \"gate_clearance_m\": 0.5722334368193909,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"gate_0\",\n      \"position_m\": [\n        3.0012192748969126,\n        2.5959643652834656,\n        3.186624368052427\n      ],\n      \"speed_m_s\": 2.713128985019076,\n      \"time_s\": 9.110883391900549\n    },\n    {\n      \"energy_wh\": 0.6285767985347479,\n      \"gate_clearance_m\": 0.5270738780211868,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"gate_1\",\n      \"position_m\": [\n        6.000631862471344,\n        9.95080753907196e-16,\n        2.4486444862266716\n      ],\n      \"speed_m_s\": 3.5322820072722307,\n      \"time_s\": 10.16844427582107\n    },\n    {\n      \"energy_wh\": 0.7915031056781366,\n      \"gate_clearance_m\": 0.0006995047118031339,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"gate_2\",\n      \"position_m\": [\n        3.020740753317496,\n        -2.5621521728201593,\n        1.7644497898897369\n      ],\n      \"speed_m_s\": 3.619153147505751,\n      \"time_s\": 11.155162372369926\n    },\n    {\n      \"energy_wh\": 1.0151427355566893,\n      \"gate_clearance_m\": 0.5274229240075128,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"gate_3\",\n      \"position_m\": [\n        -2.9983750594298915,\n        2.6008906909800205,\n        1.7561732091854465\n      ],\n      \"speed_m_s\": 3.3118824515362792,\n      \"time_s\": 12.084849792873564\n    },\n    {\n      \"energy_wh\": 1.1783810129981418,\n      \"gate_clearance_m\": 0.5254677170028532,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"gate_4\",\n      \"position_m\": [\n        -5.981443209584163,\n        2.6445859391266424e-15,\n        2.447038325208338\n      ],\n      \"speed_m_s\": 3.5502588502694454,\n      \"time_s\": 13.08484133099226\n    },\n    {\n      \"energy_wh\": 1.3408215672530932,\n      \"gate_clearance_m\": 0.5289008493643401,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"gate_5\",\n      \"position_m\": [\n        -3.018237484515485,\n        -2.566487961570249,\n        3.1432917805973757\n      ],\n      \"speed_m_s\": 3.633809959290618,\n      \"time_s\": 14.080815505588474\n    },\n    {\n      \"energy_wh\": 1.4665210759441394,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9793999999999999,\n      \"name\": \"delivery_dwell_started\",\n      \"position_m\": [\n        0.018286037655444107,\n        -0.003916824530522186,\n        3.284102548780141\n      ],\n      \"speed_m_s\": 0.13651148514377975,\n      \"time_s\": 15.114000000001717\n    },\n    {\n      \"energy_wh\": 1.5858398978119586,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"payload_detached\",\n      \"position_m\": [\n        -2.748696967002349e-05,\n        6.176704131927378e-06,\n        3.2999990467425118\n      ],\n      \"speed_m_s\": 0.00010414558842365397,\n      \"time_s\": 17.114000000001393\n    },\n    {\n      \"energy_wh\": 1.7361243453312845,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"home_dwell_started\",\n      \"position_m\": [\n        0.010871764464671856,\n        -3.011042213636076,\n        1.0032731745527754\n      ],\n      \"speed_m_s\": 0.08231317766417641,\n      \"time_s\": 20.51399999999951\n    },\n    {\n      \"energy_wh\": 1.8130951549178995,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"mission_complete\",\n      \"position_m\": [\n        -1.061263528134213e-06,\n        -2.999998996826223,\n        0.9999989207154556\n      ],\n      \"speed_m_s\": 5.855025622663254e-05,\n      \"time_s\": 22.5139999999984\n    }\n  ],\n  \"failure_code\": null,\n  \"failure_message\": null,\n  \"final_phase\": \"complete\",\n  \"reserve_margin_wh\": 24.1609048450821,\n  \"success\": true,\n  \"time_s\": 22.5139999999984,\n  \"trajectory\": []\n}",
+          "physics_rollouts": "1",
+          "seed_policy": "Deterministic nominal physics",
+          "selected_plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}"
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "metrics": {
+          "cost_usd": 208.95000000000002,
+          "energy_wh": 1.8130951549178995,
+          "mass_kg": 0.9793999999999999,
+          "success": true,
+          "time_s": 22.5139999999984
+        },
+        "provenance": {
+          "backend": "alan-mujoco-4.0.0-delivery-v1",
+          "candidate_id": "4a20dbb46ea2c32371a7198b89e7fcf36684d27108e79fda96ad7bc04264f923",
+          "environment_id": "technical_gap_v1:0.43",
+          "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+          "inner_loop_settings": {
+            "dwell_s": 2.0,
+            "max_wall_time_s": 90.0,
+            "payload_density_kg_m3": 300.0,
+            "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}",
+            "position_tolerance_m": 0.2,
+            "source_request_id": "f5ad3efa81942a90f7b238b762464ca644919083ee5144b75ac46d555a1e7b4d",
+            "speed_tolerance_m_s": 0.2
+          },
+          "request_id": "ee41cee1d00b8acad11ede4e65a07ecee2c0f4625d67fb0a7ea7cdbb570dd944",
+          "schema_version": "1.0",
+          "seed": 0,
+          "task_id": "pickup-deliver-return-v1",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+        },
+        "schema_version": "1.0",
+        "status": "ok"
+      },
+      "role": "fixed",
+      "variant": "heavier_cargo"
+    },
+    {
+      "nominal_request_id": "6a77898673e9fa6da0ba0169e02c08aa40de2e2adb24d6be6e7f47aef225c835",
+      "request": {
+        "backend": "alan-mujoco-4.0.0-delivery-v1",
+        "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+        "inner_loop_settings": {
+          "dwell_s": 2.5,
+          "max_wall_time_s": 90.0,
+          "payload_density_kg_m3": 300.0,
+          "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}",
+          "position_tolerance_m": 0.15,
+          "source_request_id": "f5ad3efa81942a90f7b238b762464ca644919083ee5144b75ac46d555a1e7b4d",
+          "speed_tolerance_m_s": 0.15
+        },
+        "mission": {
+          "energy_reserve_fraction": 0.1,
+          "environment_id": "technical_gap_v1:0.43",
+          "max_cost_usd": 300.0,
+          "max_mass_kg": 1.5,
+          "max_time_s": 40.0,
+          "min_thrust_to_weight": 2.0,
+          "path_length_m": 45.346252346531216,
+          "payload_mass_kg": 0.3,
+          "task_id": "pickup-deliver-return-v1"
+        },
+        "schema_version": "1.0",
+        "seed": 0,
+        "vehicle": {
+          "arm_length_m": 0.105,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "battery_energy_wh": 28.86,
+          "battery_max_current_a": 208.0,
+          "components": {
+            "battery_id": "tattu_1300_6s",
+            "frame_id": "estimated_5in",
+            "propulsion_pair_id": "emax_2207_1900_dal5046"
+          },
+          "cost_breakdown_usd": {
+            "battery": 35.99,
+            "fixed_avionics": 40.0,
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "frame": 45.0
+          },
+          "inertia_diagonal_kg_m2": [
+            0.0023145799999999997,
+            0.0023145799999999997,
+            0.0034523599999999994
+          ],
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "nominal_voltage_v": 22.2,
+          "payload_mass_kg": 0.3,
+          "propeller_diameter_m": 0.127,
+          "propulsion_max_power_w": 2797.9752380952377,
+          "rotor_count": 4,
+          "topology": "quad_x",
+          "total_mass_kg": 0.9294,
+          "total_max_thrust_n": 61.49458906349206
+        }
+      },
+      "result": {
+        "artifacts": {},
+        "constraint_violations": {
+          "mission.energy_wh": -24.193710851826914,
+          "mission.required_dwells": 0.0,
+          "mission.required_gates": 0.0,
+          "mission.safety": 0.0,
+          "mission.time_s": 0.0,
+          "static.cost_usd": -91.04999999999998,
+          "static.loaded_gate_clearance_m": -0.0768587835890302,
+          "static.mass_kg": -0.5706,
+          "static.propeller_clearance_m": -0.01649242404917498,
+          "static.supply_power_w": -1811.6247619047617,
+          "static.thrust_to_weight": -4.747044273559076
+        },
+        "diagnostics": {
+          "energy_model": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "outcome": "{\n  \"battery_remaining_wh\": 27.079710851826913,\n  \"energy_wh\": 1.7802891481730854,\n  \"events\": [\n    {\n      \"energy_wh\": 0.0,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"takeoff\",\n      \"position_m\": [\n        0.0,\n        -3.0,\n        0.1\n      ],\n      \"speed_m_s\": 0.0,\n      \"time_s\": 0.0\n    },\n    {\n      \"energy_wh\": 0.10794240844802472,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"pickup_dwell_started\",\n      \"position_m\": [\n        -7.792742205957538e-18,\n        -2.500421179116955,\n        1.9965669094997482\n      ],\n      \"speed_m_s\": 0.012563771735061666,\n      \"time_s\": 2.7999999999999132\n    },\n    {\n      \"energy_wh\": 0.20413916928539408,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"payload_attached\",\n      \"position_m\": [\n        -9.765819225085516e-19,\n        -2.5000003599250986,\n        2.0000004155432634\n      ],\n      \"speed_m_s\": 2.6285546832784915e-06,\n      \"time_s\": 5.299999999999638\n    },\n    {\n      \"energy_wh\": 0.4781661551380327,\n      \"gate_clearance_m\": 0.5722959330947808,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_0\",\n      \"position_m\": [\n        3.0012701247585984,\n        2.595876290739467,\n        3.186686864327817\n      ],\n      \"speed_m_s\": 2.712753119792395,\n      \"time_s\": 9.610911521162935\n    },\n    {\n      \"energy_wh\": 0.6182363341951783,\n      \"gate_clearance_m\": 0.5272762271402771,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_1\",\n      \"position_m\": [\n        6.000278071370061,\n        -2.5695591487906455e-15,\n        2.448846835345762\n      ],\n      \"speed_m_s\": 3.532238954524913,\n      \"time_s\": 10.668592973754052\n    },\n    {\n      \"energy_wh\": 0.7691434098027276,\n      \"gate_clearance_m\": 0.0008018029616959632,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_2\",\n      \"position_m\": [\n        3.020966063869735,\n        -2.561761923496202,\n        1.7645520881396297\n      ],\n      \"speed_m_s\": 3.618830206554669,\n      \"time_s\": 11.655207893617018\n    },\n    {\n      \"energy_wh\": 0.9762317546962604,\n      \"gate_clearance_m\": 0.5274424588640112,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_3\",\n      \"position_m\": [\n        -2.9989427107231053,\n        2.59990749009919,\n        1.756192744041945\n      ],\n      \"speed_m_s\": 3.3065335719240014,\n      \"time_s\": 12.585990734522706\n    },\n    {\n      \"energy_wh\": 1.1274379622517494,\n      \"gate_clearance_m\": 0.5256441497269566,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_4\",\n      \"position_m\": [\n        -5.981126904313972,\n        2.2551405187698492e-15,\n        2.4472147579324415\n      ],\n      \"speed_m_s\": 3.550013043918191,\n      \"time_s\": 13.585009247379407\n    },\n    {\n      \"energy_wh\": 1.2778265685653685,\n      \"gate_clearance_m\": 0.5289977888675284,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"gate_5\",\n      \"position_m\": [\n        -3.018386310841457,\n        -2.566230186812161,\n        3.143388720100564\n      ],\n      \"speed_m_s\": 3.633769772967922,\n      \"time_s\": 14.580928510700145\n    },\n    {\n      \"energy_wh\": 1.3945018830965186,\n      \"gate_clearance_m\": null,\n      \"loaded\": true,\n      \"mass_kg\": 0.9294,\n      \"name\": \"delivery_dwell_started\",\n      \"position_m\": [\n        0.017932248391027156,\n        -0.0043428740835346445,\n        3.284075550433446\n      ],\n      \"speed_m_s\": 0.135776888984835,\n      \"time_s\": 15.614000000001884\n    },\n    {\n      \"energy_wh\": 1.5338549197258433,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"payload_detached\",\n      \"position_m\": [\n        -8.829178595230033e-07,\n        4.576864567672676e-07,\n        3.2999998564745434\n      ],\n      \"speed_m_s\": 2.4333988138693224e-05,\n      \"time_s\": 18.11400000000084\n    },\n    {\n      \"energy_wh\": 1.6840856162273137,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"home_dwell_started\",\n      \"position_m\": [\n        0.011288912433592613,\n        -3.011536263696894,\n        1.0033776226007156\n      ],\n      \"speed_m_s\": 0.08563173417323777,\n      \"time_s\": 21.513999999998955\n    },\n    {\n      \"energy_wh\": 1.7802891481730854,\n      \"gate_clearance_m\": null,\n      \"loaded\": false,\n      \"mass_kg\": 0.6294,\n      \"name\": \"mission_complete\",\n      \"position_m\": [\n        3.309193087692245e-06,\n        -3.0000032559292453,\n        0.9999999956776721\n      ],\n      \"speed_m_s\": 8.983598391764501e-06,\n      \"time_s\": 24.01399999999757\n    }\n  ],\n  \"failure_code\": null,\n  \"failure_message\": null,\n  \"final_phase\": \"complete\",\n  \"reserve_margin_wh\": 24.193710851826914,\n  \"success\": true,\n  \"time_s\": 24.01399999999757,\n  \"trajectory\": []\n}",
+          "physics_rollouts": "1",
+          "seed_policy": "Deterministic nominal physics",
+          "selected_plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}"
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "metrics": {
+          "cost_usd": 208.95000000000002,
+          "energy_wh": 1.7802891481730854,
+          "mass_kg": 0.9294,
+          "success": true,
+          "time_s": 24.01399999999757
+        },
+        "provenance": {
+          "backend": "alan-mujoco-4.0.0-delivery-v1",
+          "candidate_id": "4a20dbb46ea2c32371a7198b89e7fcf36684d27108e79fda96ad7bc04264f923",
+          "environment_id": "technical_gap_v1:0.43",
+          "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+          "inner_loop_settings": {
+            "dwell_s": 2.5,
+            "max_wall_time_s": 90.0,
+            "payload_density_kg_m3": 300.0,
+            "plan": "{\n  \"corner_contraction\": 0.0,\n  \"feedforward_scale\": 1.0,\n  \"gate_slowdown\": 0.417,\n  \"k_att\": 12.0,\n  \"k_rate_rp\": 28.0,\n  \"k_rate_yaw\": 12.0,\n  \"kd\": 6.776,\n  \"kp\": 16.0,\n  \"reference_lap_time_s\": 5.85375\n}",
+            "position_tolerance_m": 0.15,
+            "source_request_id": "f5ad3efa81942a90f7b238b762464ca644919083ee5144b75ac46d555a1e7b4d",
+            "speed_tolerance_m_s": 0.15
+          },
+          "request_id": "88340edf497ca621994cea3c3b7c600c3715be9cfd3c5d5f3f42fc36b36505df",
+          "schema_version": "1.0",
+          "seed": 0,
+          "task_id": "pickup-deliver-return-v1",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+        },
+        "schema_version": "1.0",
+        "status": "ok"
+      },
+      "role": "fixed",
+      "variant": "stricter_dwell"
+    }
+  ]
+}

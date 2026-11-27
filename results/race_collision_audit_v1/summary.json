@@ -1,0 +1,18 @@
+{
+  "changed_source_outcomes": [],
+  "distinct_audit_rollouts": 245,
+  "format": "task2drone-race-collision-audit-v1",
+  "known_successes_lost": 0,
+  "max_abs_lap_energy_delta_wh": 0.0,
+  "max_abs_lap_time_delta_s": 0.0,
+  "max_abs_shared_gate_crossing_delta_s": 0.0,
+  "source_success_count": 253,
+  "source_successes": {
+    "frozen_validation": 56,
+    "nominal_sweep": 16,
+    "refinements": 4,
+    "retiming_test": 91,
+    "retiming_training": 86
+  },
+  "unknown_outcomes": 0
+}

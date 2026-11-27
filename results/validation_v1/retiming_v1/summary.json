@@ -1,0 +1,396 @@
+{
+  "designs": [
+    {
+      "case_id": "0.3 kg / 0.50 m",
+      "chosen_multiplier": 2.0,
+      "chosen_variant_id": "c76d8f940d8d2dd482eac907b3c24d98f4f4107f5395e16fa3ce4e3d39e1218f",
+      "role": "Co-design",
+      "source_plan_id": "946186a84da93fab41d38f1f1f4c41fedb65fa1de0c2b45f544e06eff585e1d3",
+      "test_pair_comparison_retimed_minus_unretimed": {
+        "iid_pair_counts": {
+          "both_succeeded": 3,
+          "left_only": 13,
+          "neither_succeeded": 4,
+          "right_only": 0,
+          "unknown": 0
+        },
+        "median_paired_energy_delta_wh_left_minus_right": -0.7367541791212239,
+        "median_paired_time_delta_s_left_minus_right": 3.9553965179007484
+      },
+      "test_retimed": {
+        "iid": {
+          "failure_codes": {
+            "GATE_ORDER": 4
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 0.7372001871503988,
+            "lap_time_s": 8.039075037571488
+          },
+          "mission_failures": 4,
+          "observed_success_fraction_bounds": [
+            0.8,
+            0.8
+          ],
+          "successes": 16,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.5839825677481064,
+            0.919342337420202
+          ]
+        },
+        "nominal_lap_energy_wh": 0.7179872317878477,
+        "nominal_lap_time_s": 8.042381999093337,
+        "status_nominal": "success"
+      },
+      "test_unretimed": {
+        "iid": {
+          "failure_codes": {
+            "COLLISION": 17
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 1.4457598702400563,
+            "lap_time_s": 4.087170076583391
+          },
+          "mission_failures": 17,
+          "observed_success_fraction_bounds": [
+            0.15,
+            0.15
+          ],
+          "successes": 3,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.052368745896216595,
+            0.36041886474075696
+          ]
+        },
+        "nominal_lap_energy_wh": 1.4415830462995651,
+        "nominal_lap_time_s": 4.066182612509657,
+        "status_nominal": "success"
+      },
+      "training": [
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.0,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.2,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.5,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 2.0,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "training_status": "selected"
+    },
+    {
+      "case_id": "0.3 kg / 0.50 m",
+      "chosen_multiplier": 1.2,
+      "chosen_variant_id": "e24a1de49e758be54bcb9b81fe8e7dfa4874adeaa99123ef44aec214828948cc",
+      "role": "Fixed hardware",
+      "source_plan_id": "3ffa37647182afde68d02ac83ab1bc7c84907713a5989568495df008717d3907",
+      "test_pair_comparison_retimed_minus_unretimed": {
+        "iid_pair_counts": {
+          "both_succeeded": 3,
+          "left_only": 9,
+          "neither_succeeded": 8,
+          "right_only": 0,
+          "unknown": 0
+        },
+        "median_paired_energy_delta_wh_left_minus_right": -0.14010879509911256,
+        "median_paired_time_delta_s_left_minus_right": 1.1505284519657355
+      },
+      "test_retimed": {
+        "iid": {
+          "failure_codes": {
+            "GATE_ORDER": 8
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 0.6832929859093959,
+            "lap_time_s": 6.898741216861314
+          },
+          "mission_failures": 8,
+          "observed_success_fraction_bounds": [
+            0.6,
+            0.6
+          ],
+          "successes": 12,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.38658150076225317,
+            0.7811934676271829
+          ]
+        },
+        "nominal_lap_energy_wh": 0.6738564316086195,
+        "nominal_lap_time_s": 6.9025885274994625,
+        "status_nominal": "success"
+      },
+      "test_unretimed": {
+        "iid": {
+          "failure_codes": {
+            "COLLISION": 3,
+            "GATE_ORDER": 14
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 0.8183369280725549,
+            "lap_time_s": 5.747052230849754
+          },
+          "mission_failures": 17,
+          "observed_success_fraction_bounds": [
+            0.15,
+            0.15
+          ],
+          "successes": 3,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.052368745896216595,
+            0.36041886474075696
+          ]
+        },
+        "nominal_lap_energy_wh": 0.8134382978258341,
+        "nominal_lap_time_s": 5.753535274053434,
+        "status_nominal": "success"
+      },
+      "training": [
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.0,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.2,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.5,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 2.0,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "training_status": "selected"
+    },
+    {
+      "case_id": "0.6 kg / 0.70 m",
+      "chosen_multiplier": 1.5,
+      "chosen_variant_id": "ec7332f2a23329a68452e1861dedae5575dc0146140aa9c9cce07c50d53a7d2b",
+      "role": "Co-design",
+      "source_plan_id": "92aa34c632564651d5c0e4fadb850b0ebca7fecfc45c402177d375e7b6e00f39",
+      "test_pair_comparison_retimed_minus_unretimed": {
+        "iid_pair_counts": {
+          "both_succeeded": 4,
+          "left_only": 14,
+          "neither_succeeded": 2,
+          "right_only": 0,
+          "unknown": 0
+        },
+        "median_paired_energy_delta_wh_left_minus_right": -0.8296955822067035,
+        "median_paired_time_delta_s_left_minus_right": 1.96053140304114
+      },
+      "test_retimed": {
+        "iid": {
+          "failure_codes": {
+            "COLLISION": 2
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 1.1451445258777402,
+            "lap_time_s": 6.057378309659341
+          },
+          "mission_failures": 2,
+          "observed_success_fraction_bounds": [
+            0.9,
+            0.9
+          ],
+          "successes": 18,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.6989663547715128,
+            0.9721335187862319
+          ]
+        },
+        "nominal_lap_energy_wh": 1.0555352180388515,
+        "nominal_lap_time_s": 6.064045321248111,
+        "status_nominal": "success"
+      },
+      "test_unretimed": {
+        "iid": {
+          "failure_codes": {
+            "COLLISION": 15,
+            "GATE_ORDER": 1
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 1.8990840352328489,
+            "lap_time_s": 4.100518318545102
+          },
+          "mission_failures": 16,
+          "observed_success_fraction_bounds": [
+            0.2,
+            0.2
+          ],
+          "successes": 4,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.08065766257979806,
+            0.41601743225189364
+          ]
+        },
+        "nominal_lap_energy_wh": 1.8284786487656914,
+        "nominal_lap_time_s": 4.084564211415639,
+        "status_nominal": "success"
+      },
+      "training": [
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.0,
+          "successes": 4,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.2,
+          "successes": 5,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.5,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 2.0,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "training_status": "selected"
+    },
+    {
+      "case_id": "0.6 kg / 0.70 m",
+      "chosen_multiplier": 1.5,
+      "chosen_variant_id": "533c2f6c277e74c797ff0c27fd77ba1279c337da6fae293ff4fa02be1f262626",
+      "role": "Fixed hardware",
+      "source_plan_id": "bf75ab5c68c6560fdd393c768ea14a8a8da5cf521c4ee2a2cd643739edc60dd2",
+      "test_pair_comparison_retimed_minus_unretimed": {
+        "iid_pair_counts": {
+          "both_succeeded": 7,
+          "left_only": 13,
+          "neither_succeeded": 0,
+          "right_only": 0,
+          "unknown": 0
+        },
+        "median_paired_energy_delta_wh_left_minus_right": -0.6061598186377708,
+        "median_paired_time_delta_s_left_minus_right": 2.2965761056473575
+      },
+      "test_retimed": {
+        "iid": {
+          "failure_codes": {},
+          "medians_given_success": {
+            "lap_energy_wh": 1.0417370951765927,
+            "lap_time_s": 6.855700073283595
+          },
+          "mission_failures": 0,
+          "observed_success_fraction_bounds": [
+            1.0,
+            1.0
+          ],
+          "successes": 20,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "nominal_lap_energy_wh": 1.001178397362255,
+        "nominal_lap_time_s": 6.859340424903359,
+        "status_nominal": "success"
+      },
+      "test_unretimed": {
+        "iid": {
+          "failure_codes": {
+            "COLLISION": 10,
+            "GATE_ORDER": 3
+          },
+          "medians_given_success": {
+            "lap_energy_wh": 1.6161642729981769,
+            "lap_time_s": 4.560027238218986
+          },
+          "mission_failures": 13,
+          "observed_success_fraction_bounds": [
+            0.35,
+            0.35
+          ],
+          "successes": 7,
+          "trials": 20,
+          "unknown": 0,
+          "wilson_95": [
+            0.1811918241010821,
+            0.5671457233147637
+          ]
+        },
+        "nominal_lap_energy_wh": 1.6419834515254925,
+        "nominal_lap_time_s": 4.576977758691888,
+        "status_nominal": "success"
+      },
+      "training": [
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.0,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "multiplier": 1.2,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": 6.858486123450535,
+          "multiplier": 1.5,
+          "successes": 8,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": 9.10249472604906,
+          "multiplier": 2.0,
+          "successes": 8,
+          "unknown": 0
+        }
+      ],
+      "training_status": "selected"
+    }
+  ],
+  "format": "task2drone-racing-retiming-v1",
+  "test_flights": 168,
+  "training_flights": 128
+}

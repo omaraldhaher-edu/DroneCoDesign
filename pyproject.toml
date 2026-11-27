@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "task2drone"
-version = "0.1.0"
-description = "Synthetic outer/inner interface for drone co-design"
+version = "0.2.0"
+description = "Task-driven drone hardware, behavior and sensing co-design"
 requires-python = ">=3.11"
 dependencies = []
 

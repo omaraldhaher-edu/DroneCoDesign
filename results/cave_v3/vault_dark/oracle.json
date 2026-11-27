@@ -1,0 +1,66 @@
+{
+  "backend_evaluations": 72,
+  "best_bom": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "cost_breakdown_usd": {
+      "battery": 35.99,
+      "fixed_avionics": 40.0,
+      "four_motor_prop_esc_units": 117.96,
+      "frame": 981.0
+    },
+    "inertia_diagonal_kg_m2": [
+      0.00443904,
+      0.00443904,
+      0.00757104
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.0,
+    "propeller_diameter_m": 0.1778,
+    "propulsion_max_power_w": 3528.4810884353737,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0953,
+    "total_max_thrust_n": 80.3691659047619
+  },
+  "best_candidate": {
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_7in~depth_thermal~fast",
+    "propulsion_pair_id": "emax_2807_1300_hq743"
+  },
+  "best_metrics_mean": {
+    "cost_usd": 1174.95,
+    "energy_wh": 1.1731666474279108,
+    "mass_kg": 1.0953,
+    "time_s": 17.010667533060232
+  },
+  "best_objective": 17.010667533060232,
+  "build_rejections": 24,
+  "cache_hits": 0,
+  "candidate_trials": 96,
+  "duplicate_proposals": 0,
+  "enumeration_complete": true,
+  "evaluations_to_first_feasible": 1,
+  "feasibility_rate": 0.16666666666666666,
+  "feasible_trials": 16,
+  "generations": 0,
+  "infeasibility_proven": false,
+  "method": "exhaustive",
+  "objective": "time_s",
+  "optimality_proven": true,
+  "optimizer_seed": 0,
+  "search_space_size": 96,
+  "static_rejections": 0,
+  "stop_reason": "space_exhausted",
+  "time_to_first_feasible_s": 6.085654958034866,
+  "wall_time_s": 269.10708529199474
+}

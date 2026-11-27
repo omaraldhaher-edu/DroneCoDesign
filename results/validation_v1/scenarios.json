@@ -1,0 +1,422 @@
+[
+  {
+    "drag_scale": 1.0,
+    "kind": "nominal",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "nominal",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.202718836726934,
+    "kind": "iid",
+    "mass_scale": 0.9536891449932351,
+    "motor_lag_scale": 0.9360407746842375,
+    "scenario_id": "iid-001",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9392416273996159,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.332254878168996,
+      -0.4256885279048719
+    ]
+  },
+  {
+    "drag_scale": 0.7970302051209124,
+    "kind": "iid",
+    "mass_scale": 1.045270270066577,
+    "motor_lag_scale": 0.8389436558497261,
+    "scenario_id": "iid-002",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9402064650406669,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.863426776039514,
+      1.6692510594057604
+    ]
+  },
+  {
+    "drag_scale": 1.0896206117725185,
+    "kind": "iid",
+    "mass_scale": 1.0245420993894434,
+    "motor_lag_scale": 1.2472723870250537,
+    "scenario_id": "iid-003",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9061232781979947,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.3971629227027251,
+      0.8542249440942986
+    ]
+  },
+  {
+    "drag_scale": 1.0100390115979359,
+    "kind": "iid",
+    "mass_scale": 1.0348171204536794,
+    "motor_lag_scale": 1.1896085919488137,
+    "scenario_id": "iid-004",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9081916646433095,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.30760797068640144,
+      0.5841561548860157
+    ]
+  },
+  {
+    "drag_scale": 0.7206733116183545,
+    "kind": "iid",
+    "mass_scale": 1.0178109791467647,
+    "motor_lag_scale": 1.013442923601798,
+    "scenario_id": "iid-005",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0121883231485447,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.8746923662506103,
+      1.1430780661463094
+    ]
+  },
+  {
+    "drag_scale": 1.1956885110374855,
+    "kind": "iid",
+    "mass_scale": 1.0286100480789502,
+    "motor_lag_scale": 1.2223554079490329,
+    "scenario_id": "iid-006",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9253464978762818,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.380859009174297,
+      0.8602066459955449
+    ]
+  },
+  {
+    "drag_scale": 0.8698122476210727,
+    "kind": "iid",
+    "mass_scale": 1.001156444950096,
+    "motor_lag_scale": 1.201272752180916,
+    "scenario_id": "iid-007",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9686719979643579,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      1.9435795697344287,
+      0.10727173408532442
+    ]
+  },
+  {
+    "drag_scale": 1.2179056695309372,
+    "kind": "iid",
+    "mass_scale": 1.0167355103074396,
+    "motor_lag_scale": 0.91990637066433,
+    "scenario_id": "iid-008",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0327930476584566,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -0.7453521883968741,
+      -1.6814152155139497
+    ]
+  },
+  {
+    "drag_scale": 1.102435488280465,
+    "kind": "iid",
+    "mass_scale": 0.9668287885003479,
+    "motor_lag_scale": 0.8110725238097618,
+    "scenario_id": "iid-009",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9124391668339972,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.3984975129656081,
+      -1.8371619933147634
+    ]
+  },
+  {
+    "drag_scale": 0.8520683955156143,
+    "kind": "iid",
+    "mass_scale": 0.9796741666041412,
+    "motor_lag_scale": 0.9997284969664257,
+    "scenario_id": "iid-010",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9416267633423523,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.9520445736395264,
+      0.4321435783103649
+    ]
+  },
+  {
+    "drag_scale": 1.1680838042422577,
+    "kind": "iid",
+    "mass_scale": 0.9611666267858033,
+    "motor_lag_scale": 1.2349874708112385,
+    "scenario_id": "iid-011",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0160867767268427,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.058456762702795206,
+      1.1758500247047716
+    ]
+  },
+  {
+    "drag_scale": 0.8541166771939681,
+    "kind": "iid",
+    "mass_scale": 0.9796446019206185,
+    "motor_lag_scale": 1.194943693202493,
+    "scenario_id": "iid-012",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9639582487501313,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.6036006413342423,
+      -1.8387190726992255
+    ]
+  },
+  {
+    "drag_scale": 0.7459655978386843,
+    "kind": "iid",
+    "mass_scale": 1.0192696464890705,
+    "motor_lag_scale": 0.8187559151319967,
+    "scenario_id": "iid-013",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9919343236310776,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.625126840339834,
+      0.9446997510460777
+    ]
+  },
+  {
+    "drag_scale": 0.8764268666200666,
+    "kind": "iid",
+    "mass_scale": 1.0472336599398298,
+    "motor_lag_scale": 0.9205391517334499,
+    "scenario_id": "iid-014",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9858030942208682,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.7924851477301686,
+      -0.10401177235923065
+    ]
+  },
+  {
+    "drag_scale": 1.055420831500664,
+    "kind": "iid",
+    "mass_scale": 0.9775322911839321,
+    "motor_lag_scale": 0.9205685704310442,
+    "scenario_id": "iid-015",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0209199178547173,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -0.45124872349102185,
+      -0.8022500257143537
+    ]
+  },
+  {
+    "drag_scale": 0.7190474677834563,
+    "kind": "iid",
+    "mass_scale": 1.003901296804624,
+    "motor_lag_scale": 1.0581815126651202,
+    "scenario_id": "iid-016",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9447869466247212,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.6021299908944333,
+      -0.7355044136490085
+    ]
+  },
+  {
+    "drag_scale": 0.918119589171303,
+    "kind": "iid",
+    "mass_scale": 1.0449207603225708,
+    "motor_lag_scale": 1.1517490767620568,
+    "scenario_id": "iid-017",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0098963457033956,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      1.021729125583967,
+      -0.2402634775358483
+    ]
+  },
+  {
+    "drag_scale": 1.107879736002413,
+    "kind": "iid",
+    "mass_scale": 0.9946705755217801,
+    "motor_lag_scale": 1.0399075459432594,
+    "scenario_id": "iid-018",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0134218886260347,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -0.776047685553479,
+      -0.49898525674301375
+    ]
+  },
+  {
+    "drag_scale": 1.0117325986829995,
+    "kind": "iid",
+    "mass_scale": 0.9529779313218001,
+    "motor_lag_scale": 1.239001180105135,
+    "scenario_id": "iid-019",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9738757910804687,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      1.2288333858814853,
+      1.2783638909077064
+    ]
+  },
+  {
+    "drag_scale": 0.7529809600790157,
+    "kind": "iid",
+    "mass_scale": 1.0374288523418185,
+    "motor_lag_scale": 1.0090366154278008,
+    "scenario_id": "iid-020",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0454271672387119,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      1.2904699004215172,
+      -1.732733921086277
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "dt-1-ms",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.001,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "dt-0.5-ms",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.0005,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.08,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "mass-plus-8pct",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "thrust-minus-15pct",
+    "schema_version": "1.0",
+    "thrust_scale": 0.85,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.5,
+    "scenario_id": "lag-plus-50pct",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.5,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "drag-plus-50pct",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "wind-plus-x",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      4.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "wind-minus-y",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      -4.0
+    ]
+  },
+  {
+    "drag_scale": 1.5,
+    "kind": "stress",
+    "mass_scale": 1.08,
+    "motor_lag_scale": 1.5,
+    "scenario_id": "combined",
+    "schema_version": "1.0",
+    "thrust_scale": 0.85,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      4.0,
+      -4.0
+    ]
+  }
+]

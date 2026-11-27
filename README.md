@@ -10,6 +10,12 @@ frame properties and parts of the dynamics remain uncalibrated estimates.
 
 Requires Python 3.11+. From the repository root:
 
+The newest application is the cave sensor/compute suite. After installing
+`.[dev,sim,reports]`, open `results/cave_v3/inspector.html` to inspect its saved
+maps, paths and BOMs. Native cutaway videos are in `results/cave_v3/native/`.
+See [cave commands and model boundaries](docs/cave_experiments.md) before
+comparing the fast search times with native flight times.
+
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
@@ -52,6 +58,18 @@ mass, cost, success, signed constraints, failure details, and provenance.
   smooth trajectory/timing tuning, equal-capability baseline and exact-plan replay.
 - [Joint tuning results](docs/joint_tuning_experiments.md): audited 25-cell sweep,
   equally tuned hardware baseline and 32-to-96-proposal convergence checks.
+- [Frozen physical validation](docs/validation_experiments.md): perturbed native
+  physics, model checks and conservative pace training with separate held-out tests.
+- [Complete delivery](docs/delivery_experiments.md): pickup, payload transitions,
+  ordered carry, delivery and return, including a saved playback.
+- [Cave sensor catalog](docs/sensor_catalog.md): 2D/3D lidar, active depth and
+  thermal bundles, installed mass/power/cost and estimated compute tiers.
+- [Cave experiments](docs/cave_experiments.md): measured-map planning, sensor and
+  compute co-design, complete failure records, native route verification and replay.
+- [Next experiments](docs/next_experiments.md): reliable hardware search, onboard
+  estimation/training, task configuration and cooperative transport.
+- [Presentation outline](docs/presentation_outline.md): ten-minute story,
+  supported claims, evidence paths and remaining limits.
 - [Project roadmap](master_goal.md) and [original Step 1 assignment](promt.md).
 - `task2drone/models.py`: contract models and strict JSON conversion.
 - `task2drone/catalog.py`: tiny (8 combinations) and study (64 combinations)
@@ -83,6 +101,8 @@ Optimize Alan's MuJoCo gate flight and watch the selected drone (install
 ```sh
 python -m task2drone.race --method exhaustive --output runs/my_mujoco_exhaustive
 python -m task2drone.race --method evolutionary --optimizer-seed 7 --output runs/my_mujoco_evolutionary
+python -m task2drone.race --catalog bench --method evolutionary --inner-mode joint \
+  --inner-rollouts 32 --max-evaluations 12 --output runs/my_joint_evolutionary
 python .venv/bin/mjpython -m task2drone.replay runs/my_mujoco_evolutionary/best_flight.json --seconds 60
 ```
 

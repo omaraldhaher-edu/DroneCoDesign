@@ -1,0 +1,133 @@
+{
+  "experiment_end": {
+    "code_sha256": "1b1bfe77b6065f14d78106b0dcb0b5771c24b9aaa34ba843a2346d37e39cf331",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:14:35.323671+00:00"
+  },
+  "experiment_start": {
+    "code_sha256": "1b1bfe77b6065f14d78106b0dcb0b5771c24b9aaa34ba843a2346d37e39cf331",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:11:35.052050+00:00"
+  },
+  "files": {
+    "frozen_plans.json": {
+      "bytes": 9415,
+      "sha256": "5c0c56ce32b98e61faa881a4e296705f8efab00b54dc51c1fc25ab713d8e125f"
+    },
+    "retiming.png": {
+      "bytes": 76896,
+      "sha256": "80c399dd1f9e1b3368557acfa16719c9b03fb0e03e332325b7e362545869d2cf"
+    },
+    "retiming.svg": {
+      "bytes": 62342,
+      "sha256": "54b2f9ca447813fd8bb3294caa1b4355aaf2d90c02bfdeef00da2356288c8d17"
+    },
+    "scenarios.json": {
+      "bytes": 10948,
+      "sha256": "c610029c11c917dcdde7d6fa0b2e9a230e13e5566495358f8877a5d758e6b8ab"
+    },
+    "summary.json": {
+      "bytes": 11240,
+      "sha256": "729d7e9c85e840cf7a8f481c87469ff128ff5ed4f8a6a9ae1ab057216b966e86"
+    },
+    "test.jsonl": {
+      "bytes": 113858,
+      "sha256": "7beaec5e019fca705d4eb76f3ea47b530888601dbad7941146775ac74e83c174"
+    },
+    "training.jsonl": {
+      "bytes": 88062,
+      "sha256": "dcac47b7faeee179287a947bb23e1abdc5e7015034237d03e730b204989d9dc9"
+    },
+    "variants.json": {
+      "bytes": 6748,
+      "sha256": "16098f3b92a1a1542282e15adc8189fa31e1e7e878fa8ae8bce196f390982fef"
+    }
+  },
+  "format": "task2drone-racing-retiming-v1",
+  "iid_parameters_uniform_independent": {
+    "drag_scale": [
+      0.7,
+      1.3
+    ],
+    "mass_scale": [
+      0.95,
+      1.05
+    ],
+    "motor_lag_scale": [
+      0.8,
+      1.25
+    ],
+    "thrust_scale": [
+      0.9,
+      1.05
+    ],
+    "wind_x_m_s": [
+      -2.0,
+      2.0
+    ],
+    "wind_y_m_s": [
+      -2.0,
+      2.0
+    ]
+  },
+  "pace_multipliers": [
+    1.0,
+    1.2,
+    1.5,
+    2.0
+  ],
+  "source_files": {
+    "joint_tuning_v1/sweep.json": {
+      "bytes": 56409,
+      "sha256": "3e9c4e7ee2ebb370c100bcfe4056d5e49044b6d981ff2e3084b3fd3f8cb6c713"
+    },
+    "joint_tuning_v1/trials.jsonl.gz": {
+      "bytes": 1219003,
+      "sha256": "4008c18fec32c48cf3ec8339c326ff22b5593dd1d3aeb0732799189105e7d900"
+    }
+  },
+  "test_seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "training_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ]
+}

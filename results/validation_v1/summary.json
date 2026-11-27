@@ -1,0 +1,446 @@
+{
+  "flights": 180,
+  "format": "task2drone-frozen-racing-v1",
+  "nominal_reproduced": 6,
+  "paired": [
+    {
+      "case_id": "0.3 kg / 0.50 m",
+      "iid_pair_counts": {
+        "both_succeeded": 3,
+        "left_only": 0,
+        "neither_succeeded": 15,
+        "right_only": 2,
+        "unknown": 0
+      },
+      "left_role": "Co-design",
+      "median_paired_energy_delta_wh_left_minus_right": 0.6233125620969073,
+      "median_paired_time_delta_s_left_minus_right": -1.6856638987630284,
+      "nominal_time_delta_s_left_minus_right": -1.6873526615437768,
+      "right_role": "Fixed hardware"
+    },
+    {
+      "case_id": "0.6 kg / 0.70 m",
+      "iid_pair_counts": {
+        "both_succeeded": 7,
+        "left_only": 0,
+        "neither_succeeded": 10,
+        "right_only": 3,
+        "unknown": 0
+      },
+      "left_role": "Co-design",
+      "median_paired_energy_delta_wh_left_minus_right": 0.20449749266070572,
+      "median_paired_time_delta_s_left_minus_right": -0.4797496601399054,
+      "nominal_time_delta_s_left_minus_right": -0.4924135472762492,
+      "right_role": "Fixed hardware"
+    },
+    {
+      "case_id": "0.8 kg / 0.35 m",
+      "iid_pair_counts": {
+        "both_succeeded": 0,
+        "left_only": 0,
+        "neither_succeeded": 17,
+        "right_only": 3,
+        "unknown": 0
+      },
+      "left_role": "Both (32 proposals)",
+      "median_paired_energy_delta_wh_left_minus_right": null,
+      "median_paired_time_delta_s_left_minus_right": null,
+      "nominal_time_delta_s_left_minus_right": 1.6923548142399785,
+      "right_role": "Same hardware (96 proposals)"
+    }
+  ],
+  "plans": [
+    {
+      "case_id": "0.3 kg / 0.50 m",
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "iid": {
+        "failure_codes": {
+          "COLLISION": 14,
+          "GATE_ORDER": 3
+        },
+        "medians_given_success": {
+          "lap_energy_wh": 1.4476225800770885,
+          "lap_time_s": 4.079408224125256
+        },
+        "mission_failures": 17,
+        "observed_success_fraction_bounds": [
+          0.15,
+          0.15
+        ],
+        "successes": 3,
+        "trials": 20,
+        "unknown": 0,
+        "wilson_95": [
+          0.052368745896216595,
+          0.36041886474075696
+        ]
+      },
+      "nominal_lap_energy_wh": 1.4415830462995651,
+      "nominal_lap_time_s": 4.066182612509657,
+      "nominal_reproduced": true,
+      "plan_id": "946186a84da93fab41d38f1f1f4c41fedb65fa1de0c2b45f544e06eff585e1d3",
+      "role": "Co-design",
+      "stress": {
+        "combined": "mission_failure",
+        "drag-plus-50pct": "success",
+        "dt-0.5-ms": "mission_failure",
+        "dt-1-ms": "mission_failure",
+        "lag-plus-50pct": "mission_failure",
+        "mass-plus-8pct": "mission_failure",
+        "thrust-minus-15pct": "mission_failure",
+        "wind-minus-y": "success",
+        "wind-plus-x": "mission_failure"
+      },
+      "stress_failure_codes": {
+        "combined": "COLLISION",
+        "dt-0.5-ms": "COLLISION",
+        "dt-1-ms": "COLLISION",
+        "lag-plus-50pct": "COLLISION",
+        "mass-plus-8pct": "COLLISION",
+        "thrust-minus-15pct": "COLLISION",
+        "wind-plus-x": "COLLISION"
+      },
+      "timestep_checks": {
+        "dt-0.5-ms": {
+          "lap_energy_wh": null,
+          "lap_time_s": null,
+          "status": "mission_failure"
+        },
+        "dt-1-ms": {
+          "lap_energy_wh": null,
+          "lap_time_s": null,
+          "status": "mission_failure"
+        }
+      }
+    },
+    {
+      "case_id": "0.3 kg / 0.50 m",
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "iid": {
+        "failure_codes": {
+          "COLLISION": 5,
+          "GATE_ORDER": 10
+        },
+        "medians_given_success": {
+          "lap_energy_wh": 0.8214163381703034,
+          "lap_time_s": 5.752906538462653
+        },
+        "mission_failures": 15,
+        "observed_success_fraction_bounds": [
+          0.25,
+          0.25
+        ],
+        "successes": 5,
+        "trials": 20,
+        "unknown": 0,
+        "wilson_95": [
+          0.11186170140766566,
+          0.46870087761874407
+        ]
+      },
+      "nominal_lap_energy_wh": 0.8134382978258341,
+      "nominal_lap_time_s": 5.753535274053434,
+      "nominal_reproduced": true,
+      "plan_id": "3ffa37647182afde68d02ac83ab1bc7c84907713a5989568495df008717d3907",
+      "role": "Fixed hardware",
+      "stress": {
+        "combined": "mission_failure",
+        "drag-plus-50pct": "mission_failure",
+        "dt-0.5-ms": "success",
+        "dt-1-ms": "success",
+        "lag-plus-50pct": "mission_failure",
+        "mass-plus-8pct": "mission_failure",
+        "thrust-minus-15pct": "mission_failure",
+        "wind-minus-y": "success",
+        "wind-plus-x": "mission_failure"
+      },
+      "stress_failure_codes": {
+        "combined": "COLLISION",
+        "drag-plus-50pct": "GATE_ORDER",
+        "lag-plus-50pct": "GATE_ORDER",
+        "mass-plus-8pct": "GATE_ORDER",
+        "thrust-minus-15pct": "COLLISION",
+        "wind-plus-x": "COLLISION"
+      },
+      "timestep_checks": {
+        "dt-0.5-ms": {
+          "lap_energy_wh": 0.8114158754571288,
+          "lap_time_s": 5.75279986907784,
+          "status": "success"
+        },
+        "dt-1-ms": {
+          "lap_energy_wh": 0.8120860831235475,
+          "lap_time_s": 5.753039930596632,
+          "status": "success"
+        }
+      }
+    },
+    {
+      "case_id": "0.6 kg / 0.70 m",
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2807_1300_hq743"
+      },
+      "iid": {
+        "failure_codes": {
+          "COLLISION": 11,
+          "GATE_ORDER": 2
+        },
+        "medians_given_success": {
+          "lap_energy_wh": 1.8642960103650645,
+          "lap_time_s": 4.088930728013851
+        },
+        "mission_failures": 13,
+        "observed_success_fraction_bounds": [
+          0.35,
+          0.35
+        ],
+        "successes": 7,
+        "trials": 20,
+        "unknown": 0,
+        "wilson_95": [
+          0.1811918241010821,
+          0.5671457233147637
+        ]
+      },
+      "nominal_lap_energy_wh": 1.8284786487656914,
+      "nominal_lap_time_s": 4.084564211415639,
+      "nominal_reproduced": true,
+      "plan_id": "92aa34c632564651d5c0e4fadb850b0ebca7fecfc45c402177d375e7b6e00f39",
+      "role": "Co-design",
+      "stress": {
+        "combined": "mission_failure",
+        "drag-plus-50pct": "success",
+        "dt-0.5-ms": "success",
+        "dt-1-ms": "success",
+        "lag-plus-50pct": "mission_failure",
+        "mass-plus-8pct": "mission_failure",
+        "thrust-minus-15pct": "mission_failure",
+        "wind-minus-y": "success",
+        "wind-plus-x": "success"
+      },
+      "stress_failure_codes": {
+        "combined": "COLLISION",
+        "lag-plus-50pct": "COLLISION",
+        "mass-plus-8pct": "COLLISION",
+        "thrust-minus-15pct": "COLLISION"
+      },
+      "timestep_checks": {
+        "dt-0.5-ms": {
+          "lap_energy_wh": 1.8333373270645743,
+          "lap_time_s": 4.089724965636705,
+          "status": "success"
+        },
+        "dt-1-ms": {
+          "lap_energy_wh": 1.8280090432474145,
+          "lap_time_s": 4.087877192597216,
+          "status": "success"
+        }
+      }
+    },
+    {
+      "case_id": "0.6 kg / 0.70 m",
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "iid": {
+        "failure_codes": {
+          "COLLISION": 9,
+          "GATE_ORDER": 1
+        },
+        "medians_given_success": {
+          "lap_energy_wh": 1.6415570036868683,
+          "lap_time_s": 4.566351462337185
+        },
+        "mission_failures": 10,
+        "observed_success_fraction_bounds": [
+          0.5,
+          0.5
+        ],
+        "successes": 10,
+        "trials": 20,
+        "unknown": 0,
+        "wilson_95": [
+          0.29929800819821234,
+          0.7007019918017876
+        ]
+      },
+      "nominal_lap_energy_wh": 1.6419834515254925,
+      "nominal_lap_time_s": 4.576977758691888,
+      "nominal_reproduced": true,
+      "plan_id": "bf75ab5c68c6560fdd393c768ea14a8a8da5cf521c4ee2a2cd643739edc60dd2",
+      "role": "Fixed hardware",
+      "stress": {
+        "combined": "mission_failure",
+        "drag-plus-50pct": "success",
+        "dt-0.5-ms": "success",
+        "dt-1-ms": "success",
+        "lag-plus-50pct": "mission_failure",
+        "mass-plus-8pct": "mission_failure",
+        "thrust-minus-15pct": "mission_failure",
+        "wind-minus-y": "success",
+        "wind-plus-x": "success"
+      },
+      "stress_failure_codes": {
+        "combined": "COLLISION",
+        "lag-plus-50pct": "GATE_ORDER",
+        "mass-plus-8pct": "GATE_ORDER",
+        "thrust-minus-15pct": "COLLISION"
+      },
+      "timestep_checks": {
+        "dt-0.5-ms": {
+          "lap_energy_wh": 1.6252920573804484,
+          "lap_time_s": 4.56986059249583,
+          "status": "success"
+        },
+        "dt-1-ms": {
+          "lap_energy_wh": 1.6311176482313956,
+          "lap_time_s": 4.572128752269748,
+          "status": "success"
+        }
+      }
+    },
+    {
+      "case_id": "0.8 kg / 0.35 m",
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "iid": {
+        "failure_codes": {
+          "COLLISION": 4,
+          "GATE_ORDER": 16
+        },
+        "medians_given_success": {
+          "lap_energy_wh": null,
+          "lap_time_s": null
+        },
+        "mission_failures": 20,
+        "observed_success_fraction_bounds": [
+          0.0,
+          0.0
+        ],
+        "successes": 0,
+        "trials": 20,
+        "unknown": 0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "nominal_lap_energy_wh": 1.019507099478498,
+      "nominal_lap_time_s": 9.343458730668731,
+      "nominal_reproduced": true,
+      "plan_id": "55bea82fed391a71b8c96e08daba82af9030229ce33e28a995757fd3c4e49c92",
+      "role": "Both (32 proposals)",
+      "stress": {
+        "combined": "mission_failure",
+        "drag-plus-50pct": "success",
+        "dt-0.5-ms": "success",
+        "dt-1-ms": "success",
+        "lag-plus-50pct": "mission_failure",
+        "mass-plus-8pct": "mission_failure",
+        "thrust-minus-15pct": "mission_failure",
+        "wind-minus-y": "success",
+        "wind-plus-x": "mission_failure"
+      },
+      "stress_failure_codes": {
+        "combined": "COLLISION",
+        "lag-plus-50pct": "GATE_ORDER",
+        "mass-plus-8pct": "GATE_ORDER",
+        "thrust-minus-15pct": "COLLISION",
+        "wind-plus-x": "GATE_ORDER"
+      },
+      "timestep_checks": {
+        "dt-0.5-ms": {
+          "lap_energy_wh": 1.019520054975962,
+          "lap_time_s": 9.34318644352336,
+          "status": "success"
+        },
+        "dt-1-ms": {
+          "lap_energy_wh": 1.0195156788791535,
+          "lap_time_s": 9.3432771284028,
+          "status": "success"
+        }
+      }
+    },
+    {
+      "case_id": "0.8 kg / 0.35 m",
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "iid": {
+        "failure_codes": {
+          "COLLISION": 7,
+          "GATE_ORDER": 10
+        },
+        "medians_given_success": {
+          "lap_energy_wh": 0.9305579659479842,
+          "lap_time_s": 7.655290149654727
+        },
+        "mission_failures": 17,
+        "observed_success_fraction_bounds": [
+          0.15,
+          0.15
+        ],
+        "successes": 3,
+        "trials": 20,
+        "unknown": 0,
+        "wilson_95": [
+          0.052368745896216595,
+          0.36041886474075696
+        ]
+      },
+      "nominal_lap_energy_wh": 0.9489086098805662,
+      "nominal_lap_time_s": 7.651103916428752,
+      "nominal_reproduced": true,
+      "plan_id": "66f53a9cb2ef4f75b7acad33608e699944b46dc2e9f2598e9cb28bb6905a33d5",
+      "role": "Same hardware (96 proposals)",
+      "stress": {
+        "combined": "mission_failure",
+        "drag-plus-50pct": "success",
+        "dt-0.5-ms": "success",
+        "dt-1-ms": "success",
+        "lag-plus-50pct": "mission_failure",
+        "mass-plus-8pct": "mission_failure",
+        "thrust-minus-15pct": "mission_failure",
+        "wind-minus-y": "mission_failure",
+        "wind-plus-x": "mission_failure"
+      },
+      "stress_failure_codes": {
+        "combined": "COLLISION",
+        "lag-plus-50pct": "COLLISION",
+        "mass-plus-8pct": "GATE_ORDER",
+        "thrust-minus-15pct": "COLLISION",
+        "wind-minus-y": "GATE_ORDER",
+        "wind-plus-x": "GATE_ORDER"
+      },
+      "timestep_checks": {
+        "dt-0.5-ms": {
+          "lap_energy_wh": 0.9489743208250956,
+          "lap_time_s": 7.65662914422952,
+          "status": "success"
+        },
+        "dt-1-ms": {
+          "lap_energy_wh": 0.9481644442649335,
+          "lap_time_s": 7.6541270299633455,
+          "status": "success"
+        }
+      }
+    }
+  ]
+}

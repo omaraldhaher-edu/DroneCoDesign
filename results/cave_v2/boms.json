@@ -1,0 +1,470 @@
+[
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_2d~lightweight",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "case": "passage_dark",
+    "first_selected_budget_usd": 450.0,
+    "parts": [
+      {
+        "cost_usd": 87.96000000000001,
+        "id": "emax_2207_1900_dal5046",
+        "mass_kg": 0.20639999999999997,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 45.0,
+        "id": "estimated_5in",
+        "mass_kg": 0.10000000000000003,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 117.0,
+        "id": "lidar_2d",
+        "mass_kg": 0.128,
+        "power_w": 1.2777777777777777,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 85.0,
+        "id": "lightweight",
+        "mass_kg": 0.065,
+        "power_w": 5.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 410.95000000000005,
+    "total_mass_kg": 0.8224
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_2d_thermal~fast",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "case": "passage_dark",
+    "first_selected_budget_usd": 800.0,
+    "parts": [
+      {
+        "cost_usd": 87.96000000000001,
+        "id": "emax_2207_1900_dal5046",
+        "mass_kg": 0.20639999999999997,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 45.0,
+        "id": "estimated_5in",
+        "mass_kg": 0.10000000000000003,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 321.0,
+        "id": "lidar_2d_thermal",
+        "mass_kg": 0.1409,
+        "power_w": 1.6666666666666663,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 789.95,
+    "total_mass_kg": 0.9153
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~depth~fast",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "case": "passage_dark",
+    "first_selected_budget_usd": 1250.0,
+    "parts": [
+      {
+        "cost_usd": 87.96000000000001,
+        "id": "emax_2207_1900_dal5046",
+        "mass_kg": 0.20639999999999997,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 45.0,
+        "id": "estimated_5in",
+        "mass_kg": 0.1,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 437.0,
+        "id": "depth",
+        "mass_kg": 0.136,
+        "power_w": 3.888888888888889,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 905.95,
+    "total_mass_kg": 0.9104
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_2d_thermal~fast",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "case": "rescue_bright",
+    "first_selected_budget_usd": 800.0,
+    "parts": [
+      {
+        "cost_usd": 87.96000000000001,
+        "id": "emax_2207_1900_dal5046",
+        "mass_kg": 0.20639999999999997,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 45.0,
+        "id": "estimated_5in",
+        "mass_kg": 0.10000000000000003,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 321.0,
+        "id": "lidar_2d_thermal",
+        "mass_kg": 0.1409,
+        "power_w": 1.6666666666666663,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 789.95,
+    "total_mass_kg": 0.9153
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~lidar_2d_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "case": "rescue_bright",
+    "first_selected_budget_usd": 1250.0,
+    "parts": [
+      {
+        "cost_usd": 117.96,
+        "id": "emax_2807_1300_hq743",
+        "mass_kg": 0.27840000000000004,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 80.0,
+        "id": "estimated_7in",
+        "mass_kg": 0.19999999999999998,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 321.0,
+        "id": "lidar_2d_thermal",
+        "mass_kg": 0.1409,
+        "power_w": 1.6666666666666663,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 854.95,
+    "total_mass_kg": 1.0873
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_2d_thermal~fast",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "case": "rescue_dark",
+    "first_selected_budget_usd": 800.0,
+    "parts": [
+      {
+        "cost_usd": 87.96000000000001,
+        "id": "emax_2207_1900_dal5046",
+        "mass_kg": 0.20639999999999997,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 45.0,
+        "id": "estimated_5in",
+        "mass_kg": 0.10000000000000003,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 321.0,
+        "id": "lidar_2d_thermal",
+        "mass_kg": 0.1409,
+        "power_w": 1.6666666666666663,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 789.95,
+    "total_mass_kg": 0.9153
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~lidar_2d_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "case": "rescue_dark",
+    "first_selected_budget_usd": 1250.0,
+    "parts": [
+      {
+        "cost_usd": 117.96,
+        "id": "emax_2807_1300_hq743",
+        "mass_kg": 0.27840000000000004,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 80.0,
+        "id": "estimated_7in",
+        "mass_kg": 0.19999999999999998,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 321.0,
+        "id": "lidar_2d_thermal",
+        "mass_kg": 0.1409,
+        "power_w": 1.6666666666666663,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 854.95,
+    "total_mass_kg": 1.0873
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth~lightweight",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "case": "vault_dark",
+    "first_selected_budget_usd": 800.0,
+    "parts": [
+      {
+        "cost_usd": 117.96,
+        "id": "emax_2807_1300_hq743",
+        "mass_kg": 0.27840000000000004,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 80.0,
+        "id": "estimated_7in",
+        "mass_kg": 0.2,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 437.0,
+        "id": "depth",
+        "mass_kg": 0.136,
+        "power_w": 3.888888888888889,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 85.0,
+        "id": "lightweight",
+        "mass_kg": 0.065,
+        "power_w": 5.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 795.95,
+    "total_mass_kg": 1.0024000000000002
+  },
+  {
+    "candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "case": "vault_dark",
+    "first_selected_budget_usd": 1250.0,
+    "parts": [
+      {
+        "cost_usd": 117.96,
+        "id": "emax_2807_1300_hq743",
+        "mass_kg": 0.27840000000000004,
+        "quantity": 4
+      },
+      {
+        "cost_usd": 35.99,
+        "id": "tattu_1300_6s",
+        "mass_kg": 0.203,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 80.0,
+        "id": "estimated_7in",
+        "mass_kg": 0.19999999999999998,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 641.0,
+        "id": "depth_thermal",
+        "mass_kg": 0.1489,
+        "power_w": 4.277777777777778,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 260.0,
+        "id": "fast",
+        "mass_kg": 0.145,
+        "power_w": 14.0,
+        "quantity": 1
+      },
+      {
+        "cost_usd": 40.0,
+        "id": "fixed_avionics",
+        "mass_kg": 0.12,
+        "power_w": 8.0,
+        "quantity": 1
+      }
+    ],
+    "total_cost_usd": 1174.95,
+    "total_mass_kg": 1.0953
+  }
+]

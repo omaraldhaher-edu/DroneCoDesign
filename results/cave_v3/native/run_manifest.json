@@ -1,0 +1,254 @@
+{
+  "execution_provenance": {
+    "code_sha256": "262ab77236c31f335b021dcbf61c574b94b45a4fb36ca4d2a7641d86a08a9e7b",
+    "software": {
+      "Pillow": "13.0.0",
+      "ffmpeg": "9.0",
+      "imageio": "2.38.2",
+      "imageio-ffmpeg": "0.8.1",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T08:00:27.866207+00:00"
+  },
+  "execution_provenance_end": {
+    "code_sha256": "212dda012aec233335dc265d9f176f36075c472dd6771bb15e93cf7ffea4fb18",
+    "software": {
+      "Pillow": "13.0.0",
+      "ffmpeg": "9.0",
+      "imageio": "2.38.2",
+      "imageio-ffmpeg": "0.8.1",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T08:06:16.611552+00:00"
+  },
+  "format": "task2drone-cave-native-run-manifest-v1",
+  "generating_source_sha256": {
+    "sim/codesign_sim/controller.py": "10b2908722d3afcc46e21355c2ba3963e436d79ca1870c720c1e1fc47ef5f2d3",
+    "sim/codesign_sim/drone_model.py": "750ff2ef9f7691cdb1247e960b493b0c8f2dffc7b550c918be6addf91a022ce3",
+    "sim/codesign_sim/tracking_controller.py": "e99f3f0af8590d84ed52e430abb87987cea88a8c4bca07c0a86b1d4967f0bccf",
+    "task2drone/adapters/mujoco.py": "3be10088dc6a6da8962766b87e6b00939f224d1a8251cf68d35f5911646a9b7c",
+    "task2drone/bench.py": "81c2bc924974753daf29e96e759720a4e0247145b730439daadd070143ca33c7",
+    "task2drone/catalog.py": "6e7a3bbbf7b508952ab43cbbca0e7ab3c9c532c50177442fb73445df42021e53",
+    "task2drone/cave.py": "facac23b6e6deb4d80bbbe7248e48193d1f591c593fcb6a9aa06f7f1009f9f52",
+    "task2drone/cave_navigation.py": "cefd7e8a5cd6cdccf010d0d4b8e3790a15efbf1c7c751c5b53b197b8a4886f0c",
+    "task2drone/cave_perception.py": "ffbe462b05a5126dad78bec455369bad61379f8137350dcd1ab8505905a784e7",
+    "task2drone/cave_replay.py": "5ce6c4006bb994717af98004a15f0cc2f125b9e28d2d7e23239245917e6332a6",
+    "task2drone/cave_world.py": "bd91b8b545a978bd70fd385bb32b47003dd331a7eb41bebf20f6c820692db2b7",
+    "task2drone/models.py": "b90d2846cfc5a0b4f61bf06a674d41472366268120d96b8882b263b7a4b6ecbb",
+    "task2drone/provenance.py": "021f63f98fd17dff5c6e07d5d939581d846d64f1e2e0ed17a76fcd647786535f",
+    "task2drone/runtime.py": "4c16488a3473771e2192d639ce53c9b85e98ffdb7fa735fd021ce88a4fec0cef",
+    "task2drone/sensors.py": "2e5a5802d5c279c8e9e3c293c92b296c0d836f67258d04567da91d72d6f62155"
+  },
+  "native_fidelity": "mujoco-4.0.0-retimed-estimated-waypoints-state-feedback-v1",
+  "outcomes": {
+    "negative": 0,
+    "unknown": 0,
+    "verified": 9
+  },
+  "physics_executions": {
+    "file_integrity_audit_additional_physics_executions": 0,
+    "headless_verifications": 7,
+    "repeats": 0,
+    "scope": "Native v3 winner-artifact preparation. Prior versions, fast-model runs and regression tests have separate accounting.",
+    "unique_selected_routes": 9,
+    "v3_artifact_stage_total": 9,
+    "verifications_with_rendering": 2
+  },
+  "runs": [
+    {
+      "budget_roles_usd": [
+        1250
+      ],
+      "classification": "verified",
+      "energy_wh": 3.4596873763143092,
+      "failure_code": null,
+      "final_error_m": 0.00018479275250521404,
+      "max_tracking_error_m": 0.005257186839527223,
+      "native_result": "native/passage_dark_1250.json",
+      "native_result_sha256": "868be4b66e69d979cc3341cdd4adb3d4c7d548c09a04b2911d9198d56c27e468",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 46.92400000001138,
+      "winner_artifact": "passage_dark/winner_1.json",
+      "winner_sha256": "d60ffd9d9d8ecf16593ecc1c7e1d19e864bce0986c2f5f18c1952503b0fdd3ee"
+    },
+    {
+      "budget_roles_usd": [
+        800
+      ],
+      "classification": "verified",
+      "energy_wh": 2.467466161477344,
+      "failure_code": null,
+      "final_error_m": 0.00023412438018565032,
+      "max_tracking_error_m": 0.0038394815981076295,
+      "native_result": "native/passage_dark_800.json",
+      "native_result_sha256": "e1d29336463c86379a3e156358d9f1aad735aa3f85681c08a90cccfc335ccf45",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 46.95200000001142,
+      "winner_artifact": "passage_dark/winner_0.json",
+      "winner_sha256": "01b1647140524843ff8e0bdc51a7a4f8f63bcd9ddec9335bbeb06585284ef714"
+    },
+    {
+      "budget_roles_usd": [
+        1250
+      ],
+      "classification": "verified",
+      "energy_wh": 5.192815395819934,
+      "failure_code": null,
+      "final_error_m": 0.0011803754500138428,
+      "max_tracking_error_m": 0.007672600723879563,
+      "native_result": "native/rescue_bright_1250.json",
+      "native_result_sha256": "afc09eeededf1476c1194de603ecd479872db26ecc010edb5b3ba57880623d33",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 87.07399999997847,
+      "winner_artifact": "rescue_bright/winner_2.json",
+      "winner_sha256": "4b9071d3e59e0b24c4f70dea2b111cbf5f1447fc2bce1177b492c047c0e9f194"
+    },
+    {
+      "budget_roles_usd": [
+        450
+      ],
+      "classification": "verified",
+      "energy_wh": 5.074542037714062,
+      "failure_code": null,
+      "final_error_m": 0.00016585804466032056,
+      "max_tracking_error_m": 0.005207162325164538,
+      "native_result": "native/rescue_bright_450.json",
+      "native_result_sha256": "65a689a4bd5b5b0220d7900d0d753c45e72945a237ac0daa297db771845f8c56",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 98.82199999995109,
+      "winner_artifact": "rescue_bright/winner_0.json",
+      "winner_sha256": "dca846613eb44ac379ca1a0477a959c58e4ed935c20276127629cfd85d1ddd63"
+    },
+    {
+      "budget_roles_usd": [
+        800
+      ],
+      "classification": "verified",
+      "energy_wh": 5.4619321507332135,
+      "failure_code": null,
+      "final_error_m": 0.00016566408766572705,
+      "max_tracking_error_m": 0.005209415395261027,
+      "native_result": "native/rescue_bright_800.json",
+      "native_result_sha256": "cb236de546022d2627f566a746c772cbc0d6b3098e14f33bc72d52f7f18fb229",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 95.03399999995992,
+      "winner_artifact": "rescue_bright/winner_1.json",
+      "winner_sha256": "b42e0e07cb8f5fb9d534fe6e575819f0bb855fb17645cbfe55b7156e665b9279"
+    },
+    {
+      "budget_roles_usd": [
+        1250
+      ],
+      "classification": "verified",
+      "energy_wh": 5.192815395819934,
+      "failure_code": null,
+      "final_error_m": 0.0011803754500138428,
+      "max_tracking_error_m": 0.007672600723879563,
+      "native_result": "native/rescue_dark_1250.json",
+      "native_result_sha256": "9e87f18349fb4ac487704e68dff121aec3d2bda3e186ed7e1c1a02ba28de503d",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 87.07399999997847,
+      "video": {
+        "codec": "h264",
+        "duration_s": 87.1,
+        "fps": 20.0,
+        "height_px": 544,
+        "path": "native/rescue_dark_1250.mp4",
+        "sha256": "8df38ec97ae297a0e65ff7ba7383505ef7274f89846e3d5d7b2c3a2edf3a252d",
+        "snapshot": "native/rescue_dark_1250.png",
+        "snapshot_sha256": "bbef6f65c1c7d624e6999c00748b6a90d9d28e8d59991ac9077bacdd78e180c0",
+        "width_px": 960
+      },
+      "winner_artifact": "rescue_dark/winner_1.json",
+      "winner_sha256": "93edcbed6388de8c2168f62ebdf8dd167aeddeba06b2ae4cbad4e3f8f868e962"
+    },
+    {
+      "budget_roles_usd": [
+        800
+      ],
+      "classification": "verified",
+      "energy_wh": 5.140438813571601,
+      "failure_code": null,
+      "final_error_m": 0.0001657828544362085,
+      "max_tracking_error_m": 0.005322196544909919,
+      "native_result": "native/rescue_dark_800.json",
+      "native_result_sha256": "f03271feeaa7d9bd53bab7c18239d0038f09940576e04ec06ece26c8d2e444f9",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 100.84799999994637,
+      "winner_artifact": "rescue_dark/winner_0.json",
+      "winner_sha256": "85f45c24002de0add8f257bbc1ef59c7b76c0366ae465f6fefc7d90935bf9624"
+    },
+    {
+      "budget_roles_usd": [
+        1250
+      ],
+      "classification": "verified",
+      "energy_wh": 3.1102523574399674,
+      "failure_code": null,
+      "final_error_m": 0.0016611175814759608,
+      "max_tracking_error_m": 0.008276311056083974,
+      "native_result": "native/vault_dark_1250.json",
+      "native_result_sha256": "3097792d026707b27dc46550f139d90f568d0efa85c71a68c04a45fbf45c2ba2",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 52.19000000001782,
+      "video": {
+        "codec": "h264",
+        "duration_s": 52.2,
+        "fps": 20.0,
+        "height_px": 544,
+        "path": "native/vault_dark_1250.mp4",
+        "sha256": "487dc74abfabe425e441ffd7d36ae4f51f875195cb7177bb031e43625b643442",
+        "snapshot": "native/vault_dark_1250.png",
+        "snapshot_sha256": "0d75f568d25a25e72e1e6c67b1703af105183c7ba7f2ccbc7c77c2f7786ce776",
+        "width_px": 960
+      },
+      "winner_artifact": "vault_dark/winner_1.json",
+      "winner_sha256": "4aa4c2f37585af7beb3071dfc9be002dfbeb2c6825e19afee05a94590ecbe976"
+    },
+    {
+      "budget_roles_usd": [
+        800
+      ],
+      "classification": "verified",
+      "energy_wh": 2.6754276488344826,
+      "failure_code": null,
+      "final_error_m": 0.0016709412836049163,
+      "max_tracking_error_m": 0.008186796570831153,
+      "native_result": "native/vault_dark_800.json",
+      "native_result_sha256": "8ba9fcd716744647f28e31edcb1b610c5489a427471cce3987ffcd69fa694dee",
+      "reproduction_seed": 0,
+      "success": true,
+      "time_s": 52.19000000001782,
+      "winner_artifact": "vault_dark/winner_0.json",
+      "winner_sha256": "a33cc7cfa1a7e5c1f31fc22febcf838b3d26fdc3ced871bd79cc81911dac36fe"
+    }
+  ],
+  "source_backend": "cave-measured-map-v3",
+  "source_fidelity": "raycast-occupancy-acceleration-limited-v3",
+  "verification": {
+    "endpoint_error_limit_m": 0.25,
+    "endpoint_speed_limit_m_s": 0.3,
+    "max_reference_acceleration_m_s2": 1.5,
+    "max_reference_speed_m_s": 0.5,
+    "minimum_segment_time_s": 1.2,
+    "renderer": "MuJoCo CGL native offscreen render with a visual-only cave cutaway. The collision model retains all rock.",
+    "scope": "Saved seed-0 estimated positions retimed with quintic stops and followed in MuJoCo using native state feedback, with native contact geometry and bench-estimated electrical energy. Sensor acquisition and recognition are evaluated in the generating model.",
+    "settle_time_s": 1.0
+  }
+}

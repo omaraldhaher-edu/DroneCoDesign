@@ -1,0 +1,162 @@
+{
+  "batteries": {
+    "tattu_1300_6s": {
+      "cost_usd": 35.99,
+      "energy_wh": 28.86,
+      "mass_kg": 0.203,
+      "max_current_a": 208.0,
+      "nominal_voltage_v": 22.2
+    },
+    "tattu_2200_6s": {
+      "cost_usd": 45.99,
+      "energy_wh": 48.84,
+      "mass_kg": 0.346,
+      "max_current_a": 330.0,
+      "nominal_voltage_v": 22.2
+    }
+  },
+  "catalog_id": "cave-assemblies-v1:dba12140241977f8034e7d89d62039cdac7a369ba866b9ef673d1680a6fefc79:representative96",
+  "frames": {
+    "estimated_5in~depth_thermal~fast": {
+      "arm_length_m": 0.105,
+      "cost_usd": 946.0,
+      "mass_kg": 0.39390000000000003
+    },
+    "estimated_5in~depth_thermal~lightweight": {
+      "arm_length_m": 0.105,
+      "cost_usd": 771.0,
+      "mass_kg": 0.3139
+    },
+    "estimated_5in~depth~fast": {
+      "arm_length_m": 0.105,
+      "cost_usd": 742.0,
+      "mass_kg": 0.381
+    },
+    "estimated_5in~depth~lightweight": {
+      "arm_length_m": 0.105,
+      "cost_usd": 567.0,
+      "mass_kg": 0.30100000000000005
+    },
+    "estimated_5in~lidar_2d_thermal~fast": {
+      "arm_length_m": 0.105,
+      "cost_usd": 626.0,
+      "mass_kg": 0.3859
+    },
+    "estimated_5in~lidar_2d_thermal~lightweight": {
+      "arm_length_m": 0.105,
+      "cost_usd": 451.0,
+      "mass_kg": 0.3059
+    },
+    "estimated_5in~lidar_2d~fast": {
+      "arm_length_m": 0.105,
+      "cost_usd": 422.0,
+      "mass_kg": 0.373
+    },
+    "estimated_5in~lidar_2d~lightweight": {
+      "arm_length_m": 0.105,
+      "cost_usd": 247.0,
+      "mass_kg": 0.29300000000000004
+    },
+    "estimated_5in~lidar_3d_thermal~fast": {
+      "arm_length_m": 0.105,
+      "cost_usd": 1193.0,
+      "mass_kg": 0.5579000000000001
+    },
+    "estimated_5in~lidar_3d_thermal~lightweight": {
+      "arm_length_m": 0.105,
+      "cost_usd": 1018.0,
+      "mass_kg": 0.47790000000000005
+    },
+    "estimated_5in~lidar_3d~fast": {
+      "arm_length_m": 0.105,
+      "cost_usd": 989.0,
+      "mass_kg": 0.545
+    },
+    "estimated_5in~lidar_3d~lightweight": {
+      "arm_length_m": 0.105,
+      "cost_usd": 814.0,
+      "mass_kg": 0.465
+    },
+    "estimated_7in~depth_thermal~fast": {
+      "arm_length_m": 0.15,
+      "cost_usd": 981.0,
+      "mass_kg": 0.4939
+    },
+    "estimated_7in~depth_thermal~lightweight": {
+      "arm_length_m": 0.15,
+      "cost_usd": 806.0,
+      "mass_kg": 0.4139
+    },
+    "estimated_7in~depth~fast": {
+      "arm_length_m": 0.15,
+      "cost_usd": 777.0,
+      "mass_kg": 0.481
+    },
+    "estimated_7in~depth~lightweight": {
+      "arm_length_m": 0.15,
+      "cost_usd": 602.0,
+      "mass_kg": 0.401
+    },
+    "estimated_7in~lidar_2d_thermal~fast": {
+      "arm_length_m": 0.15,
+      "cost_usd": 661.0,
+      "mass_kg": 0.4859
+    },
+    "estimated_7in~lidar_2d_thermal~lightweight": {
+      "arm_length_m": 0.15,
+      "cost_usd": 486.0,
+      "mass_kg": 0.4059
+    },
+    "estimated_7in~lidar_2d~fast": {
+      "arm_length_m": 0.15,
+      "cost_usd": 457.0,
+      "mass_kg": 0.473
+    },
+    "estimated_7in~lidar_2d~lightweight": {
+      "arm_length_m": 0.15,
+      "cost_usd": 282.0,
+      "mass_kg": 0.393
+    },
+    "estimated_7in~lidar_3d_thermal~fast": {
+      "arm_length_m": 0.15,
+      "cost_usd": 1228.0,
+      "mass_kg": 0.6579
+    },
+    "estimated_7in~lidar_3d_thermal~lightweight": {
+      "arm_length_m": 0.15,
+      "cost_usd": 1053.0,
+      "mass_kg": 0.5779000000000001
+    },
+    "estimated_7in~lidar_3d~fast": {
+      "arm_length_m": 0.15,
+      "cost_usd": 1024.0,
+      "mass_kg": 0.645
+    },
+    "estimated_7in~lidar_3d~lightweight": {
+      "arm_length_m": 0.15,
+      "cost_usd": 849.0,
+      "mass_kg": 0.565
+    }
+  },
+  "propulsion_pairs": {
+    "emax_2207_1900_dal5046": {
+      "max_voltage_v": 22.2,
+      "min_voltage_v": 22.2,
+      "propeller_diameter_m": 0.127,
+      "unit_cost_usd": 21.990000000000002,
+      "unit_mass_kg": 0.05159999999999999,
+      "unit_max_power_w": 699.4938095238094,
+      "unit_max_thrust_n": 15.373647265873014
+    },
+    "emax_2807_1300_hq743": {
+      "max_voltage_v": 22.2,
+      "min_voltage_v": 22.2,
+      "propeller_diameter_m": 0.1778,
+      "unit_cost_usd": 29.49,
+      "unit_mass_kg": 0.06960000000000001,
+      "unit_max_power_w": 882.1202721088434,
+      "unit_max_thrust_n": 20.092291476190475
+    }
+  },
+  "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+}

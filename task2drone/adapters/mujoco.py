@@ -237,11 +237,14 @@ def create_sim(request: EvaluationRequest, reference_lap_time_s: float, *, plan=
 
 
 def run_flight(request: EvaluationRequest, reference_lap_time_s: float, *, record: bool = False,
-               deadline: float | None = None, plan=None, telemetry: dict | None = None) -> FlightOutcome:
+               deadline: float | None = None, plan=None, telemetry: dict | None = None,
+               simulation=None) -> FlightOutcome:
+    """Score a fresh flight, optionally using a prebuilt plant and controller."""
     mujoco = ensure_runtime()
     try:
-        sim = (create_sim(request, reference_lap_time_s) if plan is None
-               else create_sim(request, reference_lap_time_s, plan=plan))
+        sim = simulation if simulation is not None else (
+            create_sim(request, reference_lap_time_s) if plan is None
+            else create_sim(request, reference_lap_time_s, plan=plan))
     except mujoco.FatalError as exc:
         return FlightOutcome(reference_lap_time_s, False, None, None, 0., 0.,
                              "SIMULATOR_ERROR", f"Native simulator initialization failure: {exc}", [])

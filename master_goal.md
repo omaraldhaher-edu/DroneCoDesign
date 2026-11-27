@@ -3,7 +3,7 @@
 **Project:** Task-Driven Drone Co-Design Platform
 **Course:** CMU 16-362, Mobile Robot Algorithms Laboratory
 **Document role:** Persistent project context for Codex and contributors
-**Status:** Exhaustive/random/evolutionary outer optimizer connected to Alan's MuJoCo simulator; ordered gate-lap evaluation and winner replay implemented. A sourced 27-combination EMAX/Tattu static-data catalog, multiple track profiles, centered payload and live comparison runner are implemented. Frame/assembly assumptions and electrical/dynamic flight calibration remain outstanding.
+**Status:** Exhaustive/random/evolutionary outer optimizer connected to Alan's MuJoCo simulator; hardware-specific controller/trajectory tuning, audited payload/opening sweeps, frozen physical-uncertainty tests, independent robust retiming and complete pickup/delivery/return are implemented. A sourced 27-combination EMAX/Tattu catalog remains partly assumption-based. Cave sensor/compute co-design is being evaluated with measured mapping/planning and separate native verification. This is a simulation-only project; physical calibration is future work.
 
 > **How to use this file:** Read it before making architectural decisions. It describes where the project is going. [`promt.md`](./promt.md) records the original Step 1 assignment. The subsequent user instruction authorizes progressing to a completed outer optimizer, including at least exhaustive and evolutionary optimization. The implementation roadmap and current status are below; keep changes local until pushing is explicitly authorized.
 
@@ -202,30 +202,34 @@ This file is intentionally self-contained so Codex can make progress even if the
 - [ ] Replace synthetic parts and power proxy with measured motor/prop/battery data and validated electrical/drag assumptions.
   - [x] Add sourced static motor/prop maps and battery capacity/mass/C-rating records, explicit assembly assumptions, and versioned model identity.
   - [ ] Validate voltage scaling, connector/current limits, in-flight power/drag, inertia and actuator dynamics against measured hardware.
-- [ ] Extend/replace the fixed-gain, finite pace-grid inner loop with the team's intended behavior optimization; preserve equally capable fixed-hardware baselines.
+- [x] Extend/replace the fixed-gain, finite pace-grid inner loop with bounded hardware-specific behavior optimization; preserve equally capable fixed-hardware baselines.
   - [x] Implement bounded joint hardware-specific gain, gate-aware timing and gate-preserving path optimization, complete proposal logs and selected-plan replay. See `docs/inner_optimization.md`.
-  - [ ] Complete full tuned sweeps, larger-cap sensitivity and same-budget component ablations; retain appropriately scoped optimality claims.
+  - [x] Complete full tuned sweeps and larger-cap sensitivity; retain appropriately scoped optimality claims. Same-budget detailed gain/path ablations remain an additional experiment.
 - [ ] Run a documented mission/budget/algorithm matrix with common budgets, multiple optimizer seeds and independent disturbed/held-out validation. Repeating deterministic simulator seeds alone does not establish robustness.
   - [x] First live bench-catalog matrix: 36 searches, 12 full reference enumerations, 3 budgets, 3 courses plus payload ablation, and finer-pace finalist sensitivity. See `docs/bench_experiments.md`.
-  - [ ] Validate finalists on independent disturbed/held-out conditions and refine the inner behavior optimizer.
+  - [x] Validate frozen finalists on 20 common disturbed draws plus physics/stress checks; then train conservative retiming on separate scenarios and score on a fresh held-out split. See `docs/validation_experiments.md`.
 - [ ] Demonstrate meaningful task/budget-dependent hardware selection and quantified co-design benefit that survives controller refinement and independent validation.
-  - Bench-catalog studies now show different budget/course/payload BOMs. The open-course benefit is sensitive to pace-grid resolution (about 31% becomes about 4% for two refined finalists); technical/restricted gains remain milliseconds. Physical/controller validation is still required.
-- [ ] Produce calibrated time/energy/cost tradeoff plots, convergence, BOMs, representative trajectories and a reproducible final report/demo.
+  - Bench and joint studies show different budget/course/payload BOMs. Nominal gains do not uniformly survive physical uncertainty: independently trained retiming reveals reliability/time/energy trade-offs, with no universal hardware winner. Catalog-wide robust co-design remains open.
+- [x] Produce traceable simulation time/estimated-energy/cost plots, convergence, BOMs, representative trajectories and a reproducible presentation evidence package. Physical calibration is outside this simulation-only scope.
 - [ ] Reconcile these acceptance criteria with the original course proposal if it becomes available. The referenced proposal DOCX and proposal slides are not present in this checkout; `../../dronecodesign.pdf` is a background research paper, not that proposal.
 
-Physical construction/sim-to-real, PPO, continuous geometry, sensors and a GUI are
-not silently added to the required MVP. Confirm any such requirements from the
-actual course proposal rather than importing them from the background paper.
+Physical construction/sim-to-real, PPO and continuous geometry are not required
+for this simulation-only presentation. The user explicitly authorized the new
+cave/sensor extension after the core work; it supersedes the original sensor
+restriction in sections 3 and 9 for the new adapter. A full configuration GUI
+and actual onboard learned perception remain later work.
 
 ## 12. Application extension selected 2026-11-27
 
 The user selected **payload delivery through a narrow passage**. Current precursor:
 centered passive payload plus a technical figure-eight with one 0.43 m square
 opening, using common geometry for reference, collision checking, scoring and
-replay. It is not yet a pickup/dropoff delivery environment. Next: independent
-payload/opening sweeps, explicit delivery/dwell/return success, payload shape and
-COM transitions, narrow-short versus wide-long route choice, and disturbed
-held-out validation. See `docs/payload_delivery.md` for the staged plan and
+replay. Complete delivery is now implemented: pickup/dwell, centered rigid cargo
+attachment, loaded carry through gates, delivery/dwell, detachment and return
+hover/dwell. Two full-catalog transfer studies and six frozen one-factor checks
+are archived in `results/delivery_v1`; see `docs/delivery_experiments.md`.
+Off-center/cable dynamics, route alternatives and wider disturbed validation
+remain open. See `docs/payload_delivery.md` for the staged plan and
 ownership boundary. Preserve fixed mission requirements; do not force hardware
 differences by changing the required payload or tuning physical assumptions.
 
@@ -258,3 +262,36 @@ See `docs/research_roadmap.md` for sequencing, primary research context and
 concrete evidence needed at each stage. Keep the current outer/inner adapter
 boundary so sensing, rendering, policies or fleet dynamics can change without
 rewriting the catalog search.
+
+## 14. Overnight simulation-suite checkpoint
+
+The racing CLI exposes joint tuning for exhaustive and evolutionary search,
+preserving the same per-design behavior protocol for fixed hardware. Frozen
+physical validation and independent retiming are in `results/validation_v1`;
+a fresh-contact audit replays 245 distinct flights covering 253 archived
+successes without changing any lap time, energy or gate sequence. Complete
+pickup/delivery/return and payload mass/collision transitions are in
+`results/delivery_v1`.
+
+The new cave catalog includes 2D/3D lidar, depth and thermal, plus installed
+compute, mass/power/cost penalties. V3 uses measured occupancy and imager
+coverage, reachable exploration, bearing-directed approaches and guarded
+sub-voxel return recovery. Four shared behaviors × three training noise seeds
+produce 3,456 rollouts across 384 candidate trials and four task/light cases.
+All nine selected nominal routes pass separate native MuJoCo state-feedback
+verification. See `docs/cave_experiments.md`, `results/cave_v3/inspector.html`,
+the native MP4s and decoded BOMs.
+
+Independent V3 validation preserves all 148 new rollouts. Both selected passage
+designs complete 8/8 reserved cases, bright-search winners 6/8, 6/8 and 3/8,
+dark-search winners 3/8, and vertical winners 4/8. These are conditional model
+results, not deployment probabilities. V2's failed search validation remains
+archived with its source snapshot as development evidence. Optical/thermal
+recognition and localization are still surrogates, and native route verification
+does not close the sensor loop.
+
+Next priorities: train over layout/estimation uncertainty and clearance for the
+full hardware catalog; integrate actual estimation and raw sensing with native
+control; extend delivery/energy/geometry tasks; then a configuration editor and
+coupled multi-drone load sharing. `docs/next_experiments.md` records the readiness
+gates. This checkpoint supplies presentation evidence; the project is ongoing.

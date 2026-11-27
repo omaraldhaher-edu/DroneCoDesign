@@ -4,6 +4,22 @@ The simulation-only project now has two independently versioned inner backends:
 the historical fixed-gain pace grid (`alan-mujoco-4.0.0-v3`) and joint tuning
 (`alan-mujoco-4.0.0-joint-v1`). Old v2/v3 replay files remain supported.
 
+The racing CLI now supports both outer methods with the same joint inner budget
+for every admitted design and its separately billed fixed-hardware baseline:
+
+```sh
+python -m task2drone.race --catalog bench --method exhaustive --inner-mode joint \
+  --inner-rollouts 32 --max-evaluations 27 --output runs/joint_exhaustive
+python -m task2drone.race --catalog bench --method evolutionary --inner-mode joint \
+  --inner-rollouts 32 --max-evaluations 12 --optimizer-seed 7 --output runs/joint_evolutionary
+python .venv/bin/mjpython -m task2drone.replay runs/joint_evolutionary/best_flight.json
+```
+
+`--inner-mode fixed` retains the historical default. Joint CLI bounds default to
+3–16 s; `--min-lap-time-s`, `--max-lap-time-s` and `--inner-optimizer-seed` expose
+the pinned search settings. The old nine-second fixed-reference arm remains a
+separate historical comparison, with its own backend and rollout count.
+
 ## What is tuned
 
 For every vehicle/mission, the joint backend searches:

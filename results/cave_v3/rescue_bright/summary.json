@@ -1,0 +1,176 @@
+{
+  "algorithm_comparison": "offline, cold logical caches, equal unique table-query caps; no additional physics flights",
+  "catalog_id": "cave-assemblies-v1:dba12140241977f8034e7d89d62039cdac7a369ba866b9ef673d1680a6fefc79:representative96",
+  "cells": [
+    {
+      "baseline_time_s": 51.96497954838918,
+      "best_candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in~lidar_2d~lightweight",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "budget_usd": 450.0,
+      "cost_usd": 410.95000000000005,
+      "energy_wh": 2.781265961140966,
+      "feasible_designs": 3,
+      "flight": "winner_0.json",
+      "mass_kg": 0.8224,
+      "status": "feasible",
+      "time_s": 51.96497954838918,
+      "total_designs": 96
+    },
+    {
+      "baseline_time_s": 51.96497954838918,
+      "best_candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in~lidar_2d~fast",
+        "propulsion_pair_id": "emax_2807_1300_hq743"
+      },
+      "budget_usd": 800.0,
+      "cost_usd": 650.95,
+      "energy_wh": 2.694416397751262,
+      "feasible_designs": 25,
+      "flight": "winner_1.json",
+      "mass_kg": 1.0744,
+      "status": "feasible",
+      "time_s": 44.38318093871755,
+      "total_designs": 96
+    },
+    {
+      "baseline_time_s": 51.96497954838918,
+      "best_candidate": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in~depth_thermal~fast",
+        "propulsion_pair_id": "emax_2807_1300_hq743"
+      },
+      "budget_usd": 1250.0,
+      "cost_usd": 1174.95,
+      "energy_wh": 2.560670682995029,
+      "feasible_designs": 65,
+      "flight": "winner_2.json",
+      "mass_kg": 1.0953,
+      "status": "feasible",
+      "time_s": 40.20130382811364,
+      "total_designs": 96
+    }
+  ],
+  "execution_provenance": {
+    "code_sha256": "7ff9ff6a99a77411e8556fe1296697f357e5c687a7f537c1c071c59a7ee421db",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:59:02.789592+00:00"
+  },
+  "execution_provenance_end": {
+    "code_sha256": "262ab77236c31f335b021dcbf61c574b94b45a4fb36ca4d2a7641d86a08a9e7b",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T08:04:49.366968+00:00"
+  },
+  "generating_source_sha256": {
+    "bench.py": "81c2bc924974753daf29e96e759720a4e0247145b730439daadd070143ca33c7",
+    "catalog.py": "6e7a3bbbf7b508952ab43cbbca0e7ab3c9c532c50177442fb73445df42021e53",
+    "cave.py": "facac23b6e6deb4d80bbbe7248e48193d1f591c593fcb6a9aa06f7f1009f9f52",
+    "cave_navigation.py": "cefd7e8a5cd6cdccf010d0d4b8e3790a15efbf1c7c751c5b53b197b8a4886f0c",
+    "cave_perception.py": "ffbe462b05a5126dad78bec455369bad61379f8137350dcd1ab8505905a784e7",
+    "cave_study.py": "024d5f0029e2a8ce52dffd47ee32c188f0710a22ad21b0629b22797cfe65db00",
+    "cave_world.py": "bd91b8b545a978bd70fd385bb32b47003dd331a7eb41bebf20f6c820692db2b7",
+    "evaluation.py": "500ff7734694ec6aa8125b57ffe4118356793fc2402cd66aef8533706404956b",
+    "feasibility.py": "ff726c2f44c39b440e63d93aa61082ec39759d3f79a03071aff386e7fd1e6d7c",
+    "models.py": "b90d2846cfc5a0b4f61bf06a674d41472366268120d96b8882b263b7a4b6ecbb",
+    "provenance.py": "021f63f98fd17dff5c6e07d5d939581d846d64f1e2e0ed17a76fcd647786535f",
+    "search.py": "3216d8db428d9503c4fddf9e76f7f214355e34e4008510b8c023adbd56c63e9c",
+    "sensors.py": "2e5a5802d5c279c8e9e3c293c92b296c0d836f67258d04567da91d72d6f62155"
+  },
+  "name": "rescue_bright",
+  "oracle": {
+    "backend_evaluations": 72,
+    "best_bom": {
+      "arm_length_m": 0.15,
+      "avionics_mass_kg": 0.12,
+      "avionics_power_w": 8.0,
+      "battery_energy_wh": 28.86,
+      "battery_max_current_a": 208.0,
+      "components": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in~depth_thermal~fast",
+        "propulsion_pair_id": "emax_2807_1300_hq743"
+      },
+      "cost_breakdown_usd": {
+        "battery": 35.99,
+        "fixed_avionics": 40.0,
+        "four_motor_prop_esc_units": 117.96,
+        "frame": 981.0
+      },
+      "inertia_diagonal_kg_m2": [
+        0.00443904,
+        0.00443904,
+        0.00757104
+      ],
+      "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+      "nominal_voltage_v": 22.2,
+      "payload_mass_kg": 0.0,
+      "propeller_diameter_m": 0.1778,
+      "propulsion_max_power_w": 3528.4810884353737,
+      "rotor_count": 4,
+      "topology": "quad_x",
+      "total_mass_kg": 1.0953,
+      "total_max_thrust_n": 80.3691659047619
+    },
+    "best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "best_metrics_mean": {
+      "cost_usd": 1174.95,
+      "energy_wh": 2.560670682995029,
+      "mass_kg": 1.0953,
+      "time_s": 40.20130382811364
+    },
+    "best_objective": 40.20130382811364,
+    "build_rejections": 24,
+    "cache_hits": 0,
+    "candidate_trials": 96,
+    "duplicate_proposals": 0,
+    "enumeration_complete": true,
+    "evaluations_to_first_feasible": 1,
+    "feasibility_rate": 0.75,
+    "feasible_trials": 72,
+    "generations": 0,
+    "infeasibility_proven": false,
+    "method": "exhaustive",
+    "objective": "time_s",
+    "optimality_proven": true,
+    "optimizer_seed": 0,
+    "search_space_size": 96,
+    "static_rejections": 0,
+    "stop_reason": "space_exhausted",
+    "time_to_first_feasible_s": 5.173874374944717,
+    "wall_time_s": 339.5120034170104
+  },
+  "physics_rollouts": 864,
+  "proof_scope": "Finite catalog and four shared behaviors trained on three observation seeds under raycast/point-mass model; no physical impossibility claim",
+  "search_space_size": 96,
+  "spec": {
+    "gap_width_m": 1.05,
+    "illumination_lux": 100.0,
+    "layout": "branch",
+    "max_time_s": 240.0,
+    "odometry_noise_m": 0.001,
+    "reflectivity": 0.15,
+    "resolution_m": 0.35,
+    "seed": 0,
+    "task": "rescue"
+  },
+  "winner_reproduction_rollouts": 3
+}

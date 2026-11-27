@@ -46,3 +46,23 @@ def test_real_search_saves_a_reproducible_winner_and_replay_checks_it(tmp_path):
     invalid.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="pace"):
         replay.load_flight(invalid)
+
+
+def test_joint_search_and_fixed_hardware_receive_same_tuning_protocol(tmp_path):
+    pytest.importorskip("mujoco")
+    from task2drone.race import run_race
+    from task2drone.inner import InnerSettings
+    from task2drone.search import SearchConfig
+    from task2drone.adapters.tuned import BACKEND
+    from task2drone.replay import load_flight
+    output=tmp_path/"joint"
+    run=run_race(output,SearchConfig(method="evolutionary",population_size=2),max_evaluations=1,
+                 settings=InnerSettings(rollout_budget=12,min_lap_time_s=12,max_lap_time_s=13))
+    assert run.best is not None
+    problem=json.loads((output/"problem.json").read_text())
+    baseline=json.loads((output/"baseline.json").read_text())
+    assert problem["backend"]==baseline["requests"][0]["backend"]==BACKEND
+    assert problem["inner_loop_settings"]==baseline["requests"][0]["inner_loop_settings"]
+    assert load_flight(output/"best_flight.json").outcome.success
+    summary=json.loads((output/"summary.json").read_text())
+    assert summary["physics_rollouts"]==12 and summary["baseline_physics_rollouts"]==12

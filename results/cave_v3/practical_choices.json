@@ -1,0 +1,191 @@
+[
+  {
+    "budget_usd": 800.0,
+    "case": "passage_dark",
+    "cost_usd": 730.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~depth~lightweight",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 4,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~depth~lightweight",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 1.2538087340948942,
+    "training_mean_time_s": 22.612901297012304
+  },
+  {
+    "budget_usd": 1250.0,
+    "case": "passage_dark",
+    "cost_usd": 1152.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_3d~fast",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 2,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_3d~fast",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 1.680306179296931,
+    "training_mean_time_s": 21.03770031752835
+  },
+  {
+    "budget_usd": 450.0,
+    "case": "rescue_bright",
+    "cost_usd": 410.95000000000005,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_2d~lightweight",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 3,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in~lidar_2d~lightweight",
+      "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 2.781265961140966,
+    "training_mean_time_s": 51.96497954838918
+  },
+  {
+    "budget_usd": 800.0,
+    "case": "rescue_bright",
+    "cost_usd": 650.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~lidar_2d~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 2,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~lidar_2d~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 2.694416397751262,
+    "training_mean_time_s": 44.38318093871755
+  },
+  {
+    "budget_usd": 1250.0,
+    "case": "rescue_bright",
+    "cost_usd": 1174.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 2,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 2.560670682995029,
+    "training_mean_time_s": 40.20130382811364
+  },
+  {
+    "budget_usd": 800.0,
+    "case": "rescue_dark",
+    "cost_usd": 679.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~lidar_2d_thermal~lightweight",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 2,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~lidar_2d_thermal~lightweight",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 2.982923601195242,
+    "training_mean_time_s": 55.547567768163596
+  },
+  {
+    "budget_usd": 1250.0,
+    "case": "rescue_dark",
+    "cost_usd": 1174.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 2,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 2.560670682995029,
+    "training_mean_time_s": 40.20130382811364
+  },
+  {
+    "budget_usd": 800.0,
+    "case": "vault_dark",
+    "cost_usd": 795.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth~lightweight",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "matches_native_verified_selection": true,
+    "near_best_count": 1,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth~lightweight",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 1.0449851940009653,
+    "training_mean_time_s": 17.54279253306024
+  },
+  {
+    "budget_usd": 1250.0,
+    "case": "vault_dark",
+    "cost_usd": 970.95,
+    "lowest_cost_near_best_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "matches_native_verified_selection": false,
+    "near_best_count": 4,
+    "oracle_selected_candidate": {
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in~depth_thermal~fast",
+      "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "time_penalty_s": 0.0,
+    "tolerance_s": 0.02,
+    "training_mean_energy_wh": 1.1559061891085718,
+    "training_mean_time_s": 17.010667533060232
+  }
+]

@@ -1,0 +1,1 @@
+These 40 flights use layout seeds 1–8 and observation seeds 101–108 that informed v3 planner development. They are not the untouched final validation split. The cave.py and cave_navigation.py fingerprints below were recorded at export after the development matrix. See docs/cave_navigation_upgrade.md for the reproducible matrix and remaining failures.

@@ -1,0 +1,362 @@
+{
+  "backend": "alan-mujoco-4.0.0-delivery-v1",
+  "catalog": {
+    "batteries": {
+      "tattu_1050_6s": {
+        "cost_usd": 33.99,
+        "energy_wh": 23.31,
+        "mass_kg": 0.18,
+        "max_current_a": 136.5,
+        "nominal_voltage_v": 22.2
+      },
+      "tattu_1300_6s": {
+        "cost_usd": 35.99,
+        "energy_wh": 28.86,
+        "mass_kg": 0.203,
+        "max_current_a": 208.0,
+        "nominal_voltage_v": 22.2
+      },
+      "tattu_2200_6s": {
+        "cost_usd": 45.99,
+        "energy_wh": 48.84,
+        "mass_kg": 0.346,
+        "max_current_a": 330.0,
+        "nominal_voltage_v": 22.2
+      }
+    },
+    "catalog_id": "emax-tattu-bench-v1",
+    "frames": {
+      "estimated_5in": {
+        "arm_length_m": 0.105,
+        "cost_usd": 45.0,
+        "mass_kg": 0.1
+      },
+      "estimated_6in": {
+        "arm_length_m": 0.12,
+        "cost_usd": 60.0,
+        "mass_kg": 0.14
+      },
+      "estimated_7in": {
+        "arm_length_m": 0.15,
+        "cost_usd": 80.0,
+        "mass_kg": 0.2
+      }
+    },
+    "propulsion_pairs": {
+      "emax_2207_1700_hq5543": {
+        "max_voltage_v": 22.2,
+        "min_voltage_v": 22.2,
+        "propeller_diameter_m": 0.1397,
+        "unit_cost_usd": 21.990000000000002,
+        "unit_mass_kg": 0.0514,
+        "unit_max_power_w": 616.7950340136053,
+        "unit_max_thrust_n": 15.069218607142856
+      },
+      "emax_2207_1900_dal5046": {
+        "max_voltage_v": 22.2,
+        "min_voltage_v": 22.2,
+        "propeller_diameter_m": 0.127,
+        "unit_cost_usd": 21.990000000000002,
+        "unit_mass_kg": 0.05159999999999999,
+        "unit_max_power_w": 699.4938095238094,
+        "unit_max_thrust_n": 15.373647265873014
+      },
+      "emax_2807_1300_hq743": {
+        "max_voltage_v": 22.2,
+        "min_voltage_v": 22.2,
+        "propeller_diameter_m": 0.1778,
+        "unit_cost_usd": 29.49,
+        "unit_mass_kg": 0.06960000000000001,
+        "unit_max_power_w": 882.1202721088434,
+        "unit_max_thrust_n": 20.092291476190475
+      }
+    },
+    "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36"
+  },
+  "cells": [
+    {
+      "adjusted_pace_successes": 9,
+      "candidate_count": 27,
+      "case_stages": {
+        "build": 6,
+        "evaluate": 12,
+        "screen": 9
+      },
+      "delivery_rollouts": 36,
+      "exact_transfer_successes": 7,
+      "exact_transfer_winner": {
+        "candidate": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "event_times_s": {
+          "delivery_dwell_started": 14.902000000001646,
+          "gate_0": 9.089571075570898,
+          "gate_1": 10.11513924100363,
+          "gate_2": 11.070130367028172,
+          "gate_3": 11.960191885560736,
+          "gate_4": 12.93671054215332,
+          "gate_5": 13.898225512287377,
+          "home_dwell_started": 20.301999999999627,
+          "mission_complete": 22.301999999998518,
+          "payload_attached": 4.799999999999693,
+          "payload_detached": 16.90200000000151,
+          "pickup_dwell_started": 2.7999999999999132,
+          "takeoff": 0.0
+        },
+        "gate_2_conservative_margin_m": 0.0019710142055250623,
+        "metrics": {
+          "cost_usd": 206.95000000000002,
+          "energy_wh": 1.5364493570109516,
+          "mass_kg": 0.9056,
+          "success": true,
+          "time_s": 22.301999999998518
+        },
+        "pace_multiplier": 1.0,
+        "request_id": "3868b658d76f999307c035f41c608e98af8883d43aa7e6bfee5a45ffa21b3138",
+        "reserve_margin_wh": 19.442550642989048
+      },
+      "fixed": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "event_times_s": {
+          "delivery_dwell_started": 15.114000000001717,
+          "gate_0": 9.110911520995277,
+          "gate_1": 10.168592973776995,
+          "gate_2": 11.155207893618492,
+          "gate_3": 12.085990734523024,
+          "gate_4": 13.085009247379466,
+          "gate_5": 14.0809285107002,
+          "home_dwell_started": 20.51399999999951,
+          "mission_complete": 22.5139999999984,
+          "payload_attached": 4.799999999999693,
+          "payload_detached": 17.114000000001393,
+          "pickup_dwell_started": 2.7999999999999132,
+          "takeoff": 0.0
+        },
+        "gate_2_conservative_margin_m": 0.0008018029647477443,
+        "metrics": {
+          "cost_usd": 208.95000000000002,
+          "energy_wh": 1.71397050867279,
+          "mass_kg": 0.9294,
+          "success": true,
+          "time_s": 22.5139999999984
+        },
+        "pace_multiplier": 1.0,
+        "replay": "fixed_0.43m.json.gz",
+        "request_id": "6a77898673e9fa6da0ba0169e02c08aa40de2e2adb24d6be6e7f47aef225c835",
+        "reserve_margin_wh": 24.26002949132721
+      },
+      "flight_admitted_count": 12,
+      "gap_width_m": 0.43,
+      "known_outcomes": true,
+      "race_source_rollouts": 384,
+      "transfer_failure_counts": {
+        "COLLISION": 2,
+        "GATE_ORDER": 3
+      },
+      "winner": {
+        "candidate": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "event_times_s": {
+          "delivery_dwell_started": 14.902000000001646,
+          "gate_0": 9.089571075570898,
+          "gate_1": 10.11513924100363,
+          "gate_2": 11.070130367028172,
+          "gate_3": 11.960191885560736,
+          "gate_4": 12.93671054215332,
+          "gate_5": 13.898225512287377,
+          "home_dwell_started": 20.301999999999627,
+          "mission_complete": 22.301999999998518,
+          "payload_attached": 4.799999999999693,
+          "payload_detached": 16.90200000000151,
+          "pickup_dwell_started": 2.7999999999999132,
+          "takeoff": 0.0
+        },
+        "gate_2_conservative_margin_m": 0.0019710142055250623,
+        "metrics": {
+          "cost_usd": 206.95000000000002,
+          "energy_wh": 1.5364493570109516,
+          "mass_kg": 0.9056,
+          "success": true,
+          "time_s": 22.301999999998518
+        },
+        "pace_multiplier": 1.0,
+        "replay": "winner_0.43m.json.gz",
+        "request_id": "3868b658d76f999307c035f41c608e98af8883d43aa7e6bfee5a45ffa21b3138",
+        "reserve_margin_wh": 19.442550642989048
+      }
+    },
+    {
+      "adjusted_pace_successes": 15,
+      "candidate_count": 27,
+      "case_stages": {
+        "build": 6,
+        "evaluate": 20,
+        "screen": 1
+      },
+      "delivery_rollouts": 60,
+      "exact_transfer_successes": 5,
+      "exact_transfer_winner": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "event_times_s": {
+          "delivery_dwell_started": 14.150000000001395,
+          "gate_0": 8.87927298951845,
+          "gate_1": 9.690822379924363,
+          "gate_2": 10.459229818884943,
+          "gate_3": 10.971429218819143,
+          "gate_4": 11.766918648563932,
+          "gate_5": 12.423826575598467,
+          "home_dwell_started": 19.550000000000043,
+          "mission_complete": 21.549999999998935,
+          "payload_attached": 4.799999999999693,
+          "payload_detached": 16.150000000001928,
+          "pickup_dwell_started": 2.7999999999999132,
+          "takeoff": 0.0
+        },
+        "gate_2_conservative_margin_m": 0.02062915283756183,
+        "metrics": {
+          "cost_usd": 233.95000000000002,
+          "energy_wh": 2.4540451457094754,
+          "mass_kg": 1.1116,
+          "success": true,
+          "time_s": 21.549999999998935
+        },
+        "pace_multiplier": 1.0,
+        "request_id": "56feea7b3cf6f80b8bf92c64904842791820dab1473ae4a59c4e7082615d7519",
+        "reserve_margin_wh": 41.50195485429053
+      },
+      "fixed": {
+        "candidate": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "event_times_s": {
+          "delivery_dwell_started": 14.954000000001663,
+          "gate_0": 9.093161467564887,
+          "gate_1": 10.13474896697686,
+          "gate_2": 11.092808757682365,
+          "gate_3": 12.01321128929551,
+          "gate_4": 12.984183438881168,
+          "gate_5": 13.945360347781627,
+          "home_dwell_started": 20.353999999999598,
+          "mission_complete": 22.35399999999849,
+          "payload_attached": 4.799999999999693,
+          "payload_detached": 16.954000000001482,
+          "pickup_dwell_started": 2.7999999999999132,
+          "takeoff": 0.0
+        },
+        "gate_2_conservative_margin_m": 0.0010056226209665398,
+        "metrics": {
+          "cost_usd": 208.95000000000002,
+          "energy_wh": 1.5318916747111517,
+          "mass_kg": 0.9294,
+          "success": true,
+          "time_s": 22.35399999999849
+        },
+        "pace_multiplier": 1.0,
+        "replay": "fixed_0.5m.json.gz",
+        "request_id": "79b77b3fb9d973b046f0221708809cd70be3e70b8dfeb69ed2d0244f2e22255b",
+        "reserve_margin_wh": 24.44210832528885
+      },
+      "flight_admitted_count": 20,
+      "gap_width_m": 0.5,
+      "known_outcomes": true,
+      "race_source_rollouts": 640,
+      "transfer_failure_counts": {
+        "COLLISION": 4,
+        "GATE_ORDER": 11
+      },
+      "winner": {
+        "candidate": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "event_times_s": {
+          "delivery_dwell_started": 13.960000000001331,
+          "gate_0": 8.985266346870345,
+          "gate_1": 9.90297463108037,
+          "gate_2": 10.70980038555155,
+          "gate_3": 11.431470529386742,
+          "gate_4": 12.304791553321701,
+          "gate_5": 13.110812704292709,
+          "home_dwell_started": 19.36000000000015,
+          "mission_complete": 21.35999999999904,
+          "payload_attached": 4.799999999999693,
+          "payload_detached": 15.960000000002,
+          "pickup_dwell_started": 2.7999999999999132,
+          "takeoff": 0.0
+        },
+        "gate_2_conservative_margin_m": 0.012856055935922865,
+        "metrics": {
+          "cost_usd": 233.95000000000002,
+          "energy_wh": 2.339949759997208,
+          "mass_kg": 1.1124,
+          "success": true,
+          "time_s": 21.35999999999904
+        },
+        "pace_multiplier": 1.2,
+        "replay": "winner_0.5m.json.gz",
+        "request_id": "306929735a3bc296a2f6b9423067f3f5116238612363f0773f3413121a4034ef",
+        "reserve_margin_wh": 41.61605024000279
+      }
+    }
+  ],
+  "delivery_rollouts": 96,
+  "design_policy": "Full catalog per cell. Transfer each design's 32-rollout racing plan, then compare three delivery paces",
+  "execution_provenance": {
+    "code_sha256": "7c3d259dc8720fbd2c0aa194af084d7316ba28106a962dcfd0d0481e983f19c5",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:20:34.689430+00:00"
+  },
+  "execution_provenance_end": {
+    "code_sha256": "26f5da665687fcde81ac2c085e4d3849586bddfce73b61e4af926bba931dea7f",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:21:11.223242+00:00"
+  },
+  "execution_state": "complete",
+  "fidelity": "centered-rigid-cargo-estimated-energy-v1",
+  "fixed_hardware": {
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_5in",
+    "propulsion_pair_id": "emax_2207_1900_dal5046"
+  },
+  "pace_multipliers": [
+    1.0,
+    1.2,
+    1.4
+  ],
+  "payload_mass_kg": 0.3,
+  "race_source_rollouts": 1024,
+  "ranking": "Minimum complete mission time, then full mission energy and catalog IDs",
+  "replay_rollouts": 4,
+  "source_archive": "results/joint_tuning_v1/trials.jsonl.gz",
+  "source_files_changed_during_run": true,
+  "source_sha256": "4008c18fec32c48cf3ec8339c326ff22b5593dd1d3aeb0732799189105e7d900",
+  "study_id": "centered-rigid-delivery-transfer-v1"
+}

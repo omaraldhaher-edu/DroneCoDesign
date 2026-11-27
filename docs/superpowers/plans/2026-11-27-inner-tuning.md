@@ -45,24 +45,24 @@ Files: new task2drone/adapters/tuned.py; modify adapter hooks, replay and sweep.
 - [x] Full 25-cell sweep with equally tuned fixed-hardware baseline; existing outer comparisons preserved.
 - [x] Reproduce winners, inspect plots, archive compact reproducible evidence in tracked results.
 - [x] Fresh review, regressions/fixes, full tests and remote-history check.
-- [ ] Commit/push current branch, including master_goal.md and earlier authorized source work.
+- [x] Commit/push current branch, including master_goal.md and earlier authorized source work (0783a4a).
 
 ### Task 4: Verification and independent scenario evaluation
 
-- [ ] Implement/test versioned physical-parameter/disturbance scenarios with nominal controller knowledge.
-- [ ] Nominal/finer-timestep/parameter checks and common held-out frozen-plan runs.
-- [ ] Archive metrics, failures and robustness/sensitivity figures with explicit simulation assumptions.
+- [x] Implement/test versioned physical-parameter/disturbance scenarios with nominal controller knowledge.
+- [x] Nominal/finer-timestep/parameter checks and common held-out frozen-plan runs.
+- [x] Archive metrics, failures and robustness/sensitivity figures with explicit simulation assumptions.
 
 ### Task 5: Complete delivery simulation
 
-- [ ] Specify/test pickup, dwell, carry, delivery, return, reserve and payload transitions.
-- [ ] Implement centered rigid-payload geometry, correct mass/inertia phases and scorer.
-- [ ] Run equally capable baseline/co-design cases and held-out validation; inspect replay.
+- [x] Specify/test pickup, dwell, carry, delivery, return, reserve and payload transitions.
+- [x] Implement centered rigid-payload geometry, correct mass/inertia phases and scorer.
+- [x] Run equally capable baseline/co-design cases and frozen one-factor checks; inspect replay.
 
 ### Task 6: Presentation evidence and push checkpoint B
 
-- [ ] Audit supported claims, uncertainty, reproducibility, plots, BOMs and failure examples.
-- [ ] Create 10-minute outline/report/demo assets; update master goals and next experiments.
+- [x] Audit supported claims, uncertainty, reproducibility, plots, BOMs and failure examples.
+- [x] Create 10-minute outline/report/demo assets; update master goals and next experiments.
 - [ ] Independent review, required tests, commit/push final simulation evidence checkpoint.
 
 ### Subsequent user request: cave/sensor suite
@@ -123,3 +123,13 @@ refinements (384 additional rollouts) have identical first-32 prefixes and
 reproduced winners, matching start/end generating code hashes. Heavy/narrow
 case still improves 18.1%, explicitly reported as nonconverged. Report and
 README/master links added; commit/push next.
+
+Checkpoint A committed and pushed as 0783a4a on Outer-Loop-Optimization.
+Task 4: 180 frozen flights reproduce all six nominal plans and expose substantial
+disturbance fragility. Separate retiming uses 128 training and 168 fresh test
+flights; completion improves from 3–7 to 12–20/20, with slower laps. Both archive
+verifiers pass. Task 5: two complete delivery cells cover 54 catalog rows, 96
+delivery rollouts, four exact replays and six frozen one-factor tests. Distinct
+pickup/drop/return states and collision/mass/inertia transitions are verified.
+No hardware calibration or global robust optimum is claimed. Cave work proceeds
+under the separate 2026-11-27-cave-sensors plan before final evidence push.

@@ -1,0 +1,156 @@
+{
+  "audit_domain_sha256": "a76fb996fd7a7045fbca2f9a4cb251857fb8e15557518c720858d91373b28a0e",
+  "audit_identity": "Rollouts deduplicated by complete request, flight plan, scenario and contact policy. Each source audit identity combines its original hashed artifact/attempt and rollout IDs.",
+  "experiment_end": {
+    "code_sha256": "c266e352ad64abbde8f5987e1f41d8122ea942c70bcbf15a65bcb30384beecd4",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:30:51.439106+00:00"
+  },
+  "experiment_start": {
+    "code_sha256": "c266e352ad64abbde8f5987e1f41d8122ea942c70bcbf15a65bcb30384beecd4",
+    "software": {
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6",
+      "python": "3.11.5",
+      "system": "Darwin"
+    },
+    "time_utc": "2026-11-27T07:29:44.221404+00:00"
+  },
+  "files": {
+    "cases.jsonl": {
+      "bytes": 671616,
+      "sha256": "b95399814115d7e4ce4e17692338e90bf689d0d66a99bc8da0c096801be6d0c7"
+    },
+    "replays.jsonl": {
+      "bytes": 137752,
+      "sha256": "b234267db029564882ffb459687616419b81b7553846f520e868e6fdb416808b"
+    },
+    "summary.json": {
+      "bytes": 483,
+      "sha256": "4c7221295fded600b4fa3e4aa6daa9fcf3f6e3e0abeee9d046832eade2b33f53"
+    }
+  },
+  "format": "task2drone-race-collision-audit-v1",
+  "source_files": {
+    "joint_refinement_v1/winners/case_0/best_flight.json": {
+      "bytes": 208501,
+      "sha256": "6f9d39cdea3bb84afc53856e3af2db95ae1ffeba663b3dae842c5ea9a30d95b8"
+    },
+    "joint_refinement_v1/winners/case_1/best_flight.json": {
+      "bytes": 182641,
+      "sha256": "b615eb6732c220dcfeeff601ff7cfd47a38c5e6ed472628bb367036af75a4f4b"
+    },
+    "joint_refinement_v1/winners/case_2/best_flight.json": {
+      "bytes": 175848,
+      "sha256": "8f4bb890e10c8b80043346fa1c41012c7e120f2e1436e9e767635a37d199efb5"
+    },
+    "joint_refinement_v1/winners/case_3/best_flight.json": {
+      "bytes": 177190,
+      "sha256": "5ec86d35314578bff34c49d99cf5c89729649f1f4b0e68ae2472c24fed8dbf35"
+    },
+    "joint_tuning_v1/winners/payload_0.3_gap_0.35/best_flight.json": {
+      "bytes": 137403,
+      "sha256": "9259677164224dddf0dd7c20b072948c1453ef3d53685c6ab05644aff0ebc060"
+    },
+    "joint_tuning_v1/winners/payload_0.3_gap_0.43/best_flight.json": {
+      "bytes": 105185,
+      "sha256": "bd94f85b7665b18eb5cd98bfec5b2b5ff3309baaeb03146c4b5617651c4a05c5"
+    },
+    "joint_tuning_v1/winners/payload_0.3_gap_0.5/best_flight.json": {
+      "bytes": 94075,
+      "sha256": "50f5eb5616084b99c6a3515e828626b35cd36adc3f32cfdd7838eeae082ee67e"
+    },
+    "joint_tuning_v1/winners/payload_0.3_gap_0.7/best_flight.json": {
+      "bytes": 93306,
+      "sha256": "ad8580b0e162915b4ef655e5ed69cb5f1a1dfa744f4f5f85716627d6c460079f"
+    },
+    "joint_tuning_v1/winners/payload_0.6_gap_0.35/best_flight.json": {
+      "bytes": 132977,
+      "sha256": "17bb8978a118be094d86041711fc0ffc210b5bdce7ddc13fd08972ba56c4c48c"
+    },
+    "joint_tuning_v1/winners/payload_0.6_gap_0.43/best_flight.json": {
+      "bytes": 109929,
+      "sha256": "5e0d13db01bc056be9cb528125a3c150bc5d8e38a7b371ceb50e552b87847db9"
+    },
+    "joint_tuning_v1/winners/payload_0.6_gap_0.5/best_flight.json": {
+      "bytes": 105437,
+      "sha256": "a410f6fd6bfa34cb0b5545232dde5b4516a8748e505c3a432fac19635f4fe3fc"
+    },
+    "joint_tuning_v1/winners/payload_0.6_gap_0.7/best_flight.json": {
+      "bytes": 95151,
+      "sha256": "128de7eb3bca1b3f25285d872af404e66e30f1b36a354103f0dfa3b10c241f4e"
+    },
+    "joint_tuning_v1/winners/payload_0.8_gap_0.35/best_flight.json": {
+      "bytes": 133032,
+      "sha256": "55e35a53077e256cbfdbfcf1be71cdc8677ff4ec753283c9843adc00b1cbe2d6"
+    },
+    "joint_tuning_v1/winners/payload_0.8_gap_0.43/best_flight.json": {
+      "bytes": 107428,
+      "sha256": "2845dd0d24976e23efd00bb59e9543d46ab4496991ab6713d4d069fe85072082"
+    },
+    "joint_tuning_v1/winners/payload_0.8_gap_0.5/best_flight.json": {
+      "bytes": 106274,
+      "sha256": "a20d5da52d90bddd65d226a546c00d037d04d71684d412580dd44d4192143a80"
+    },
+    "joint_tuning_v1/winners/payload_0.8_gap_0.7/best_flight.json": {
+      "bytes": 100654,
+      "sha256": "d94d7bb861e0a5967e1a12a1f595f31450b410e6f99193ad6bb7fe28d8aafce9"
+    },
+    "joint_tuning_v1/winners/payload_0_gap_0.35/best_flight.json": {
+      "bytes": 141545,
+      "sha256": "e3392fb47550f0aa69f5cf7a6cc71344c0c65fb0ad2d3ded730ca4bba74cc8d5"
+    },
+    "joint_tuning_v1/winners/payload_0_gap_0.43/best_flight.json": {
+      "bytes": 103225,
+      "sha256": "79649409e9d1f504fccf6bde926491ad4455d14f8701de29d1c2eadf8628729c"
+    },
+    "joint_tuning_v1/winners/payload_0_gap_0.5/best_flight.json": {
+      "bytes": 91699,
+      "sha256": "397ab03457218a17cb1e53be504f7c316468572263fa70d93213ff68c198e62a"
+    },
+    "joint_tuning_v1/winners/payload_0_gap_0.7/best_flight.json": {
+      "bytes": 89619,
+      "sha256": "6ac1b23558f8ba6009cd212db8f8c1a02b22220dc68d1ff21384e9f80339df7e"
+    },
+    "validation_v1/flights.jsonl": {
+      "bytes": 118704,
+      "sha256": "85bfa8850924c902ac1bc0df357e6786cc3a9f5ec90ede20fddb2b902d1b6c14"
+    },
+    "validation_v1/frozen_plans.json": {
+      "bytes": 14256,
+      "sha256": "2df9800e86a3241e66dac822b18ff775ca605c88a3b9d795a02bbdf184669bb7"
+    },
+    "validation_v1/retiming_v1/frozen_plans.json": {
+      "bytes": 9415,
+      "sha256": "5c0c56ce32b98e61faa881a4e296705f8efab00b54dc51c1fc25ab713d8e125f"
+    },
+    "validation_v1/retiming_v1/scenarios.json": {
+      "bytes": 10948,
+      "sha256": "c610029c11c917dcdde7d6fa0b2e9a230e13e5566495358f8877a5d758e6b8ab"
+    },
+    "validation_v1/retiming_v1/test.jsonl": {
+      "bytes": 113858,
+      "sha256": "7beaec5e019fca705d4eb76f3ea47b530888601dbad7941146775ac74e83c174"
+    },
+    "validation_v1/retiming_v1/training.jsonl": {
+      "bytes": 88062,
+      "sha256": "dcac47b7faeee179287a947bb23e1abdc5e7015034237d03e730b204989d9dc9"
+    },
+    "validation_v1/retiming_v1/variants.json": {
+      "bytes": 6748,
+      "sha256": "16098f3b92a1a1542282e15adc8189fa31e1e7e878fa8ae8bce196f390982fef"
+    },
+    "validation_v1/scenarios.json": {
+      "bytes": 9664,
+      "sha256": "5e44bacf6a9978c72a153efe3d428a0eb2da38b9036f5aa11e5fef6b8c3fbf7e"
+    }
+  },
+  "workers": 3
+}

@@ -1,0 +1,213 @@
+{
+  "assumptions": {
+    "c1": "Ideal planar scan; use the 10%-reflectivity range and a modeled 30 mm noise scale.",
+    "compute": "Generic installed tiers include cooling and power conversion. Latency and reduced-stream processing rates are engineering assumptions without onboard hardware benchmarks.",
+    "d455": "Use active IR stereo at 1280x720/30 Hz and the 0.6\u20136 m ideal range. Power uses the 5 V, 700 mA USB supply bound. The 40 mm noise scale is modeled.",
+    "installation": {
+      "c1": {
+        "cost_usd": 18.0,
+        "mass_kg": 0.018,
+        "power_w": 0.0
+      },
+      "d455": {
+        "cost_usd": 18.0,
+        "mass_kg": 0.02,
+        "power_w": 0.0
+      },
+      "lepton35": {
+        "cost_usd": 40.0,
+        "mass_kg": 0.012,
+        "power_w": 0.2
+      },
+      "mid360": {
+        "cost_usd": 35.0,
+        "mass_kg": 0.035,
+        "power_w": 0.0
+      }
+    },
+    "lepton35": "Use an assumed 6 m thermal observation cap and a 44.3\u00b0 vertical field derived from the nominal horizontal FOV and 4:3 pixel aspect ratio. Observations carry no metric depth.",
+    "mid360": "Use the 10%-reflectivity range and 0.20 m minimum for the precision-rated window. The 20 mm noise scale is held constant.",
+    "pricing": "All USD prices are simulation budget estimates; tax and shipping are excluded.",
+    "sampling": "points_per_frame counts simulated subsamples; raw_samples_per_second describes device output.",
+    "supply_efficiency": 0.9
+  },
+  "bundles": {
+    "depth": {
+      "cost_usd": 437.0,
+      "id": "depth",
+      "mass_kg": 0.136,
+      "name": "RealSense D455",
+      "power_w": 3.888888888888889,
+      "sensor_ids": [
+        "d455"
+      ]
+    },
+    "depth_thermal": {
+      "cost_usd": 641.0,
+      "id": "depth_thermal",
+      "mass_kg": 0.1489,
+      "name": "RealSense D455 + Teledyne FLIR Lepton 3.5",
+      "power_w": 4.277777777777778,
+      "sensor_ids": [
+        "d455",
+        "lepton35"
+      ]
+    },
+    "lidar_2d": {
+      "cost_usd": 117.0,
+      "id": "lidar_2d",
+      "mass_kg": 0.128,
+      "name": "SLAMTEC RPLIDAR C1",
+      "power_w": 1.2777777777777777,
+      "sensor_ids": [
+        "c1"
+      ]
+    },
+    "lidar_2d_thermal": {
+      "cost_usd": 321.0,
+      "id": "lidar_2d_thermal",
+      "mass_kg": 0.1409,
+      "name": "SLAMTEC RPLIDAR C1 + Teledyne FLIR Lepton 3.5",
+      "power_w": 1.6666666666666663,
+      "sensor_ids": [
+        "c1",
+        "lepton35"
+      ]
+    },
+    "lidar_3d": {
+      "cost_usd": 684.0,
+      "id": "lidar_3d",
+      "mass_kg": 0.30000000000000004,
+      "name": "Livox MID-360",
+      "power_w": 7.222222222222222,
+      "sensor_ids": [
+        "mid360"
+      ]
+    },
+    "lidar_3d_thermal": {
+      "cost_usd": 888.0,
+      "id": "lidar_3d_thermal",
+      "mass_kg": 0.3129,
+      "name": "Livox MID-360 + Teledyne FLIR Lepton 3.5",
+      "power_w": 7.611111111111112,
+      "sensor_ids": [
+        "mid360",
+        "lepton35"
+      ]
+    }
+  },
+  "compute": {
+    "fast": {
+      "base_latency_s": 0.01,
+      "cost_usd": 260.0,
+      "id": "fast",
+      "mass_kg": 0.145,
+      "name": "High-throughput onboard compute",
+      "points_per_second": 40000,
+      "power_w": 14.0
+    },
+    "lightweight": {
+      "base_latency_s": 0.025,
+      "cost_usd": 85.0,
+      "id": "lightweight",
+      "mass_kg": 0.065,
+      "name": "Lightweight onboard compute",
+      "points_per_second": 10000,
+      "power_w": 5.0
+    }
+  },
+  "dataset": "cave-sensors-compute-v1",
+  "references": {
+    "c1_datasheet": "https://bucket-download.slamtec.com/2d4664be9f9f5c748f3b608f2cf1862962b168eb/SLAMTEC_rplidar_datasheet_C1_v1.1_en.pdf",
+    "c1_mass": "https://www.slamtec.com/en/products",
+    "d455_datasheet": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+    "d455_mass": "https://support.realsenseai.com/hc/en-us/community/posts/19069743039891-Weight-of-Depth-Cameras"
+  },
+  "sensors": {
+    "c1": {
+      "active_ir": true,
+      "cost_usd": 99.0,
+      "fov_horizontal_deg": 360.0,
+      "fov_vertical_deg": 0.0,
+      "high_reflectivity_range_m": 12.0,
+      "id": "c1",
+      "kind": "lidar_2d",
+      "mass_kg": 0.11,
+      "metric_depth": true,
+      "min_range_m": 0.05,
+      "name": "SLAMTEC RPLIDAR C1",
+      "points_per_frame": 96,
+      "power_w": 1.15,
+      "range_m": 6.0,
+      "range_noise_m": 0.03,
+      "rate_hz": 10.0,
+      "raw_samples_per_second": 5000,
+      "source_url": "https://www.slamtec.com/en/c1/spec",
+      "vertical_center_deg": 0.0
+    },
+    "d455": {
+      "active_ir": true,
+      "cost_usd": 419.0,
+      "fov_horizontal_deg": 87.0,
+      "fov_vertical_deg": 58.0,
+      "high_reflectivity_range_m": null,
+      "id": "d455",
+      "kind": "depth",
+      "mass_kg": 0.116,
+      "metric_depth": true,
+      "min_range_m": 0.6,
+      "name": "RealSense D455",
+      "points_per_frame": 192,
+      "power_w": 3.5,
+      "range_m": 6.0,
+      "range_noise_m": 0.04,
+      "rate_hz": 30.0,
+      "raw_samples_per_second": 27648000,
+      "source_url": "https://www.realsenseai.com/products/450-series/",
+      "vertical_center_deg": 0.0
+    },
+    "lepton35": {
+      "active_ir": false,
+      "cost_usd": 164.0,
+      "fov_horizontal_deg": 57.0,
+      "fov_vertical_deg": 44.3,
+      "high_reflectivity_range_m": null,
+      "id": "lepton35",
+      "kind": "thermal",
+      "mass_kg": 0.0009,
+      "metric_depth": false,
+      "min_range_m": 0.0,
+      "name": "Teledyne FLIR Lepton 3.5",
+      "points_per_frame": 192,
+      "power_w": 0.15,
+      "range_m": 6.0,
+      "range_noise_m": null,
+      "rate_hz": 8.6,
+      "raw_samples_per_second": 165120.0,
+      "source_url": "https://oem.flir.com/products/lepton/?model=500-0771-01",
+      "vertical_center_deg": 0.0
+    },
+    "mid360": {
+      "active_ir": true,
+      "cost_usd": 649.0,
+      "fov_horizontal_deg": 360.0,
+      "fov_vertical_deg": 59.0,
+      "high_reflectivity_range_m": 70.0,
+      "id": "mid360",
+      "kind": "lidar_3d",
+      "mass_kg": 0.265,
+      "metric_depth": true,
+      "min_range_m": 0.2,
+      "name": "Livox MID-360",
+      "points_per_frame": 288,
+      "power_w": 6.5,
+      "range_m": 40.0,
+      "range_noise_m": 0.02,
+      "rate_hz": 10.0,
+      "raw_samples_per_second": 200000,
+      "source_url": "https://www.livoxtech.com/mid-360/specs",
+      "vertical_center_deg": 22.5
+    }
+  },
+  "sources_checked_on": "2026-11-27"
+}

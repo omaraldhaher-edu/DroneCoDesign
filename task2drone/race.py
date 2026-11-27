@@ -12,6 +12,8 @@ from .bench import bench_catalog
 from .tracks import PROFILES
 from .evaluation import EvaluationCache, EvaluationService
 from .models import CandidateDesign
+from .inner import InnerSettings
+from .adapters.tuned import TunedTaskEvaluator, BACKEND as TUNED_BACKEND
 from .optimize import write_json
 from .replay import save_winner
 from .search import OptimizationRun, SearchConfig, optimize, pareto_front
@@ -19,7 +21,7 @@ from .search import OptimizationRun, SearchConfig, optimize, pareto_front
 
 def run_race(
     output: Path, config: SearchConfig, *, max_evaluations: int = 8,
-    cost_budget_usd: float = 500, settings: RaceSettings = RaceSettings(),
+    cost_budget_usd: float = 500, settings: RaceSettings | InnerSettings = RaceSettings(),
     evaluation_seeds: tuple[int, ...] = (0,), cache_path: Path | None = None,
     catalog: SyntheticCatalog | None = None, environment_id: str = "alan_figure8_v1",
     payload_mass_kg: float = 0., baseline_candidate: CandidateDesign | None = None,
@@ -30,21 +32,27 @@ def run_race(
     catalog = catalog if catalog is not None else flight_catalog()
     mission = race_mission(max_cost_usd=cost_budget_usd, environment_id=environment_id,
                            payload_mass_kg=payload_mass_kg)
+    if isinstance(settings,InnerSettings):
+        evaluator_factory,backend=TunedTaskEvaluator,TUNED_BACKEND
+    elif isinstance(settings,RaceSettings):
+        evaluator_factory,backend=MujocoTaskEvaluator,BACKEND
+    else:
+        raise ValueError("settings must be RaceSettings or InnerSettings")
     if baseline_candidate is None:
         baseline_candidate = (CandidateDesign("pair_5in", "battery_light", "frame_compact")
                               if catalog.catalog_id == "synthetic-mujoco-racing-v1"
                               else CandidateDesign("emax_2207_1700_hq5543", "tattu_1050_6s", "estimated_5in"))
     service = EvaluationService(
-        catalog, mission, MujocoTaskEvaluator(), max_evaluations=max_evaluations,
-        evaluation_seeds=evaluation_seeds, backend=BACKEND, fidelity=FIDELITY,
+        catalog, mission, evaluator_factory(), max_evaluations=max_evaluations,
+        evaluation_seeds=evaluation_seeds, backend=backend, fidelity=FIDELITY,
         inner_loop_settings=settings.to_dict(), cache=EvaluationCache(cache_path),
         log_path=output / "trials.jsonl",
     )
     run = optimize(service, config)
     write_json(output / "run.json", run.to_dict())
     baseline_service = EvaluationService(
-        catalog, mission, MujocoTaskEvaluator(), max_evaluations=len(evaluation_seeds),
-        evaluation_seeds=evaluation_seeds, backend=BACKEND, fidelity=FIDELITY,
+        catalog, mission, evaluator_factory(), max_evaluations=len(evaluation_seeds),
+        evaluation_seeds=evaluation_seeds, backend=backend, fidelity=FIDELITY,
         inner_loop_settings=settings.to_dict(),
     )
     baseline = baseline_service.evaluate(baseline_candidate)
@@ -59,7 +67,7 @@ def run_race(
     fixed = fixed_service.evaluate(baseline_candidate)
     write_json(output / "fixed_reference_baseline.json", fixed.to_dict())
     write_json(output / "problem.json", {
-        "catalog": catalog.to_dict(), "mission": mission.to_dict(), "backend": BACKEND, "fidelity": FIDELITY,
+        "catalog": catalog.to_dict(), "mission": mission.to_dict(), "backend": backend, "fidelity": FIDELITY,
         "inner_loop_settings": settings.to_dict(), "evaluation_seeds": list(evaluation_seeds),
         "max_evaluations": max_evaluations, "energy_model": catalog.vehicle_model_version,
     })
@@ -100,8 +108,11 @@ def main() -> None:
     parser.add_argument("--population-size", type=int, default=4)
     parser.add_argument("--generations", type=int, default=100)
     parser.add_argument("--cost-budget-usd", type=float, default=500)
-    parser.add_argument("--min-lap-time-s", type=float, default=4)
-    parser.add_argument("--max-lap-time-s", type=float, default=8)
+    parser.add_argument("--inner-mode",choices=("fixed","joint"),default="fixed")
+    parser.add_argument("--inner-rollouts",type=int,default=32)
+    parser.add_argument("--inner-optimizer-seed",type=int,default=0)
+    parser.add_argument("--min-lap-time-s", type=float)
+    parser.add_argument("--max-lap-time-s", type=float)
     parser.add_argument("--lap-time-step-s", type=float, default=0.5)
     parser.add_argument("--max-wall-time-s", type=float, default=90)
     parser.add_argument("--cache", type=Path)
@@ -110,8 +121,13 @@ def main() -> None:
     try:
         config = SearchConfig(method=args.method, optimizer_seed=args.optimizer_seed,
                               population_size=args.population_size, max_generations=args.generations)
-        settings = RaceSettings(args.min_lap_time_s, args.max_lap_time_s, args.lap_time_step_s, args.max_wall_time_s)
-        print(f"Running {args.method} on MuJoCo, up to {args.max_evaluations} hardware evaluations; reference paces {settings.paces}", flush=True)
+        minimum=args.min_lap_time_s if args.min_lap_time_s is not None else (3 if args.inner_mode=="joint" else 4)
+        maximum=args.max_lap_time_s if args.max_lap_time_s is not None else (16 if args.inner_mode=="joint" else 8)
+        settings=(InnerSettings(args.inner_rollouts,minimum,maximum,args.max_wall_time_s,args.inner_optimizer_seed)
+                  if args.inner_mode=="joint" else RaceSettings(minimum,maximum,args.lap_time_step_s,args.max_wall_time_s))
+        protocol=(f"{settings.rollout_budget} joint gain/path proposals" if isinstance(settings,InnerSettings)
+                  else f"reference paces {settings.paces}")
+        print(f"Running {args.method} on MuJoCo, up to {args.max_evaluations} hardware evaluations; {protocol}", flush=True)
         run = run_race(args.output, config, max_evaluations=args.max_evaluations,
                        cost_budget_usd=args.cost_budget_usd, settings=settings,
                        evaluation_seeds=tuple(args.evaluation_seeds), cache_path=args.cache,

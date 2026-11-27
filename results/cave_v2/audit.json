@@ -1,0 +1,7 @@
+{
+  "cases": 4,
+  "candidate_trials": 384,
+  "physics_rollouts": 1152,
+  "native_outputs": 9,
+  "offline_searches_recomputed": 108
+}
