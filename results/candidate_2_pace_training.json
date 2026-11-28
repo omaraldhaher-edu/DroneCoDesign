@@ -1,0 +1,1611 @@
+{
+  "candidate": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_6in"
+  },
+  "frozen_plan": {
+    "case_id": "0.3 kg / 0.50 m",
+    "role": "Candidate 2",
+    "request": {
+      "vehicle": {
+        "components": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in"
+        },
+        "total_mass_kg": 1.1124,
+        "payload_mass_kg": 0.3,
+        "inertia_diagonal_kg_m2": [
+          0.0029356800000000004,
+          0.0029356800000000004,
+          0.00442176
+        ],
+        "total_max_thrust_n": 61.49458906349206,
+        "battery_energy_wh": 48.84,
+        "nominal_voltage_v": 22.2,
+        "battery_max_current_a": 330.0,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "arm_length_m": 0.12,
+        "propeller_diameter_m": 0.127,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "topology": "quad_x",
+        "rotor_count": 4
+      },
+      "mission": {
+        "task_id": "racing",
+        "environment_id": "technical_gap_v1:0.5",
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "min_thrust_to_weight": 2.0,
+        "energy_reserve_fraction": 0.1,
+        "max_time_s": 25.0
+      },
+      "seed": 0,
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "schema_version": "1.0"
+    },
+    "plan": {
+      "reference_lap_time_s": 4.0,
+      "kp": 22.278399999999998,
+      "kd": 10.884319999999999,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "corner_contraction": 0.0
+    },
+    "nominal_lap_time_s": 4.067038430808865,
+    "nominal_lap_energy_wh": 1.6558949531118758,
+    "source": "joint_tuning_v1\\trials.jsonl.gz",
+    "schema_version": "1.0"
+  },
+  "training_scenarios": [
+    {
+      "scenario_id": "train-1001",
+      "kind": "iid",
+      "mass_scale": 1.029665096795997,
+      "thrust_scale": 0.9087939349122052,
+      "motor_lag_scale": 1.1421078982883408,
+      "drag_scale": 1.2176222441107214,
+      "wind_xy_m_s": [
+        -1.634903861415543,
+        1.609969746390211
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1002",
+      "kind": "iid",
+      "mass_scale": 1.0020948407021908,
+      "thrust_scale": 0.963187530151721,
+      "motor_lag_scale": 0.899425327887461,
+      "drag_scale": 0.7782022503500234,
+      "wind_xy_m_s": [
+        -0.06416892626868176,
+        0.504355865220639
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1003",
+      "kind": "iid",
+      "mass_scale": 0.9997341420939804,
+      "thrust_scale": 0.9539985685290385,
+      "motor_lag_scale": 1.124927790525673,
+      "drag_scale": 0.9680327603485713,
+      "wind_xy_m_s": [
+        -0.1865613936148085,
+        -1.8962972852872677
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1004",
+      "kind": "iid",
+      "mass_scale": 0.99211249061401,
+      "thrust_scale": 1.046416100172796,
+      "motor_lag_scale": 1.0759760111038557,
+      "drag_scale": 1.1158253967873015,
+      "wind_xy_m_s": [
+        0.03545134179262144,
+        -1.2487537332579537
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1005",
+      "kind": "iid",
+      "mass_scale": 0.998311039648601,
+      "thrust_scale": 1.0353274498870293,
+      "motor_lag_scale": 1.0418557370807888,
+      "drag_scale": 1.2256804582906715,
+      "wind_xy_m_s": [
+        0.2926277708329361,
+        1.978095391405608
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1006",
+      "kind": "iid",
+      "mass_scale": 0.9846619956611427,
+      "thrust_scale": 0.9342961644124962,
+      "motor_lag_scale": 0.8055766116255852,
+      "drag_scale": 1.258496215541507,
+      "wind_xy_m_s": [
+        -0.7099416953519055,
+        -1.9972181687910178
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1007",
+      "kind": "iid",
+      "mass_scale": 1.0355939388515218,
+      "thrust_scale": 1.0200725911246318,
+      "motor_lag_scale": 1.0672295073294369,
+      "drag_scale": 1.2322055994479006,
+      "wind_xy_m_s": [
+        0.9662326788273359,
+        1.239068155805243
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    },
+    {
+      "scenario_id": "train-1008",
+      "kind": "iid",
+      "mass_scale": 1.0019823826568557,
+      "thrust_scale": 1.0437598311660077,
+      "motor_lag_scale": 0.9531330360949729,
+      "drag_scale": 1.1249109868707583,
+      "wind_xy_m_s": [
+        1.700875762178181,
+        -1.798693330573815
+      ],
+      "timestep_s": 0.002,
+      "schema_version": "1.0"
+    }
+  ],
+  "variants": [
+    {
+      "source_plan_id": "c0e0ef83c5a155740753bc3c73db4c6c3d1a794f9eea78bd480fd7c605ca837a",
+      "multiplier": 1.0,
+      "plan": {
+        "reference_lap_time_s": 4.0,
+        "kp": 22.278399999999998,
+        "kd": 10.884319999999999,
+        "k_att": 12.0,
+        "k_rate_rp": 28.0,
+        "k_rate_yaw": 12.0,
+        "feedforward_scale": 1.0,
+        "gate_slowdown": 0.3,
+        "corner_contraction": 0.0
+      },
+      "schema_version": "1.0"
+    },
+    {
+      "source_plan_id": "c0e0ef83c5a155740753bc3c73db4c6c3d1a794f9eea78bd480fd7c605ca837a",
+      "multiplier": 1.2,
+      "plan": {
+        "reference_lap_time_s": 4.8,
+        "kp": 22.278399999999998,
+        "kd": 10.884319999999999,
+        "k_att": 12.0,
+        "k_rate_rp": 28.0,
+        "k_rate_yaw": 12.0,
+        "feedforward_scale": 1.0,
+        "gate_slowdown": 0.3,
+        "corner_contraction": 0.0
+      },
+      "schema_version": "1.0"
+    },
+    {
+      "source_plan_id": "c0e0ef83c5a155740753bc3c73db4c6c3d1a794f9eea78bd480fd7c605ca837a",
+      "multiplier": 1.5,
+      "plan": {
+        "reference_lap_time_s": 6.0,
+        "kp": 22.278399999999998,
+        "kd": 10.884319999999999,
+        "k_att": 12.0,
+        "k_rate_rp": 28.0,
+        "k_rate_yaw": 12.0,
+        "feedforward_scale": 1.0,
+        "gate_slowdown": 0.3,
+        "corner_contraction": 0.0
+      },
+      "schema_version": "1.0"
+    },
+    {
+      "source_plan_id": "c0e0ef83c5a155740753bc3c73db4c6c3d1a794f9eea78bd480fd7c605ca837a",
+      "multiplier": 2.0,
+      "plan": {
+        "reference_lap_time_s": 8.0,
+        "kp": 22.278399999999998,
+        "kd": 10.884319999999999,
+        "k_att": 12.0,
+        "k_rate_rp": 28.0,
+        "k_rate_yaw": 12.0,
+        "feedforward_scale": 1.0,
+        "gate_slowdown": 0.3,
+        "corner_contraction": 0.0
+      },
+      "schema_version": "1.0"
+    }
+  ],
+  "training_attempts": {
+    "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261": [
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1001",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 1.2820719441556767,
+          "sim_time_s": 5.981999999999563,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.6901654232923295,
+              0
+            ],
+            [
+              4.496618051222571,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.8243420125527922,
+          "tracking_max_m": 2.9866906635759065,
+          "saturation_fraction": 0.11036789297658862
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1002",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.8735841275780283,
+          "sim_time_s": 5.239999999999645,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.68043303817131,
+              0
+            ],
+            [
+              4.493354510121967,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.1551012499780595,
+          "tracking_max_m": 0.7037073755863884,
+          "saturation_fraction": 0.04198473282442748
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1003",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.9706985033254782,
+          "sim_time_s": 5.2619999999996425,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.7068073522596356,
+              0
+            ],
+            [
+              4.483297801696658,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.22776842074473921,
+          "tracking_max_m": 0.9714451328265991,
+          "saturation_fraction": 0.07984790874524715
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1004",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.8181815646464982,
+          "sim_time_s": 5.187999999999651,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.659043034254896,
+              0
+            ],
+            [
+              4.493018834072732,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.17922410637783878,
+          "tracking_max_m": 0.4642771285669148,
+          "saturation_fraction": 0.03474903474903475
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1005",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 1.614271994103162,
+          "sim_time_s": 6.747999999999479,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.679733200588323,
+              0
+            ],
+            [
+              4.484658846400685,
+              1
+            ],
+            [
+              5.233138938890375,
+              2
+            ],
+            [
+              5.779753594286977,
+              3
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.7379352284220205,
+          "tracking_max_m": 2.5414941282064563,
+          "saturation_fraction": 0.17210682492581603
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1006",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.8903397469032064,
+          "sim_time_s": 5.241999999999645,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.683078680132359,
+              0
+            ],
+            [
+              4.4937133562573806,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.1582830166417685,
+          "tracking_max_m": 0.7197586581118899,
+          "saturation_fraction": 0.04198473282442748
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1007",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 1.2001790050454373,
+          "sim_time_s": 5.771999999999586,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.666521133826168,
+              0
+            ],
+            [
+              4.489389904061952,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.25791217566894514,
+          "tracking_max_m": 0.8073786473492864,
+          "saturation_fraction": 0.1076388888888889
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "81ba8f2a45a89689a50e8cc3f110c6e47272b055a67acaafde2aa829a891d261",
+        "scenario_id": "train-1008",
+        "outcome": {
+          "reference_lap_time_s": 4.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.7770223834682766,
+          "sim_time_s": 5.229999999999646,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.679437834232304,
+              0
+            ],
+            [
+              4.4882211325128605,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.09701757762145789,
+          "tracking_max_m": 0.4121286797970285,
+          "saturation_fraction": 0.038314176245210725
+        },
+        "schema_version": "1.0"
+      }
+    ],
+    "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5": [
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1001",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 1.2491277292673635,
+          "sim_time_s": 6.273999999999531,
+          "failure_code": "COLLISION",
+          "failure_message": "Drone contacted a gate or the ground after takeoff",
+          "gates_passed": [
+            [
+              3.8006360503150787,
+              0
+            ],
+            [
+              4.717876616226759,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.20483005216468722,
+          "tracking_max_m": 0.7740419653590876,
+          "saturation_fraction": 0.05750798722044728
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1002",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": true,
+          "lap_time_s": 4.811577971045314,
+          "lap_energy_wh": 1.4139216115681519,
+          "flight_energy_wh": 1.7502043620890786,
+          "sim_time_s": 8.595935521461652,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.7843575504163374,
+              0
+            ],
+            [
+              4.703641294712814,
+              1
+            ],
+            [
+              5.512701460982066,
+              2
+            ],
+            [
+              6.228613011101935,
+              3
+            ],
+            [
+              7.104562332358261,
+              4
+            ],
+            [
+              7.9140636398502515,
+              5
+            ],
+            [
+              8.595935521461652,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.18354330455671475,
+          "tracking_max_m": 0.641579877728687,
+          "saturation_fraction": 0.046620046620046623
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1003",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": true,
+          "lap_time_s": 4.8827983933778665,
+          "lap_energy_wh": 1.5420328989842313,
+          "flight_energy_wh": 1.9241513641937764,
+          "sim_time_s": 8.699134905692341,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.8163365123144755,
+              0
+            ],
+            [
+              4.708764185391396,
+              1
+            ],
+            [
+              5.513634220072808,
+              2
+            ],
+            [
+              6.28594599285478,
+              3
+            ],
+            [
+              7.10692476498115,
+              4
+            ],
+            [
+              7.912984302117101,
+              5
+            ],
+            [
+              8.699134905692341,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.21138133431278525,
+          "tracking_max_m": 0.6121816429434569,
+          "saturation_fraction": 0.07816091954022988
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1004",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.9733723770781055,
+          "sim_time_s": 6.235999999999535,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              3.776218508583645,
+              0
+            ],
+            [
+              4.695993251536503,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.16728511024983658,
+          "tracking_max_m": 0.4642859643451019,
+          "saturation_fraction": 0.03536977491961415
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1005",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": true,
+          "lap_time_s": 4.899425007611677,
+          "lap_energy_wh": 1.386107729439313,
+          "flight_energy_wh": 1.7048740890566567,
+          "sim_time_s": 8.683601560070528,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.78417655245885,
+              0
+            ],
+            [
+              4.69987733873424,
+              1
+            ],
+            [
+              5.506119759567525,
+              2
+            ],
+            [
+              6.2340586647554,
+              3
+            ],
+            [
+              7.1087192694512895,
+              4
+            ],
+            [
+              7.906117077103819,
+              5
+            ],
+            [
+              8.683601560070528,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.16732847179427174,
+          "tracking_max_m": 0.49972073192300703,
+          "saturation_fraction": 0.06221198156682028
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1006",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 1.0224340842104542,
+          "sim_time_s": 6.241999999999535,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              3.786949892175531,
+              0
+            ],
+            [
+              4.7034284154092365,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.07814936072825009,
+          "tracking_max_m": 0.3837193202639148,
+          "saturation_fraction": 0.028846153846153848
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1007",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 2.056297695792457,
+          "sim_time_s": 9.501999999999843,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              3.784546932666821,
+              0
+            ],
+            [
+              4.707378708270434,
+              1
+            ],
+            [
+              5.512481155416345,
+              2
+            ],
+            [
+              6.230099173576031,
+              3
+            ],
+            [
+              7.104495945705362,
+              4
+            ],
+            [
+              7.911419231418781,
+              5
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.2437209450598083,
+          "tracking_max_m": 0.7152455005552094,
+          "saturation_fraction": 0.06315789473684211
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "4dae8d5f598674d81c1dad06dbbdca43a7d87ca17a4c286ad34f9605c8805bf5",
+        "scenario_id": "train-1008",
+        "outcome": {
+          "reference_lap_time_s": 4.8,
+          "success": true,
+          "lap_time_s": 4.824490133144579,
+          "lap_energy_wh": 1.2947748861583763,
+          "flight_energy_wh": 1.6025299731698612,
+          "sim_time_s": 8.607301376985859,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.7828112438412798,
+              0
+            ],
+            [
+              4.697680598335925,
+              1
+            ],
+            [
+              5.506798134995468,
+              2
+            ],
+            [
+              6.244254605372537,
+              3
+            ],
+            [
+              7.100735520704107,
+              4
+            ],
+            [
+              7.906306602103718,
+              5
+            ],
+            [
+              8.607301376985859,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.12230879226811854,
+          "tracking_max_m": 0.5473653639070706,
+          "saturation_fraction": 0.044186046511627906
+        },
+        "schema_version": "1.0"
+      }
+    ],
+    "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b": [
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1001",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 1.0936303142022055,
+          "sim_time_s": 6.975999999999454,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              3.9235790760989575,
+              0
+            ],
+            [
+              5.017952422460843,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.12221054628891727,
+          "tracking_max_m": 0.21807893934483888,
+          "saturation_fraction": 0.005747126436781609
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1002",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": true,
+          "lap_time_s": 6.062880819518911,
+          "lap_energy_wh": 1.0367274426250033,
+          "flight_energy_wh": 1.3817149988761253,
+          "sim_time_s": 9.986881363700034,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.9240005441811223,
+              0
+            ],
+            [
+              5.006344223075408,
+              1
+            ],
+            [
+              6.0078949395637045,
+              2
+            ],
+            [
+              6.995968184674501,
+              3
+            ],
+            [
+              8.005622160416024,
+              4
+            ],
+            [
+              9.007455438808591,
+              5
+            ],
+            [
+              9.986881363700034,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.047114082275319144,
+          "tracking_max_m": 0.10728764462657042,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1003",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.9835445247383483,
+          "sim_time_s": 6.989999999999452,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              3.9562641449876597,
+              0
+            ],
+            [
+              5.004995579260345,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.12305275543247715,
+          "tracking_max_m": 0.3987478782378796,
+          "saturation_fraction": 0.0057306590257879654
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1004",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": true,
+          "lap_time_s": 6.058708686168444,
+          "lap_energy_wh": 1.0449154090579342,
+          "flight_energy_wh": 1.4063740366341084,
+          "sim_time_s": 9.989931723403572,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.9312230372351276,
+              0
+            ],
+            [
+              5.000822145828823,
+              1
+            ],
+            [
+              6.0023427513010645,
+              2
+            ],
+            [
+              7.009432885786269,
+              3
+            ],
+            [
+              7.993630879124358,
+              4
+            ],
+            [
+              9.002086574888764,
+              5
+            ],
+            [
+              9.989931723403572,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.1284463181195447,
+          "tracking_max_m": 0.46429480521675776,
+          "saturation_fraction": 0.006012024048096192
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1005",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": true,
+          "lap_time_s": 6.061764656507224,
+          "lap_energy_wh": 0.9774734455831809,
+          "flight_energy_wh": 1.3178526372274293,
+          "sim_time_s": 9.984465699987348,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.9227010434801244,
+              0
+            ],
+            [
+              5.0024389263317195,
+              1
+            ],
+            [
+              6.003886800137584,
+              2
+            ],
+            [
+              7.006586429285289,
+              3
+            ],
+            [
+              8.00519403877096,
+              4
+            ],
+            [
+              9.001795781937133,
+              5
+            ],
+            [
+              9.984465699987348,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.048913004199088096,
+          "tracking_max_m": 0.1388079434194836,
+          "saturation_fraction": 0.006012024048096192
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1006",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": true,
+          "lap_time_s": 6.067964496356824,
+          "lap_energy_wh": 1.0491382563363763,
+          "flight_energy_wh": 1.4000125778877481,
+          "sim_time_s": 9.995002531286763,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.9270380349299394,
+              0
+            ],
+            [
+              5.006130277615109,
+              1
+            ],
+            [
+              6.009041894349955,
+              2
+            ],
+            [
+              7.001075685714002,
+              3
+            ],
+            [
+              8.005029023169724,
+              4
+            ],
+            [
+              9.009475821025301,
+              5
+            ],
+            [
+              9.995002531286763,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.05063009393347212,
+          "tracking_max_m": 0.09807429363745146,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1007",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": true,
+          "lap_time_s": 6.060096145689942,
+          "lap_energy_wh": 1.0571661643484433,
+          "flight_energy_wh": 1.3987003470421573,
+          "sim_time_s": 9.983930559858223,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.9238344141682813,
+              0
+            ],
+            [
+              5.00801576261929,
+              1
+            ],
+            [
+              6.009246996850791,
+              2
+            ],
+            [
+              6.994849452702797,
+              3
+            ],
+            [
+              8.007027855031913,
+              4
+            ],
+            [
+              9.007344735641844,
+              5
+            ],
+            [
+              9.983930559858223,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.047814789068909014,
+          "tracking_max_m": 0.1133192870841482,
+          "saturation_fraction": 0.006012024048096192
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "2d418285eed3ac5719fffb5233b86bceb88de823dc1afe4180840b29ba5d1f3b",
+        "scenario_id": "train-1008",
+        "outcome": {
+          "reference_lap_time_s": 6.0,
+          "success": true,
+          "lap_time_s": 6.070603583264458,
+          "lap_energy_wh": 0.9322879807486296,
+          "flight_energy_wh": 1.2493519980694359,
+          "sim_time_s": 9.993586849169613,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              3.922983265905155,
+              0
+            ],
+            [
+              5.002276211730266,
+              1
+            ],
+            [
+              6.0046582725696735,
+              2
+            ],
+            [
+              7.006030608640777,
+              3
+            ],
+            [
+              8.00084269492943,
+              4
+            ],
+            [
+              9.002194982010955,
+              5
+            ],
+            [
+              9.993586849169613,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.03943524841567427,
+          "tracking_max_m": 0.10506707228358214,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      }
+    ],
+    "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da": [
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1001",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.9836529576749116,
+          "sim_time_s": 8.155999999999393,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              4.1405011441479935,
+              0
+            ],
+            [
+              5.508768222430988,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.09353376868894953,
+          "tracking_max_m": 0.16140296725423725,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1002",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": true,
+          "lap_time_s": 8.036922455509693,
+          "lap_energy_wh": 0.8398923289145341,
+          "flight_energy_wh": 1.2040547303572855,
+          "sim_time_s": 12.169680535552688,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              4.132758080042996,
+              0
+            ],
+            [
+              5.504665879734232,
+              1
+            ],
+            [
+              6.837418720942117,
+              2
+            ],
+            [
+              8.17043784696029,
+              3
+            ],
+            [
+              9.503978283276288,
+              4
+            ],
+            [
+              10.837110836729819,
+              5
+            ],
+            [
+              12.169680535552688,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.02727352416350358,
+          "tracking_max_m": 0.05513160380669735,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1003",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": false,
+          "lap_time_s": null,
+          "lap_energy_wh": null,
+          "flight_energy_wh": 0.9185735642018639,
+          "sim_time_s": 8.173999999999399,
+          "failure_code": "GATE_ORDER",
+          "failure_message": "Drone crossed gates out of order",
+          "gates_passed": [
+            [
+              4.132058484294568,
+              0
+            ],
+            [
+              5.493094438099234,
+              1
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.07255019157007431,
+          "tracking_max_m": 0.2081736212738944,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1004",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": true,
+          "lap_time_s": 8.041868693382643,
+          "lap_energy_wh": 0.9307946477595569,
+          "flight_energy_wh": 1.30776441778199,
+          "sim_time_s": 12.169913422047976,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              4.1280447286653335,
+              0
+            ],
+            [
+              5.502120670134556,
+              1
+            ],
+            [
+              6.836214931034487,
+              2
+            ],
+            [
+              8.170694931630706,
+              3
+            ],
+            [
+              9.477893973129403,
+              4
+            ],
+            [
+              10.827896097037971,
+              5
+            ],
+            [
+              12.169913422047976,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.11945492868695343,
+          "tracking_max_m": 0.46430364661631934,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1005",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": true,
+          "lap_time_s": 8.043856086356183,
+          "lap_energy_wh": 0.8451780254489514,
+          "flight_energy_wh": 1.2012416162587267,
+          "sim_time_s": 12.173264908511218,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              4.1294088221550345,
+              0
+            ],
+            [
+              5.501336542917642,
+              1
+            ],
+            [
+              6.834674395084988,
+              2
+            ],
+            [
+              8.17385215827271,
+              3
+            ],
+            [
+              9.505002002245718,
+              4
+            ],
+            [
+              10.833620980049632,
+              5
+            ],
+            [
+              12.173264908511218,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.045324139004328044,
+          "tracking_max_m": 0.1380659932788664,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1006",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": true,
+          "lap_time_s": 8.03941336064218,
+          "lap_energy_wh": 0.8534018804563838,
+          "flight_energy_wh": 1.219435760294973,
+          "sim_time_s": 12.174366135891939,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              4.134952775249758,
+              0
+            ],
+            [
+              5.504072155458146,
+              1
+            ],
+            [
+              6.838541757869046,
+              2
+            ],
+            [
+              8.172976719064192,
+              3
+            ],
+            [
+              9.503281976801532,
+              4
+            ],
+            [
+              10.839212078832116,
+              5
+            ],
+            [
+              12.174366135891939,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.03244210278075858,
+          "tracking_max_m": 0.05450864592098814,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1007",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": true,
+          "lap_time_s": 8.046448305850854,
+          "lap_energy_wh": 0.998436088928923,
+          "flight_energy_wh": 1.3706610802061283,
+          "sim_time_s": 12.175010815685175,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              4.128562509834321,
+              0
+            ],
+            [
+              5.500738230455261,
+              1
+            ],
+            [
+              6.837531920550022,
+              2
+            ],
+            [
+              8.167288229361217,
+              3
+            ],
+            [
+              9.505491366159092,
+              4
+            ],
+            [
+              10.832471322210335,
+              5
+            ],
+            [
+              12.175010815685175,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.05448620885936729,
+          "tracking_max_m": 0.18670816113988895,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      },
+      {
+        "plan_id": "0ab773d89db5560a2b7b1b33302900c601f5c2cd66782ec8dca43fd140c307da",
+        "scenario_id": "train-1008",
+        "outcome": {
+          "reference_lap_time_s": 8.0,
+          "success": true,
+          "lap_time_s": 8.033349294336873,
+          "lap_energy_wh": 0.7547947332445123,
+          "flight_energy_wh": 1.1008845253259723,
+          "sim_time_s": 12.175964160683991,
+          "failure_code": null,
+          "failure_message": null,
+          "gates_passed": [
+            [
+              4.142614866347119,
+              0
+            ],
+            [
+              5.50212534569203,
+              1
+            ],
+            [
+              6.835603135184281,
+              2
+            ],
+            [
+              8.180028729161657,
+              3
+            ],
+            [
+              9.501277276711443,
+              4
+            ],
+            [
+              10.833249631921696,
+              5
+            ],
+            [
+              12.175964160683991,
+              0
+            ]
+          ],
+          "trajectory": []
+        },
+        "telemetry": {
+          "tracking_rms_m": 0.053776149612625175,
+          "tracking_max_m": 0.18230261721582322,
+          "saturation_fraction": 0.0
+        },
+        "schema_version": "1.0"
+      }
+    ]
+  },
+  "training_selection": "selected",
+  "selected_multiplier": 1.5
+}

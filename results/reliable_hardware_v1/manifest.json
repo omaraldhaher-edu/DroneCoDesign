@@ -1,0 +1,43 @@
+{
+  "end": {
+    "code_sha256": "c0086efa24fa636d4684254a088f5c1d6f863f90845df82697d11ef200306c2f",
+    "software": {
+      "machine": "AMD64",
+      "mujoco": "4.0.0",
+      "numpy": "2.5.5",
+      "python": "3.12.7",
+      "system": "Windows"
+    },
+    "time_utc": "2026-11-27T22:50:40.407137+00:00"
+  },
+  "files": {
+    "holdout.jsonl": {
+      "bytes": 390758,
+      "sha256": "698e66d4f05155c11844202dced4e6c0ec328807c8f91e35ffc3267539df9eb9"
+    },
+    "holdout_summary.json": {
+      "bytes": 13518,
+      "sha256": "cc9d073f518ec6493ac73f5180e590a01933aa3cc410e0a2f3a2aae12fae4c87"
+    },
+    "plans.json": {
+      "bytes": 49125,
+      "sha256": "b9b1ef230691e84e6d8f1aadd98a4e7e246bac35eced9115072bf42085961299"
+    },
+    "protocol.json": {
+      "bytes": 20992,
+      "sha256": "0897acbd188e1f3572e35a6195e4b75318658e365c91f66da81d9f21581838da"
+    },
+    "selection.json": {
+      "bytes": 19946,
+      "sha256": "bdc366bb77eaa79a1042a7a8f07e62adecd7eb6f6d73a6f76222b7930401dd7c"
+    },
+    "training.jsonl": {
+      "bytes": 428081,
+      "sha256": "8eae3125bd4e7d0ad1baeae846df9caad1f944b9d30bd9df4f5e1efab0edea77"
+    }
+  },
+  "holdout_flights": 560,
+  "new_training": 544,
+  "reused_training": 96,
+  "training_flights": 640
+}

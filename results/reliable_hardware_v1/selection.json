@@ -1,0 +1,805 @@
+{
+  "holdout_plans": [
+    {
+      "pace": "trained",
+      "rank": 1,
+      "target_s": 8.0,
+      "variant_id": "c76d8f940d8d2dd482eac907b3c24d98f4f4107f5395e16fa3ce4e3d39e1218f"
+    },
+    {
+      "pace": "trained",
+      "rank": 4,
+      "target_s": 8.341875000000002,
+      "variant_id": "79c87cb3c932ae9aa226fb028a70d20cc51093d9a38715db6872d9b86066e885"
+    },
+    {
+      "pace": "trained",
+      "rank": 5,
+      "target_s": 8.49,
+      "variant_id": "1d545b712afac917e99b4465fd2aa47e0a7a81d0a1deba3752b8b138cbfbb858"
+    },
+    {
+      "pace": "trained",
+      "rank": 6,
+      "target_s": 8.561250000000001,
+      "variant_id": "3ace960b4630cbc3fa196e5577966ef15006aa173026d08b9655065e90fb3269"
+    },
+    {
+      "pace": "trained",
+      "rank": 7,
+      "target_s": 6.849,
+      "variant_id": "e24a1de49e758be54bcb9b81fe8e7dfa4874adeaa99123ef44aec214828948cc"
+    },
+    {
+      "pace": "trained",
+      "rank": 8,
+      "target_s": 6.849,
+      "variant_id": "68f6b02cbf5f987c081226adb00e2ef9bcc6f76a9d010095433a27858d57641a"
+    },
+    {
+      "pace": "trained",
+      "rank": 9,
+      "target_s": 8.780625,
+      "variant_id": "6014f1eff7643a38c72eafb3c378db2d392ffc2a41c44e08e77be57a73a36791"
+    },
+    {
+      "pace": "trained",
+      "rank": 10,
+      "target_s": 8.780625,
+      "variant_id": "32bbd54773a48168477e3b0fa1008a697ce9e8a2ba88b9b6b0890d7718ee1f37"
+    },
+    {
+      "pace": "trained",
+      "rank": 11,
+      "target_s": 9.0,
+      "variant_id": "e15fd71169519ea1df783517999dac98d72230dc33ae02fb17ce77a774c28bc3"
+    },
+    {
+      "pace": "trained",
+      "rank": 12,
+      "target_s": 9.0,
+      "variant_id": "a5e96efb62cfd1df7d8a5120593c5b606bc97f18155a8c2546c8322259bd37c3"
+    },
+    {
+      "pace": "trained",
+      "rank": 13,
+      "target_s": 9.0,
+      "variant_id": "c283da4404a8a8480bbe8ddadbd9a7f34443327ffe0b9d03857dc142ae02ad96"
+    },
+    {
+      "pace": "trained",
+      "rank": 14,
+      "target_s": 9.0,
+      "variant_id": "815f75b04ab7ff5aca0f2a4d3e52a74df40f1b8d20296bfab810672952b191f6"
+    },
+    {
+      "pace": "trained",
+      "rank": 15,
+      "target_s": 10.245000000000001,
+      "variant_id": "171e08610e93225ffe43659b7b05c8a88875b5bb0ff1373ff5581a888284de28"
+    },
+    {
+      "pace": "original",
+      "rank": 1,
+      "target_s": 4.0,
+      "variant_id": "2357d54db1ecb9af12de4ee441b0f2f7cda8c986f035b8f662cb09168d3dd438"
+    }
+  ],
+  "leaders": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "ranking": [
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 2.0,
+      "nominal_time_s": 4.066182612509657,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 1,
+      "role": "Co-design",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 4.067038430808865,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 4,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        }
+      ],
+      "rank": 2,
+      "role": "Candidate 2",
+      "selection": "selected",
+      "successes": 6
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 2.0,
+      "nominal_time_s": 5.495701089620402,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 1,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 3,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 4,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 5,
+          "unknown": 0
+        }
+      ],
+      "rank": 3,
+      "role": "Nominal rank 3",
+      "selection": "selected",
+      "successes": 5
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 5.600810004461459,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 4,
+      "role": "Nominal rank 4",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 5.620683547999832,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 1,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 3,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        }
+      ],
+      "rank": 5,
+      "role": "Nominal rank 5",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 5.749727755630952,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 6,
+      "role": "Nominal rank 6",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.2,
+      "nominal_time_s": 5.753535274053434,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 7,
+      "role": "Fixed hardware",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.2,
+      "nominal_time_s": 5.754254574163407,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 8,
+      "role": "Nominal rank 8",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 5.901789495868898,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 9,
+      "role": "Nominal rank 9",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_5in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 5.902509811630781,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 10,
+      "role": "Nominal rank 10",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 6.052295373647996,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 11,
+      "role": "Nominal rank 11",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 6.053095877253368,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 12,
+      "role": "Nominal rank 12",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 6.06291036022788,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 13,
+      "role": "Nominal rank 13",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_6in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 6.06374149133943,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 6,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 14,
+      "role": "Nominal rank 14",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2207_1900_dal5046"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 6.653541470633205,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 5,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 7,
+          "unknown": 0
+        }
+      ],
+      "rank": 15,
+      "role": "Nominal rank 15",
+      "selection": "selected",
+      "successes": 7
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 2.0,
+      "nominal_time_s": 6.686213361886624,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 1,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 2,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 4,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 5,
+          "unknown": 0
+        }
+      ],
+      "rank": 16,
+      "role": "Nominal rank 16",
+      "selection": "selected",
+      "successes": 5
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 2.0,
+      "nominal_time_s": 6.822211793168218,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 3,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 3,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 4,
+          "unknown": 0
+        }
+      ],
+      "rank": 17,
+      "role": "Nominal rank 17",
+      "selection": "selected",
+      "successes": 4
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2207_1700_hq5543"
+      },
+      "multiplier": 1.5,
+      "nominal_time_s": 6.889158061095358,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 4,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 5,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 5,
+          "unknown": 0
+        }
+      ],
+      "rank": 18,
+      "role": "Nominal rank 18",
+      "selection": "selected",
+      "successes": 5
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_2200_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2807_1300_hq743"
+      },
+      "multiplier": null,
+      "nominal_time_s": 7.949209726030043,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        }
+      ],
+      "rank": 19,
+      "role": "Nominal rank 19",
+      "selection": "no_training_success",
+      "successes": 0
+    },
+    {
+      "hardware": {
+        "battery_id": "tattu_1300_6s",
+        "frame_id": "estimated_7in",
+        "propulsion_pair_id": "emax_2807_1300_hq743"
+      },
+      "multiplier": null,
+      "nominal_time_s": 9.103066040068828,
+      "pace_scores": [
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        },
+        {
+          "mean_time_all_complete_s": null,
+          "successes": 0,
+          "unknown": 0
+        }
+      ],
+      "rank": 20,
+      "role": "Nominal rank 20",
+      "selection": "no_training_success",
+      "successes": 0
+    }
+  ]
+}

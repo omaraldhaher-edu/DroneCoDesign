@@ -1,0 +1,1522 @@
+[
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 1.4415830462995651,
+    "nominal_lap_time_s": 4.066182612509657,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 8.0,
+      "kp": 16.0,
+      "reference_lap_time_s": 4.0
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.12,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00292992,
+          0.00292992,
+          0.00441024
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.1116,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Co-design",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1/trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 1.6558949531118758,
+    "nominal_lap_time_s": 4.067038430808865,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 10.884319999999999,
+      "kp": 22.278399999999998,
+      "reference_lap_time_s": 4.0
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.12,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0029356800000000004,
+          0.0029356800000000004,
+          0.00442176
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.1124,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Candidate 2",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 1.1407708558102676,
+    "nominal_lap_time_s": 5.495701089620402,
+    "plan": {
+      "corner_contraction": 0.07076055427471102,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.34794031194828406,
+      "k_att": 11.37127598023335,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 10.36102108227082,
+      "kp": 25.891387685568287,
+      "reference_lap_time_s": 5.404750277947654
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 23.31,
+        "battery_max_current_a": 136.5,
+        "components": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 33.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0036019999999999993,
+          0.0036019999999999993,
+          0.005923999999999999
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.0064,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 3",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 1.0407841697669702,
+    "nominal_lap_time_s": 5.600810004461459,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 5.561250000000001
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.105,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 45.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00252338,
+          0.00252338,
+          0.0036611599999999997
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.0724,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 4",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 1.5169672448867515,
+    "nominal_lap_time_s": 5.620683547999832,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.417,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 9.44,
+      "kp": 22.278399999999998,
+      "reference_lap_time_s": 5.66
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0038675999999999997,
+          0.0038675999999999997,
+          0.006189599999999999
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.1723999999999999,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 5",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.9001388383029123,
+    "nominal_lap_time_s": 5.749727755630952,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 5.7075000000000005
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.105,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 45.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0025189699999999997,
+          0.0025189699999999997,
+          0.0036523399999999996
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.0715999999999999,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 6",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.8134382978258341,
+    "nominal_lap_time_s": 5.753535274053434,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 5.7075000000000005
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.105,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 45.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00229458,
+          0.00229458,
+          0.0034323599999999998
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9294,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Fixed hardware",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1/trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.7838747484523625,
+    "nominal_lap_time_s": 5.754254574163407,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 5.7075000000000005
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.105,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 23.31,
+        "battery_max_current_a": 136.5,
+        "components": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 33.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 45.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0022577799999999996,
+          0.0022577799999999996,
+          0.0033955599999999993
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9063999999999999,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 8",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.7040427304951762,
+    "nominal_lap_time_s": 5.901789495868898,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 5.85375
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.105,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 45.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0022901700000000002,
+          0.0022901700000000002,
+          0.00342354
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9286000000000001,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 9",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.6786866248909127,
+    "nominal_lap_time_s": 5.902509811630781,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 5.85375
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.105,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 23.31,
+        "battery_max_current_a": 136.5,
+        "components": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 33.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 45.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0022533699999999998,
+          0.0022533699999999998,
+          0.0033867399999999996
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9056,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 10",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.8141007807559847,
+    "nominal_lap_time_s": 6.052295373647996,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 6.0
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.12,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00270688,
+          0.00270688,
+          0.00419296
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9694,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 11",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.7858964410412549,
+    "nominal_lap_time_s": 6.053095877253368,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 9.48,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 5.55632,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 6.0
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.12,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 23.31,
+        "battery_max_current_a": 136.5,
+        "components": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 33.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00267008,
+          0.00267008,
+          0.00415616
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9463999999999999,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 12",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.7241800146290975,
+    "nominal_lap_time_s": 6.06291036022788,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 6.5600000000000005,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 6.0
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.12,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00270112,
+          0.00270112,
+          0.00418144
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9685999999999999,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 13",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.699388965871101,
+    "nominal_lap_time_s": 6.06374149133943,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 6.5600000000000005,
+      "kp": 10.758400000000002,
+      "reference_lap_time_s": 6.0
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.12,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 23.31,
+        "battery_max_current_a": 136.5,
+        "components": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 33.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 60.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.00266432,
+          0.00266432,
+          0.00414464
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 0.9456,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 14",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 1.0775830326372093,
+    "nominal_lap_time_s": 6.653541470633205,
+    "plan": {
+      "corner_contraction": -0.036000000000000004,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.417,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 8.0,
+      "kp": 16.0,
+      "reference_lap_time_s": 6.83
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1900_dal5046"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0036387999999999993,
+          0.0036387999999999993,
+          0.005960799999999999
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.127,
+        "propulsion_max_power_w": 2797.9752380952377,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.0293999999999999,
+        "total_max_thrust_n": 61.49458906349206
+      }
+    },
+    "role": "Nominal rank 15",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.7795089068897819,
+    "nominal_lap_time_s": 6.686213361886624,
+    "plan": {
+      "corner_contraction": 0.03599999999999999,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.417,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 9.224,
+      "kp": 16.0,
+      "reference_lap_time_s": 6.68375
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 23.31,
+        "battery_max_current_a": 136.5,
+        "components": {
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 33.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.003593,
+          0.003593,
+          0.005906
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.0056,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 16",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.8519487102055013,
+    "nominal_lap_time_s": 6.822211793168218,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.417,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 9.224,
+      "kp": 16.0,
+      "reference_lap_time_s": 6.83
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0036298,
+          0.0036298,
+          0.0059428
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.0286,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 17",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.8419689084567155,
+    "nominal_lap_time_s": 6.889158061095358,
+    "plan": {
+      "corner_contraction": 0.0,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.3,
+      "k_att": 12.0,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 6.776,
+      "kp": 16.0,
+      "reference_lap_time_s": 6.83
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2207_1700_hq5543"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 87.96000000000001,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0038586000000000002,
+          0.0038586000000000002,
+          0.0061716
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1397,
+        "propulsion_max_power_w": 2467.1801360544214,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.1716,
+        "total_max_thrust_n": 60.276874428571425
+      }
+    },
+    "role": "Nominal rank 18",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.6094538743547471,
+    "nominal_lap_time_s": 7.949209726030043,
+    "plan": {
+      "corner_contraction": 0.03599999999999999,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.0,
+      "k_att": 11.52,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 4.205891215244273,
+      "kp": 10.045665229607774,
+      "reference_lap_time_s": 7.905000000000002
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 48.84,
+        "battery_max_current_a": 330.0,
+        "components": {
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        },
+        "cost_breakdown_usd": {
+          "battery": 45.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 117.96,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0046776000000000005,
+          0.0046776000000000005,
+          0.007809600000000001
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1778,
+        "propulsion_max_power_w": 3528.4810884353737,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.2444,
+        "total_max_thrust_n": 80.3691659047619
+      }
+    },
+    "role": "Nominal rank 19",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  },
+  {
+    "case_id": "0.3 kg / 0.50 m",
+    "nominal_lap_energy_wh": 0.5614133312477132,
+    "nominal_lap_time_s": 9.103066040068828,
+    "plan": {
+      "corner_contraction": 0.03599999999999999,
+      "feedforward_scale": 1.0,
+      "gate_slowdown": 0.0,
+      "k_att": 6.4799999999999995,
+      "k_rate_rp": 28.0,
+      "k_rate_yaw": 12.0,
+      "kd": 4.205891215244273,
+      "kp": 10.045665229607774,
+      "reference_lap_time_s": 9.075000000000001
+    },
+    "request": {
+      "backend": "alan-mujoco-4.0.0-joint-v1",
+      "fidelity": "rigid-body-estimated-energy-v1",
+      "inner_loop_settings": {
+        "max_lap_time_s": 16.0,
+        "max_wall_time_s": 180.0,
+        "min_lap_time_s": 3.0,
+        "objective": "time_s",
+        "optimizer_seed": 0.0,
+        "rollout_budget": 32.0
+      },
+      "mission": {
+        "energy_reserve_fraction": 0.1,
+        "environment_id": "technical_gap_v1:0.5",
+        "max_cost_usd": 300.0,
+        "max_mass_kg": 1.5,
+        "max_time_s": 25.0,
+        "min_thrust_to_weight": 2.0,
+        "path_length_m": 36.783551881084136,
+        "payload_mass_kg": 0.3,
+        "task_id": "racing"
+      },
+      "schema_version": "1.0",
+      "seed": 0,
+      "vehicle": {
+        "arm_length_m": 0.15,
+        "avionics_mass_kg": 0.12,
+        "avionics_power_w": 8.0,
+        "battery_energy_wh": 28.86,
+        "battery_max_current_a": 208.0,
+        "components": {
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_7in",
+          "propulsion_pair_id": "emax_2807_1300_hq743"
+        },
+        "cost_breakdown_usd": {
+          "battery": 35.99,
+          "fixed_avionics": 40.0,
+          "four_motor_prop_esc_units": 117.96,
+          "frame": 80.0
+        },
+        "inertia_diagonal_kg_m2": [
+          0.0044488,
+          0.0044488,
+          0.0075808
+        ],
+        "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+        "nominal_voltage_v": 22.2,
+        "payload_mass_kg": 0.3,
+        "propeller_diameter_m": 0.1778,
+        "propulsion_max_power_w": 3528.4810884353737,
+        "rotor_count": 4,
+        "topology": "quad_x",
+        "total_mass_kg": 1.1014,
+        "total_max_thrust_n": 80.3691659047619
+      }
+    },
+    "role": "Nominal rank 20",
+    "schema_version": "1.0",
+    "source": "joint_tuning_v1\\trials.jsonl.gz"
+  }
+]

@@ -14,6 +14,12 @@ conditions. Report success/time/energy jointly and include fixed hardware with
 the identical robust training. This closes a gap the current four-design
 retiming study deliberately leaves open.
 
+The [single-cell hardware selection study](reliable_hardware_experiments.md)
+now compares all 20 eligible designs at 0.3 kg / 0.50 m with equal pace training.
+Thirteen tied on training completions, and the retimed nominal winner finished
+38 of 40 fresh trials. Other cells and disturbance-aware path and gain tuning
+remain open.
+
 Extend convergence checks to the largest nominal hardware-benefit cells and
 compare controller-only, timing-only, path-only and full tuning with equal total
 compute. Consider adaptive allocation only with a separate fixed-cap comparison.
