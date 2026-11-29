@@ -27,11 +27,13 @@ def write_json(path, value):
 
 def motion_metrics(outcome):
     samples=np.asarray(outcome["trajectory"],float)
+    if not len(samples):
+        return {"slow_fraction_below_0.1_m_s":None,"sampled_max_speed_m_s":None,"sampled_distance_m":None}
     times=samples[:,0];speed=np.linalg.norm(samples[:,8:11],axis=1)
     dt=np.diff(times)
     slow=(speed<.1).astype(float)
     return {
-        "slow_fraction_below_0.1_m_s":float(np.sum(dt*(slow[:-1]+slow[1:])/2)/times[-1]),
+        "slow_fraction_below_0.1_m_s":float(np.sum(dt*(slow[:-1]+slow[1:])/2)/(times[-1]-times[0])) if len(samples)>1 and times[-1]>times[0] else None,
         "sampled_max_speed_m_s":float(speed.max()),
         "sampled_distance_m":float(np.linalg.norm(np.diff(samples[:,1:4],axis=0),axis=1).sum()),
     }
@@ -76,9 +78,9 @@ def run(source, output, *, videos=False):
              "legacy":{k:old[k] for k in ("success","time_s","energy_wh","max_tracking_error_m")},
              "smooth":{k:new[k] for k in ("success","failure_code","contact","time_s","energy_wh","max_tracking_error_m","reference_metrics")},
              "legacy_motion":motion_metrics(old),"smooth_motion":motion_metrics(new),
-             "time_reduction_fraction":1-new["time_s"]/old["time_s"],
-             "energy_reduction_fraction":1-new["energy_wh"]/old["energy_wh"]}
-        if video:
+             "time_reduction_fraction":1-new["time_s"]/old["time_s"] if new["success"] and old["success"] and old["time_s"]>0 else None,
+             "energy_reduction_fraction":1-new["energy_wh"]/old["energy_wh"] if new["success"] and old["success"] and old["energy_wh"]>0 else None}
+        if video and video.is_file() and video.with_suffix(".png").is_file():
             row["video"]={"path":video.name,"sha256":digest(video),
                           "snapshot":video.with_suffix(".png").name,"snapshot_sha256":digest(video.with_suffix(".png"))}
         manifest["runs"].append(row);write_json(output/"manifest.json",manifest)

@@ -306,7 +306,7 @@ instead of snapping at the racing controller's velocity threshold. Native
 scoring also rejects more than 5 cm of midflight tracking error.
 
 The paired nine-route comparison and two new native videos are in
-`results/cave_path_improvement_v2`. The first smoothing attempt exposed large
+`results/cave_path_improvement_v3`. The first smoothing attempt exposed large
 heading-induced overshoots; its raw evidence is preserved separately in
 `results/cave_path_development_v1`. See `docs/cave_path_improvement.md` for
 measured results and reproduction. Historical hardware rankings, fast-model

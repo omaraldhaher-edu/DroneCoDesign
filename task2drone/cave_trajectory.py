@@ -40,8 +40,9 @@ def certified_free(control,cells,resolution,radius,*,max_depth=12):
         or cells.ndim!=3 or not math.isfinite(resolution) or resolution<=0
         or not math.isfinite(radius) or radius<0):
         raise ValueError("Invalid control points, occupancy or clearance units")
-    lo=np.floor((control.min(axis=0)-radius)/resolution).astype(int)
-    hi=np.floor((control.max(axis=0)+radius)/resolution).astype(int)
+    # Closed swept bounds include the voxel on either side of an exact plane.
+    lo=np.floor(np.nextafter((control.min(axis=0)-radius)/resolution,-np.inf)).astype(int)
+    hi=np.floor(np.nextafter((control.max(axis=0)+radius)/resolution,np.inf)).astype(int)
     if np.any(lo<0) or np.any(hi>=cells.shape):return False
     indices=np.argwhere(cells[tuple(slice(a,b+1) for a,b in zip(lo,hi))]!=0)+lo
     if not len(indices):return True
@@ -70,7 +71,14 @@ def _simplify(points,anchors,tolerance,check):
         distances=_distance_to_segment(points[first:last+1],points[first],points[last])
         worst=int(np.argmax(distances))+first
         error=float(np.max(distances))
-        if error<=tolerance and (error<1e-10 or check(np.array([points[first],points[last]]))):
+        section_points=points[first:last+1];chord=points[last]-points[first];norm=float(chord@chord)
+        if norm>0:
+            progress=(section_points-points[first])@chord/norm
+            ordered=bool(np.all(np.diff(progress)>=0.))
+            same_geometry=bool(ordered and np.all(np.cross(section_points-points[first],chord)==0.))
+        else:
+            ordered=same_geometry=bool(np.all(section_points==points[first]))
+        if error<=tolerance and ordered and (same_geometry or check(np.array([points[first],points[last]]))):
             return [first,last]
         if worst in (first,last):worst=(first+last)//2
         return section(first,worst)[:-1]+section(worst,last)
@@ -105,7 +113,12 @@ class SmoothWaypointReference:
             raise ValueError("Waypoint anchor index outside the route")
         delta=np.diff(points,axis=0);length=np.linalg.norm(delta,axis=1)
         for i in range(1,len(points)-1):
-            if min(length[i-1],length[i])>.015 and delta[i-1]@delta[i]<math.cos(math.radians(140))*length[i-1]*length[i]:
+            previous,following=i-1,i+1
+            while previous>=0 and np.linalg.norm(points[i]-points[previous])<=.015:previous-=1
+            while following<len(points) and np.linalg.norm(points[following]-points[i])<=.015:following+=1
+            if previous<0 or following==len(points):continue
+            before,after=points[i]-points[previous],points[following]-points[i]
+            if before@after<math.cos(math.radians(140))*np.linalg.norm(before)*np.linalg.norm(after):
                 stops.add(i)
         check=(lambda p:True) if cells is None else (lambda p:certified_free(p,cells,resolution,radius))
         self.kept_indices=_simplify(points,sorted(stops|keep),simplification_tolerance,check)
@@ -138,6 +151,13 @@ class SmoothWaypointReference:
                             if iteration>=10 or np.linalg.norm(velocity[j])<1e-5:velocity[j]=0.
                             changed=True
                 if not changed:break
+            # Reducing a shared jet can invalidate an earlier neighbor. Finish
+            # to a fixed point, zeroing jets monotonically; at most N removals.
+            while True:
+                unresolved=[i for i,c in enumerate(controls()) if not check(c)
+                            and (np.any(velocity[i]) or np.any(velocity[i+1]))]
+                if not unresolved:break
+                for i in unresolved:velocity[i:i+2]=0.
         self.controls=controls()
         self.clearance_verified=tuple(check(p) if cells is not None else False for p in self.controls)
         speed_bound=acceleration_bound=0.

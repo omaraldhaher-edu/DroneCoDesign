@@ -30,9 +30,14 @@ def report(root):
     for ax,key,title,unit in zip(axes,("time_s","energy_wh"),("Actual native flight time","Estimated electrical energy"),("Seconds","Wh")):
         for off,mode,color,label in ((-h/2,"legacy",colors[0],"Full stops · 0.5 m/s cap"),
                                      (h/2,"smooth",colors[1],"Continuous · 0.9 m/s cap")):
-            vals=[r[mode][key] for r in rows]
+            vals=[r[mode][key] if r[mode]["success"] else np.nan for r in rows]
             bars=ax.barh(y+off,vals,h,color=color,label=label)
-            ax.bar_label(bars,fmt="%.1f" if key=="time_s" else "%.2f",padding=3,fontsize=8)
+            labels=[("%.1f" if key=="time_s" else "%.2f")%v if np.isfinite(v) else "" for v in vals]
+            ax.bar_label(bars,labels=labels,padding=3,fontsize=8)
+            for i,row in enumerate(rows):
+                if not row[mode]["success"]:
+                    ax.text(.03,y[i]+off,"Failed: "+str(row[mode].get("failure_code","unknown")),
+                            transform=ax.get_yaxis_transform(),color="#a13c31",fontsize=8,va="center")
         ax.set_title(title,loc="left",weight="bold");ax.set_xlabel(unit)
         ax.set_xlim(0,max(r["legacy"][key] for r in rows)*1.16)
         ax.grid(axis="x",alpha=.15);ax.set_axisbelow(True)
@@ -49,13 +54,18 @@ def report(root):
     fig,axes=plt.subplots(1,2,figsize=(12,4.7),layout="constrained",gridspec_kw={"width_ratios":[1,1.5]})
     ax=axes[0];ax.plot(route[:,1],route[:,2],"o--",color=colors[0],markersize=3,lw=1,label="Original grid route")
     for data,color,label in ((new,colors[1],"New native flight"),):
-        points=np.asarray(data["trajectory"]);ax.plot(points[:,1],points[:,2],color=color,lw=2,label=label)
+        points=np.asarray(data["trajectory"])
+        if len(points):ax.plot(points[:,1],points[:,2],color=color,lw=2,label=label if data["success"] else "Failed partial flight")
     ax.scatter(route[0,1],route[0,2],c="#14834e",s=65,zorder=4,label="Entry / return")
     ax.set(xlabel="x (m)",ylabel="y (m)",title="Dark search + return · $1,250");ax.set_aspect("equal");ax.legend(fontsize=8,frameon=False)
     ax=axes[1]
     for data,color,label in ((old,colors[0],"Before"),(new,colors[1],"After")):
-        samples=np.asarray(data["trajectory"]);speed=np.linalg.norm(samples[:,8:11],axis=1)
-        ax.plot(samples[:,0],speed,color=color,lw=1.4,label=f"{label}: {data['time_s']:.1f} s")
+        samples=np.asarray(data["trajectory"])
+        status=f"{label}: {data['time_s']:.1f} s" if data["success"] else f"{label} failed: {data['failure_code']}"
+        if len(samples):
+            speed=np.linalg.norm(samples[:,8:11],axis=1)
+            ax.plot(samples[:,0],speed,color=color,lw=1.4,label=status)
+        if not data["success"]:ax.text(.03,.9,status,transform=ax.transAxes,color="#a13c31")
     ax.axhline(.1,color="#d29950",ls=":",lw=1,label="Slow-motion threshold")
     ax.set(xlabel="Native time (s)",ylabel="Actual native speed (m/s)",title="Full stops removed; inspection / turnaround retained")
     ax.grid(alpha=.15);ax.legend(frameon=False,fontsize=9)

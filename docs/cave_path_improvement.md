@@ -43,11 +43,20 @@ and rejects any native flight whose midflight tracking error exceeds **5 cm**.
 The historic racing/legacy heading behavior remains the default for other
 adapters, so earlier results retain a reproducible control.
 
+Final review reproduced and fixed four additional edge cases: duplicate-masked
+turnarounds, lower-face voxel tangency, neighboring curves invalidated by late
+velocity reductions, and failed flights being omitted or treated as speedups.
+Regressions now preserve ordered excursions, include closed boundary contacts,
+finish clearance fallback to a stable state, and retain failures with null
+performance improvements and explicit chart annotations. V2 results remain
+archived with exact pre-review trajectory/study/report source snapshots. Seven
+references are unchanged; two retain extra turnaround anchors in reviewed V3.
+
 ## Paired native results
 
 All **nine** final executions complete without contact. Maximum tracking error
-across them is **8.36 mm**. Native time falls **39.1–53.1%**, estimated electrical
-energy **39.0–53.0%**. One new legacy-control execution reproduces archived time,
+across them is **8.36 mm**. Native time falls **39.1–51.5%**, estimated electrical
+energy **39.0–51.4%**. One new legacy-control execution reproduces archived time,
 energy, reference duration, endpoint error and maximum tracking error exactly.
 
 | Saved task / budget | Before (s) | After (s) | Estimated energy (Wh) | New max tracking (mm) |
@@ -55,10 +64,10 @@ energy, reference duration, endpoint error and maximum tracking error exactly.
 | Dark passage / $1,250 | 46.92 | 26.24 | 3.46 → 1.93 | 3.30 |
 | Dark passage / $800 | 46.95 | 26.69 | 2.47 → 1.40 | 4.39 |
 | Bright search / $1,250 | 87.07 | 48.26 | 5.19 → 2.88 | 7.37 |
-| Bright search / $450 | 98.82 | 47.15 | 5.07 → 2.42 | 3.87 |
+| Bright search / $450 | 98.82 | 48.53 | 5.07 → 2.49 | 3.87 |
 | Bright search / $800 | 95.03 | 46.60 | 5.46 → 2.68 | 3.87 |
 | Dark search / $1,250 | 87.07 | 48.26 | 5.19 → 2.88 | 7.37 |
-| Dark search / $800 | 100.85 | 47.26 | 5.14 → 2.41 | 3.73 |
+| Dark search / $800 | 100.85 | 48.87 | 5.14 → 2.50 | 3.69 |
 | Vertical cave / $1,250 | 52.19 | 31.77 | 3.11 → 1.90 | 8.36 |
 | Vertical cave / $800 | 52.19 | 31.77 | 2.68 → 1.63 | 8.27 |
 
@@ -66,17 +75,19 @@ The $1,250 dark-search flight reduces time below 0.1 m/s from 29.1% to 6.8%.
 These fractions are time-weighted estimates from actual native velocity samples,
 including required stops and settling. The paired source hashes, full native
 trajectories, limits, timing and energy are in
-`results/cave_path_improvement_v2/manifest.json`. Each comparison stage executed
-nine smooth flights and one legacy control; two videos were rendered during
-those flights. The combined development and final stages account for **20 new
-native executions**, separate from regression-test and diagnostic runs.
+`results/cave_path_improvement_v3/manifest.json`. Each of the three comparison stages executed
+nine smooth flights and one legacy control, for **30 new native executions**
+separate from regression-test and diagnostic runs. Two videos were rendered in
+each initial stage. The reviewed V3 stage reran all nine flights headlessly;
+its two reused V2 videos have exactly identical reference controls, timing and
+full native pose samples. The manifest records that equivalence explicitly.
 
-![Paired native time and energy](../results/cave_path_improvement_v2/time_energy.png)
+![Paired native time and energy](../results/cave_path_improvement_v3/time_energy.png)
 
-![Route geometry and actual speed](../results/cave_path_improvement_v2/route_speed.png)
+![Route geometry and actual speed](../results/cave_path_improvement_v3/route_speed.png)
 
-Watch the improved [dark search and return](../results/cave_path_improvement_v2/rescue_dark_1250.mp4)
-or [vertical cave flight](../results/cave_path_improvement_v2/vault_dark_1250.mp4).
+Watch the improved [dark search and return](../results/cave_path_improvement_v3/rescue_dark_1250.mp4)
+or [vertical cave flight](../results/cave_path_improvement_v3/vault_dark_1250.mp4).
 Frames show actual native poses at real simulation time; playback is not sped up.
 
 ## Run it

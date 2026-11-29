@@ -155,6 +155,18 @@
       "bytes": 103791,
       "sha256": "6229b6704d0297008ee5331a476da6b55cfc5f75fce55d9aac43c2ccfb0b13f4"
     },
+    "cave_path_improvement_v2/source_snapshot/task2drone/cave_path_report.py": {
+      "bytes": 4536,
+      "sha256": "4c73a3439b06b9b2d9bf03cc91ea6baf7804ea9f2931f4b66b2a9bb456594f87"
+    },
+    "cave_path_improvement_v2/source_snapshot/task2drone/cave_path_study.py": {
+      "bytes": 6673,
+      "sha256": "1b9030c7f23bcaacfe83394a0afdfd6746269ce281c3df266a97173031ad24d1"
+    },
+    "cave_path_improvement_v2/source_snapshot/task2drone/cave_trajectory.py": {
+      "bytes": 8748,
+      "sha256": "591ed1c96b46dc9168e6f6bf5fdcd634126a32692b45bef6ac6f548aca56c5eb"
+    },
     "cave_path_improvement_v2/time_energy.png": {
       "bytes": 133069,
       "sha256": "e5a9cb924aa933f0d4ebe2f626abecae5a53a28ca2209804fd6234f553a3efd2"
@@ -176,6 +188,82 @@
       "sha256": "38bc8451c4e6f68928dbdbf17fcbdf998ef1891c81f08148d44347c48c3b2082"
     },
     "cave_path_improvement_v2/vault_dark_800.json": {
+      "bytes": 199720,
+      "sha256": "0525f6481e76d91c5fa8ddb2153e5c1af49691bc03eb325b561a0a286d67fb6f"
+    },
+    "cave_path_improvement_v3/legacy_control.json": {
+      "bytes": 547236,
+      "sha256": "faa67cea98b45128a0046181add28b6c4180858c0fec409122bfb5d88d4f6dc6"
+    },
+    "cave_path_improvement_v3/manifest.json": {
+      "bytes": 27619,
+      "sha256": "a85e83e35e28098d01f4cf530d438a0c6075e484f53b4b90868ca54ac8c8a137"
+    },
+    "cave_path_improvement_v3/passage_dark_1250.json": {
+      "bytes": 164536,
+      "sha256": "50c91d065b5acf8b8bdc1f5731cbdfad195af59d5c43067de88e474bfc7e745a"
+    },
+    "cave_path_improvement_v3/passage_dark_800.json": {
+      "bytes": 167558,
+      "sha256": "14f8e0026daaa5085d62bcda1736c5d21829071ee9c23211f7d1b70310795547"
+    },
+    "cave_path_improvement_v3/rescue_bright_1250.json": {
+      "bytes": 301253,
+      "sha256": "1a9c100e9d2180401a39a95ab29eea45bc653454694a1a63f3eeaec6f79fd9fa"
+    },
+    "cave_path_improvement_v3/rescue_bright_450.json": {
+      "bytes": 302653,
+      "sha256": "e34ed42cc7d5c8b3b1356c6920eb4a80256e77e7fe5c9f2548941906c8994fa6"
+    },
+    "cave_path_improvement_v3/rescue_bright_800.json": {
+      "bytes": 290073,
+      "sha256": "aca83c19a0d108e02840e339c3457fd1fd8d3cace0179014f8e50b67b435e364"
+    },
+    "cave_path_improvement_v3/rescue_dark_1250.json": {
+      "bytes": 301253,
+      "sha256": "a521dfde8eecc9cb2dd4225113387fddadbf8e1b007981cb8fa3028872c96a28"
+    },
+    "cave_path_improvement_v3/rescue_dark_1250.mp4": {
+      "bytes": 702599,
+      "sha256": "2379b1916f9f35c7a1aca3b18d1e6f45e2d969056a60ec29d68f4ef7b776fa94"
+    },
+    "cave_path_improvement_v3/rescue_dark_1250.png": {
+      "bytes": 63850,
+      "sha256": "22962f61dd6453d36e6a65552bdda5f8b56d643351cce7865d4f311d53355a2d"
+    },
+    "cave_path_improvement_v3/rescue_dark_800.json": {
+      "bytes": 304098,
+      "sha256": "45dc89ac69f959a9cc2d9100140eb757b674677cdaedd658c3f0e38b219603d8"
+    },
+    "cave_path_improvement_v3/route_speed.png": {
+      "bytes": 246993,
+      "sha256": "0d58e272a688e6c240428774c89863068265762292954068f1f8ae42355937c4"
+    },
+    "cave_path_improvement_v3/route_speed.svg": {
+      "bytes": 103791,
+      "sha256": "df3935fe8c4c206c0a870167d5531056cfc016288956d5f1737b1889e0b39da6"
+    },
+    "cave_path_improvement_v3/time_energy.png": {
+      "bytes": 134062,
+      "sha256": "869b7c50b56e93469d59d3d05d83823290f80e652dfc4a6f1f4b46d11c4f8dfc"
+    },
+    "cave_path_improvement_v3/time_energy.svg": {
+      "bytes": 101027,
+      "sha256": "90ee22a29ec336794981ff7a9fcd71a5956654a2c0a78becfa13f31646a914f7"
+    },
+    "cave_path_improvement_v3/vault_dark_1250.json": {
+      "bytes": 199623,
+      "sha256": "cf0d72cbbe6ac3f68569761510a05e9ad6bcb0059770c43d980b03881b87242e"
+    },
+    "cave_path_improvement_v3/vault_dark_1250.mp4": {
+      "bytes": 515802,
+      "sha256": "f8a22598c6e7096ff6a0c2973c70d0ddfacc1866fba8647a16fb789393889ea2"
+    },
+    "cave_path_improvement_v3/vault_dark_1250.png": {
+      "bytes": 61376,
+      "sha256": "38bc8451c4e6f68928dbdbf17fcbdf998ef1891c81f08148d44347c48c3b2082"
+    },
+    "cave_path_improvement_v3/vault_dark_800.json": {
       "bytes": 199720,
       "sha256": "0525f6481e76d91c5fa8ddb2153e5c1af49691bc03eb325b561a0a286d67fb6f"
     },
