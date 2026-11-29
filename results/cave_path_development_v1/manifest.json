@@ -1,0 +1,525 @@
+{
+  "format": "task2drone-cave-path-comparison-v1",
+  "source": "results/cave_v3",
+  "execution_provenance": {
+    "time_utc": "2026-11-29T04:07:43.758649+00:00",
+    "code_sha256": "2d90f297e7f35204bc8dd2324b707f974cc180e785b3ceab35aebe5c95074009",
+    "software": {
+      "python": "3.11.5",
+      "system": "Darwin",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "native_fidelity": "mujoco-4.0.0-c2-measured-corridor-state-feedback-v2",
+  "protocol": {
+    "scope": "Same nine saved seed-0 measured routes, native state feedback; no sensor-policy retraining or hardware reranking.",
+    "max_speed_m_s": 0.9,
+    "max_acceleration_m_s2": 1.2,
+    "clearance": "Recorded measured map; occupied, unknown and exterior block new geometry. Uncertified original straight segments are retained and checked in native physics.",
+    "legacy_max_speed_m_s": 0.5,
+    "legacy_max_acceleration_m_s2": 1.5,
+    "legacy_minimum_segment_s": 1.2,
+    "settle_s": 1.0,
+    "comparison": "Both trajectory shape and timing limits change; this is the delivered execution comparison, not an isolated smoothing ablation.",
+    "slow_fraction": "Time-weighted trapezoid estimate from native velocity samples (about 50 ms); threshold 0.1 m/s, includes settling and required turnarounds."
+  },
+  "generating_source_sha256": {
+    "sim/codesign_sim/__init__.py": "57a59c8b5f348665136049d4330bedc3db89518b48b593ef7dee829c765a7d51",
+    "sim/codesign_sim/controller.py": "10b2908722d3afcc46e21355c2ba3963e436d79ca1870c720c1e1fc47ef5f2d3",
+    "sim/codesign_sim/drone_model.py": "750ff2ef9f7691cdb1247e960b493b0c8f2dffc7b550c918be6addf91a022ce3",
+    "sim/codesign_sim/sim.py": "798566752ec75bbebe59aacd90e9eeb87cf4b2138a5b571974a8436be0e5424e",
+    "sim/codesign_sim/track.py": "a6d81d5eb8789ef033f2964f735d186180323ca3fb798c915e779f9b03d71226",
+    "sim/codesign_sim/tracking_controller.py": "e99f3f0af8590d84ed52e430abb87987cea88a8c4bca07c0a86b1d4967f0bccf",
+    "sim/codesign_sim/trajectory.py": "26cd5c6f9562868e13150e0037d0215417fc318a93a69912b2cc7a0dd74d8ee6",
+    "task2drone/__init__.py": "bfa4242cd44ca6227d2a1d8d134c00ea3a0e08b718bd464a70ef999dac9dfed5",
+    "task2drone/adapters/__init__.py": "e464428c656aadbf165871fa367a07c8497f28bb7f5403254a75df6e68cc1ea0",
+    "task2drone/adapters/mujoco.py": "3be10088dc6a6da8962766b87e6b00939f224d1a8251cf68d35f5911646a9b7c",
+    "task2drone/adapters/tuned.py": "9c0925f6be0a2c7de22c0ee8081e7d807f5672783f1241c45444356db107e020",
+    "task2drone/bench.py": "81c2bc924974753daf29e96e759720a4e0247145b730439daadd070143ca33c7",
+    "task2drone/benchmark.py": "1c43247228d073ee62405978bbddb2b3994b466c761a31acf0ca556435f94194",
+    "task2drone/catalog.py": "6e7a3bbbf7b508952ab43cbbca0e7ab3c9c532c50177442fb73445df42021e53",
+    "task2drone/cave.py": "facac23b6e6deb4d80bbbe7248e48193d1f591c593fcb6a9aa06f7f1009f9f52",
+    "task2drone/cave_navigation.py": "cefd7e8a5cd6cdccf010d0d4b8e3790a15efbf1c7c751c5b53b197b8a4886f0c",
+    "task2drone/cave_path_study.py": "9dda4c497dd71d0168412d5833ac73dcb9e128a11c7825ff592526151bf1f7dc",
+    "task2drone/cave_perception.py": "ffbe462b05a5126dad78bec455369bad61379f8137350dcd1ab8505905a784e7",
+    "task2drone/cave_replay.py": "b1aa93ac704c4c377e6f7050334e74089cf99c90c8261b38bd6407c7db7c88e5",
+    "task2drone/cave_report.py": "74824e8e8e4e795ba25db6ebfea9738c106008801111763a46df50263befc106",
+    "task2drone/cave_study.py": "024d5f0029e2a8ce52dffd47ee32c188f0710a22ad21b0629b22797cfe65db00",
+    "task2drone/cave_trajectory.py": "591ed1c96b46dc9168e6f6bf5fdcd634126a32692b45bef6ac6f548aca56c5eb",
+    "task2drone/cave_validation.py": "1be53ea44dedf074a163d7352d72d6d3908f04ddc1b553eb634773f4d5896c5e",
+    "task2drone/cave_validation_audit.py": "55b83a59c8bb8c90f6749c827adeb6a637cf9095ab9fc8f927af7a7e0a90bf4b",
+    "task2drone/cave_validation_report.py": "47eedfc7f7ef8b3796caa4b1db5d45f93ee44de64b373e70a4aeae54c9d88f88",
+    "task2drone/cave_world.py": "bd91b8b545a978bd70fd385bb32b47003dd331a7eb41bebf20f6c820692db2b7",
+    "task2drone/delivery.py": "ae78e2c4ef5d79218fbf9aa0cf7cc62dd5dd520ba5516833fb52005c271949c8",
+    "task2drone/delivery_study.py": "f1874d6499dc7a441093ea162070d1ce989cfe89ca71075625b3b384ad060a84",
+    "task2drone/delivery_video.py": "d066dab1a5da4b3caf57097ae18ccd576dd75ca2d2498190c12ea5139c99a208",
+    "task2drone/demo.py": "17719c815dcdc129952134c5331ed88877d66388b711d3c8f245dd31b7864d38",
+    "task2drone/evaluation.py": "500ff7734694ec6aa8125b57ffe4118356793fc2402cd66aef8533706404956b",
+    "task2drone/evaluator.py": "2aad91709942ddf1d00fa7d9a13ab2d0a9845a578ae498aa81c316dd698dd520",
+    "task2drone/evidence.py": "0c40bf6456f7abad04484a680d6b3e8c4423f6111083e389da304f07e24b9004",
+    "task2drone/feasibility.py": "ff726c2f44c39b440e63d93aa61082ec39759d3f79a03071aff386e7fd1e6d7c",
+    "task2drone/flight_study.py": "17995ece9664ec01e109c35754d7842e4d1f729ca5ee2d687a5bcc47ba7504ea",
+    "task2drone/inner.py": "8b2a9362610ab9f87cb9ab060121274763b4404fd5e12aaba493f27b833ec4ce",
+    "task2drone/mock.py": "a6352682ddc30da26fcaaf36d7f7a05c8953a17dc64d2d53e704b3641ef302f8",
+    "task2drone/models.py": "b90d2846cfc5a0b4f61bf06a674d41472366268120d96b8882b263b7a4b6ecbb",
+    "task2drone/optimize.py": "0d738fabb6bd3edda21a6e6eb7e3b24525e5b0c18ea4c0f5925366ac86891f5f",
+    "task2drone/payload_gap.py": "bc8af2b571019e86554aad5a208e8e71a5047287b3f4412369185080734a8dbe",
+    "task2drone/provenance.py": "021f63f98fd17dff5c6e07d5d939581d846d64f1e2e0ed17a76fcd647786535f",
+    "task2drone/race.py": "a394d087acf35859a55d4937a5e216744f9b48edad668f1dc0e4ea50e4f41500",
+    "task2drone/race_collision_audit.py": "ce457e0253fb08d9ed366aa3c293ef57cecf2c0909b77d34ed681cdb8e587c23",
+    "task2drone/reliable_hardware.py": "73f00f92b30fe229258168cf2cab454df4321e619dd73c8e40f730b3730173bb",
+    "task2drone/reliable_hardware_plots.py": "02226276ce30bdc114a17d3ebdd6bc3ca04e4593a10415feb7f2c9177bbcb389",
+    "task2drone/replay.py": "29c8cff7cd9012d1721ea008eda8588f4cd10a152337f1f710f8388d177deda1",
+    "task2drone/reports.py": "9f3beb96c47029471a07834bf649f2ec232f065d1774290a600c27a045a4ac76",
+    "task2drone/runtime.py": "4c16488a3473771e2192d639ce53c9b85e98ffdb7fa735fd021ce88a4fec0cef",
+    "task2drone/search.py": "3216d8db428d9503c4fddf9e76f7f214355e34e4008510b8c023adbd56c63e9c",
+    "task2drone/sensors.py": "2e5a5802d5c279c8e9e3c293c92b296c0d836f67258d04567da91d72d6f62155",
+    "task2drone/suite_audit.py": "e782871e471de8f8318c39e19be7da7756133ab52af32904bbfdb78e2a62912f",
+    "task2drone/tracks.py": "070a36c7e1a0defb83f853e7d442871c15efb4cc3fe708caa8b641e3fb8000ef",
+    "task2drone/validation.py": "b66ce0aaf55e7c074058c26f24f16548c1c123b06d4df03a3f9e1591f7d29f02"
+  },
+  "runs": [
+    {
+      "name": "passage_dark_1250",
+      "winner_artifact": "results/cave_v3/passage_dark/winner_1.json",
+      "winner_sha256": "d60ffd9d9d8ecf16593ecc1c7e1d19e864bce0986c2f5f18c1952503b0fdd3ee",
+      "legacy_result": "results/cave_v3/native/passage_dark_1250.json",
+      "legacy_sha256": "868be4b66e69d979cc3341cdd4adb3d4c7d548c09a04b2911d9198d56c27e468",
+      "smooth_result": "passage_dark_1250.json",
+      "smooth_sha256": "8fe0bba0fee87980745a0d3c5f8f4fd0689719ee550442abecafe2b56591959e",
+      "legacy": {
+        "success": true,
+        "time_s": 46.92400000001138,
+        "energy_wh": 3.4596873763143092,
+        "max_tracking_error_m": 0.005257186839527223
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 26.237999999996337,
+        "energy_wh": 1.9505560390738472,
+        "max_tracking_error_m": 0.11344546767401796,
+        "reference_metrics": {
+          "source_waypoints": 15.0,
+          "retained_waypoints": 4.0,
+          "speed_bound_m_s": 0.8725206003999885,
+          "acceleration_bound_m_s2": 0.9859571576147644,
+          "path_length_m": 12.041146787729394,
+          "required_stops": 2.0,
+          "original_line_fallbacks": 0.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.27329298440031413,
+        "sampled_max_speed_m_s": 0.5133913108503548,
+        "sampled_distance_m": 12.252976748828477
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.14437075996644066,
+        "sampled_max_speed_m_s": 0.8712758207661083,
+        "sampled_distance_m": 12.099128373487186
+      },
+      "time_reduction_fraction": 0.4408405080557929,
+      "energy_reduction_fraction": 0.43620453904947243
+    },
+    {
+      "name": "passage_dark_800",
+      "winner_artifact": "results/cave_v3/passage_dark/winner_0.json",
+      "winner_sha256": "01b1647140524843ff8e0bdc51a7a4f8f63bcd9ddec9335bbeb06585284ef714",
+      "legacy_result": "results/cave_v3/native/passage_dark_800.json",
+      "legacy_sha256": "e1d29336463c86379a3e156358d9f1aad735aa3f85681c08a90cccfc335ccf45",
+      "smooth_result": "passage_dark_800.json",
+      "smooth_sha256": "977aea924d08fd2e19263d461a540ea16150169f92d72a7a37fe2b3b23ca30df",
+      "legacy": {
+        "success": true,
+        "time_s": 46.95200000001142,
+        "energy_wh": 2.467466161477344,
+        "max_tracking_error_m": 0.0038394815981076295
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 26.68599999999609,
+        "energy_wh": 1.4148302170877864,
+        "max_tracking_error_m": 0.12286065221155726,
+        "reference_metrics": {
+          "source_waypoints": 17.0,
+          "retained_waypoints": 10.0,
+          "speed_bound_m_s": 0.8723747281858854,
+          "acceleration_bound_m_s2": 1.1999999999975999,
+          "path_length_m": 11.766743598982075,
+          "required_stops": 2.0,
+          "original_line_fallbacks": 1.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.27479127619697585,
+        "sampled_max_speed_m_s": 0.5105068386689567,
+        "sampled_distance_m": 12.261963365522963
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.07816832796221101,
+        "sampled_max_speed_m_s": 0.8719824923889666,
+        "sampled_distance_m": 11.898734665884458
+      },
+      "time_reduction_fraction": 0.43163230533332764,
+      "energy_reduction_fraction": 0.42660603043865597
+    },
+    {
+      "name": "rescue_bright_1250",
+      "winner_artifact": "results/cave_v3/rescue_bright/winner_2.json",
+      "winner_sha256": "4b9071d3e59e0b24c4f70dea2b111cbf5f1447fc2bce1177b492c047c0e9f194",
+      "legacy_result": "results/cave_v3/native/rescue_bright_1250.json",
+      "legacy_sha256": "afc09eeededf1476c1194de603ecd479872db26ecc010edb5b3ba57880623d33",
+      "smooth_result": "rescue_bright_1250.json",
+      "smooth_sha256": "e044bb47fe923f26f8873b8781e2525137791d73a19f8e68219b29ef457037b0",
+      "legacy": {
+        "success": true,
+        "time_s": 87.07399999997847,
+        "energy_wh": 5.192815395819934,
+        "max_tracking_error_m": 0.007672600723879563
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 48.26400000001302,
+        "energy_wh": 3.0168583546349863,
+        "max_tracking_error_m": 1.2276803073334104,
+        "reference_metrics": {
+          "source_waypoints": 38.0,
+          "retained_waypoints": 11.0,
+          "speed_bound_m_s": 0.8655939992695973,
+          "acceleration_bound_m_s2": 1.1413898271044551,
+          "path_length_m": 22.06966032022325,
+          "required_stops": 3.0,
+          "original_line_fallbacks": 0.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.29083308450285933,
+        "sampled_max_speed_m_s": 0.5230570957650196,
+        "sampled_distance_m": 22.025539174193952
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.05623238852977937,
+        "sampled_max_speed_m_s": 2.144038132336158,
+        "sampled_distance_m": 28.460196209703614
+      },
+      "time_reduction_fraction": 0.4457128419502383,
+      "energy_reduction_fraction": 0.4190322349869263
+    },
+    {
+      "name": "rescue_bright_450",
+      "winner_artifact": "results/cave_v3/rescue_bright/winner_0.json",
+      "winner_sha256": "dca846613eb44ac379ca1a0477a959c58e4ed935c20276127629cfd85d1ddd63",
+      "legacy_result": "results/cave_v3/native/rescue_bright_450.json",
+      "legacy_sha256": "65a689a4bd5b5b0220d7900d0d753c45e72945a237ac0daa297db771845f8c56",
+      "smooth_result": "rescue_bright_450.json",
+      "smooth_sha256": "8ff0de902a216533de53a8422deb26c8c6d4be4ed654970976e1ef0175aa7d0a",
+      "legacy": {
+        "success": true,
+        "time_s": 98.82199999995109,
+        "energy_wh": 5.074542037714062,
+        "max_tracking_error_m": 0.005207162325164538
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 47.15000000001166,
+        "energy_wh": 2.4622600280201445,
+        "max_tracking_error_m": 0.20907959772315204,
+        "reference_metrics": {
+          "source_waypoints": 42.0,
+          "retained_waypoints": 11.0,
+          "speed_bound_m_s": 0.8617941125625813,
+          "acceleration_bound_m_s2": 1.1004635135720644,
+          "path_length_m": 21.85912093489905,
+          "required_stops": 4.0,
+          "original_line_fallbacks": 0.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.355912651029258,
+        "sampled_max_speed_m_s": 0.5133643935406822,
+        "sampled_distance_m": 22.105313788667438
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.07953340402973545,
+        "sampled_max_speed_m_s": 0.8844469278515893,
+        "sampled_distance_m": 22.283061995140624
+      },
+      "time_reduction_fraction": 0.5228795207541337,
+      "energy_reduction_fraction": 0.5147818247005156
+    },
+    {
+      "name": "rescue_bright_800",
+      "winner_artifact": "results/cave_v3/rescue_bright/winner_1.json",
+      "winner_sha256": "b42e0e07cb8f5fb9d534fe6e575819f0bb855fb17645cbfe55b7156e665b9279",
+      "legacy_result": "results/cave_v3/native/rescue_bright_800.json",
+      "legacy_sha256": "cb236de546022d2627f566a746c772cbc0d6b3098e14f33bc72d52f7f18fb229",
+      "smooth_result": "rescue_bright_800.json",
+      "smooth_sha256": "a827b99786c8e09cbf0d98f194c3ade3c44d5f41112fa246e68cadb59f4fa96d",
+      "legacy": {
+        "success": true,
+        "time_s": 95.03399999995992,
+        "energy_wh": 5.4619321507332135,
+        "max_tracking_error_m": 0.005209415395261027
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 46.60200000001099,
+        "energy_wh": 2.833331663461987,
+        "max_tracking_error_m": 1.3279145806807477,
+        "reference_metrics": {
+          "source_waypoints": 38.0,
+          "retained_waypoints": 10.0,
+          "speed_bound_m_s": 0.8662255614237706,
+          "acceleration_bound_m_s2": 1.1004635135720644,
+          "path_length_m": 21.97178066383146,
+          "required_stops": 4.0,
+          "original_line_fallbacks": 0.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.3449712734391008,
+        "sampled_max_speed_m_s": 0.5133366297332362,
+        "sampled_distance_m": 21.81864741984906
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.0762199047251636,
+        "sampled_max_speed_m_s": 2.3569576059983075,
+        "sampled_distance_m": 30.163259517871644
+      },
+      "time_reduction_fraction": 0.5096281330888877,
+      "energy_reduction_fraction": 0.4812583559681095
+    },
+    {
+      "name": "rescue_dark_1250",
+      "winner_artifact": "results/cave_v3/rescue_dark/winner_1.json",
+      "winner_sha256": "93edcbed6388de8c2168f62ebdf8dd167aeddeba06b2ae4cbad4e3f8f868e962",
+      "legacy_result": "results/cave_v3/native/rescue_dark_1250.json",
+      "legacy_sha256": "9e87f18349fb4ac487704e68dff121aec3d2bda3e186ed7e1c1a02ba28de503d",
+      "smooth_result": "rescue_dark_1250.json",
+      "smooth_sha256": "a60f1e13366aea1268a1b80ae32cf5a3b5e9202f5c984bacf3e94eb7bc2b3aa6",
+      "legacy": {
+        "success": true,
+        "time_s": 87.07399999997847,
+        "energy_wh": 5.192815395819934,
+        "max_tracking_error_m": 0.007672600723879563
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 48.26400000001302,
+        "energy_wh": 3.0168583546349863,
+        "max_tracking_error_m": 1.2276803073334104,
+        "reference_metrics": {
+          "source_waypoints": 38.0,
+          "retained_waypoints": 11.0,
+          "speed_bound_m_s": 0.8655939992695973,
+          "acceleration_bound_m_s2": 1.1413898271044551,
+          "path_length_m": 22.06966032022325,
+          "required_stops": 3.0,
+          "original_line_fallbacks": 0.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.29083308450285933,
+        "sampled_max_speed_m_s": 0.5230570957650196,
+        "sampled_distance_m": 22.025539174193952
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.05623238852977937,
+        "sampled_max_speed_m_s": 2.144038132336158,
+        "sampled_distance_m": 28.460196209703614
+      },
+      "time_reduction_fraction": 0.4457128419502383,
+      "energy_reduction_fraction": 0.4190322349869263,
+      "video": {
+        "path": "rescue_dark_1250.mp4",
+        "sha256": "7c3d142dcf86ebc05b77aadf6d5d024c35c62bb7cbe8f09d81c4b7121136e080",
+        "snapshot": "rescue_dark_1250.png",
+        "snapshot_sha256": "3ecff02381469ad6fdc5d3b18a09d5e70d18c7c9ce1d43a725eea127647b08ab"
+      }
+    },
+    {
+      "name": "rescue_dark_800",
+      "winner_artifact": "results/cave_v3/rescue_dark/winner_0.json",
+      "winner_sha256": "85f45c24002de0add8f257bbc1ef59c7b76c0366ae465f6fefc7d90935bf9624",
+      "legacy_result": "results/cave_v3/native/rescue_dark_800.json",
+      "legacy_sha256": "f03271feeaa7d9bd53bab7c18239d0038f09940576e04ec06ece26c8d2e444f9",
+      "smooth_result": "rescue_dark_800.json",
+      "smooth_sha256": "3f34d6e8c47e743abaa6bdaf63c12dfb3c3c0b1bc5b1ab1e2d51844fef3409b8",
+      "legacy": {
+        "success": true,
+        "time_s": 100.84799999994637,
+        "energy_wh": 5.140438813571601,
+        "max_tracking_error_m": 0.005322196544909919
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 47.25800000001179,
+        "energy_wh": 2.5645685103741065,
+        "max_tracking_error_m": 1.4993049369703753,
+        "reference_metrics": {
+          "source_waypoints": 47.0,
+          "retained_waypoints": 11.0,
+          "speed_bound_m_s": 0.8666996672318253,
+          "acceleration_bound_m_s2": 1.0779131757155704,
+          "path_length_m": 22.165660544189443,
+          "required_stops": 4.0,
+          "original_line_fallbacks": 0.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.3584404251945108,
+        "sampled_max_speed_m_s": 0.5133455804872443,
+        "sampled_distance_m": 22.98252000993216
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.07211477421817673,
+        "sampled_max_speed_m_s": 2.536151648720752,
+        "sampled_distance_m": 31.627749265818764
+      },
+      "time_reduction_fraction": 0.5313937807389644,
+      "energy_reduction_fraction": 0.5010993023390873
+    },
+    {
+      "name": "vault_dark_1250",
+      "winner_artifact": "results/cave_v3/vault_dark/winner_1.json",
+      "winner_sha256": "4aa4c2f37585af7beb3071dfc9be002dfbeb2c6825e19afee05a94590ecbe976",
+      "legacy_result": "results/cave_v3/native/vault_dark_1250.json",
+      "legacy_sha256": "3097792d026707b27dc46550f139d90f568d0efa85c71a68c04a45fbf45c2ba2",
+      "smooth_result": "vault_dark_1250.json",
+      "smooth_sha256": "dc06a3be9dd939e7ec47daffd07b3b2722abe13703c3750779a2b7a43eea3cb8",
+      "legacy": {
+        "success": true,
+        "time_s": 52.19000000001782,
+        "energy_wh": 3.1102523574399674,
+        "max_tracking_error_m": 0.008276311056083974
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 31.765999999993273,
+        "energy_wh": 1.893450104695072,
+        "max_tracking_error_m": 0.008356441768353148,
+        "reference_metrics": {
+          "source_waypoints": 18.0,
+          "retained_waypoints": 10.0,
+          "speed_bound_m_s": 0.8723747281858854,
+          "acceleration_bound_m_s2": 1.1999999999975999,
+          "path_length_m": 13.921482403227024,
+          "required_stops": 2.0,
+          "original_line_fallbacks": 4.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.27380724276683205,
+        "sampled_max_speed_m_s": 0.5236768844694608,
+        "sampled_distance_m": 13.684398625039485
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.10438833973428509,
+        "sampled_max_speed_m_s": 0.8719831222387033,
+        "sampled_distance_m": 13.950498946723304
+      },
+      "time_reduction_fraction": 0.39133933703808343,
+      "energy_reduction_fraction": 0.39122299829922447,
+      "video": {
+        "path": "vault_dark_1250.mp4",
+        "sha256": "b7f16d329a6aeb24bf120cf2cf7e4a7434267c3f815337f319451d31dba9163f",
+        "snapshot": "vault_dark_1250.png",
+        "snapshot_sha256": "17cd51da5e624987be42aa52b783b0851e942dcefc4d6fa36e308d8a05f04cb1"
+      }
+    },
+    {
+      "name": "vault_dark_800",
+      "winner_artifact": "results/cave_v3/vault_dark/winner_0.json",
+      "winner_sha256": "a33cc7cfa1a7e5c1f31fc22febcf838b3d26fdc3ced871bd79cc81911dac36fe",
+      "legacy_result": "results/cave_v3/native/vault_dark_800.json",
+      "legacy_sha256": "8ba9fcd716744647f28e31edcb1b610c5489a427471cce3987ffcd69fa694dee",
+      "smooth_result": "vault_dark_800.json",
+      "smooth_sha256": "b0147ffc2bba0c49a3851b5a053b57cc050d0c2256eb79c8a4c7f38fe4718a43",
+      "legacy": {
+        "success": true,
+        "time_s": 52.19000000001782,
+        "energy_wh": 2.6754276488344826,
+        "max_tracking_error_m": 0.008186796570831153
+      },
+      "smooth": {
+        "success": true,
+        "failure_code": null,
+        "contact": null,
+        "time_s": 31.765999999993273,
+        "energy_wh": 1.6291441132291713,
+        "max_tracking_error_m": 0.008266735455992713,
+        "reference_metrics": {
+          "source_waypoints": 18.0,
+          "retained_waypoints": 10.0,
+          "speed_bound_m_s": 0.8723747281858854,
+          "acceleration_bound_m_s2": 1.1999999999975999,
+          "path_length_m": 13.921482403227024,
+          "required_stops": 2.0,
+          "original_line_fallbacks": 4.0
+        }
+      },
+      "legacy_motion": {
+        "slow_fraction_below_0.1_m_s": 0.27380724276683205,
+        "sampled_max_speed_m_s": 0.5235160795871467,
+        "sampled_distance_m": 13.683915892414847
+      },
+      "smooth_motion": {
+        "slow_fraction_below_0.1_m_s": 0.10438833973428509,
+        "sampled_max_speed_m_s": 0.8718616264824769,
+        "sampled_distance_m": 13.949899065314828
+      },
+      "time_reduction_fraction": 0.39133933703808343,
+      "energy_reduction_fraction": 0.3910715118987097
+    }
+  ],
+  "complete": true,
+  "legacy_control": {
+    "source": "results/cave_v3/native/rescue_dark_1250.json",
+    "path": "legacy_control.json",
+    "sha256": "faa67cea98b45128a0046181add28b6c4180858c0fec409122bfb5d88d4f6dc6",
+    "matches_archive": true,
+    "metric_differences": {
+      "time_s": 0.0,
+      "energy_wh": 0.0,
+      "reference_time_s": 0.0,
+      "max_tracking_error_m": 0.0,
+      "final_error_m": 0.0
+    }
+  },
+  "physics_executions": {
+    "new_smooth": 9,
+    "legacy_control": 1,
+    "with_rendering": 2,
+    "total": 10,
+    "scope": "This comparison only; regression tests and historical executions are separate."
+  },
+  "execution_provenance_end": {
+    "time_utc": "2026-11-29T04:08:21.940651+00:00",
+    "code_sha256": "2d90f297e7f35204bc8dd2324b707f974cc180e785b3ceab35aebe5c95074009",
+    "software": {
+      "python": "3.11.5",
+      "system": "Darwin",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6"
+    }
+  }
+}

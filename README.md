@@ -12,7 +12,9 @@ Requires Python 3.11+. From the repository root:
 
 The newest application is the cave sensor/compute suite. After installing
 `.[dev,sim,reports]`, open `results/cave_v3/inspector.html` to inspect its saved
-maps, paths and BOMs. Native cutaway videos are in `results/cave_v3/native/`.
+maps, paths and BOMs. Improved continuous-flight cutaway videos are in
+`results/cave_path_improvement_v2/`; the original executions remain in
+`results/cave_v3/native/`. See [the path repair and paired comparison](docs/cave_path_improvement.md).
 See [cave commands and model boundaries](docs/cave_experiments.md) before
 comparing the fast search times with native flight times.
 

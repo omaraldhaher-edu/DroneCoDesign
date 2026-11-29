@@ -2,6 +2,7 @@
 
 from dataclasses import asdict, replace
 import json
+from pathlib import Path
 
 import pytest
 
@@ -71,6 +72,13 @@ def test_failed_fast_model_artifact_is_ineligible(recorded_branch, tmp_path):
         load_artifact(_write_artifact(tmp_path, payload))
 
 
+def test_invalid_recorded_map_cannot_be_cast_into_free_space(recorded_branch,tmp_path):
+    payload=json.loads(json.dumps(recorded_branch))
+    payload["outcome"]["map_cells"][0][0][0]=.5
+    with pytest.raises(ValueError,match="map"):
+        load_artifact(_write_artifact(tmp_path,payload))
+
+
 def test_native_branch_pilot_tracks_saved_estimates(recorded_branch, tmp_path):
     pytest.importorskip("mujoco")
     artifact = load_artifact(_write_artifact(tmp_path, recorded_branch))
@@ -83,6 +91,41 @@ def test_native_branch_pilot_tracks_saved_estimates(recorded_branch, tmp_path):
     np.testing.assert_allclose(outcome.trajectory[-1][1:4],
                                recorded_branch["outcome"]["estimated_trajectory"][-1][1:4],
                                atol=.25)
+
+
+def test_smooth_native_execution_is_faster_and_legacy_remains_available(recorded_branch,tmp_path):
+    pytest.importorskip("mujoco")
+    artifact=load_artifact(_write_artifact(tmp_path,recorded_branch))
+    legacy=verify_flight(artifact,trajectory_mode="legacy")
+    smooth=verify_flight(artifact,trajectory_mode="smooth")
+    assert legacy.success and smooth.success
+    assert smooth.time_s<legacy.time_s*.85
+    assert smooth.contact is None
+    assert smooth.fidelity!=legacy.fidelity
+    assert smooth.reference_metrics["speed_bound_m_s"]<=.9+1e-9
+    assert smooth.reference_metrics["acceleration_bound_m_s2"]<=1.2+1e-9
+
+
+def test_search_route_tracks_corners_without_heading_snap():
+    pytest.importorskip("mujoco")
+    source=Path(__file__).resolve().parents[1]/"results/cave_v3/rescue_dark/winner_1.json"
+    outcome=verify_flight(load_artifact(source))
+    assert outcome.success and outcome.contact is None
+    assert outcome.max_tracking_error_m<.025
+    samples=np.asarray(outcome.trajectory)
+    assert np.linalg.norm(samples[:,8:11],axis=1).max()<.95
+
+
+def test_large_midflight_tracking_error_cannot_pass_on_endpoint_alone(monkeypatch):
+    pytest.importorskip("mujoco")
+    from sim.codesign_sim import tracking_controller
+    original=tracking_controller.TrackingController
+    def unslewed(model,design,**kwargs):return original(model,design)
+    monkeypatch.setattr(tracking_controller,"TrackingController",unslewed)
+    source=Path(__file__).resolve().parents[1]/"results/cave_v3/rescue_dark/winner_1.json"
+    outcome=verify_flight(load_artifact(source))
+    assert outcome.max_tracking_error_m>.5
+    assert not outcome.success and outcome.failure_code=="TRACKING_LIMIT"
 
 
 def test_native_contact_is_a_failure_even_when_source_is_marked_successful(recorded_branch, tmp_path):

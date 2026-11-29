@@ -25,7 +25,13 @@ def _vee(m):
 
 class QuadController:
     def __init__(self, model: mujoco.MjModel, design: DroneDesign,
-                 kp=6.0, kd=4.0, k_att=9.0, k_rate=np.array([28.0, 28.0, 12.0])):
+                 kp=6.0, kd=4.0, k_att=9.0, k_rate=np.array([28.0, 28.0, 12.0]),
+                 yaw_rate_limit=None):
+        if yaw_rate_limit is not None and (not math.isfinite(yaw_rate_limit) or yaw_rate_limit<=0):
+            raise ValueError("yaw_rate_limit must be positive radians per second")
+        self.yaw_rate_limit=yaw_rate_limit
+        self._heading_dt=float(model.opt.timestep)
+        self._last_yaw=0.0
         bid = model.body("quad").id
         self.mass = float(model.body_subtreemass[bid])
         # Full inertia matrix in the body frame.
@@ -51,7 +57,14 @@ class QuadController:
         z_d = a_cmd / np.linalg.norm(a_cmd)
 
         # Racing-style heading: face along the reference velocity.
-        yaw = math.atan2(v_r[1], v_r[0]) if np.linalg.norm(v_r[:2]) > 0.5 else self._last_yaw
+        if self.yaw_rate_limit is None:
+            # Preserve the historical racing policy for existing experiments.
+            yaw = math.atan2(v_r[1], v_r[0]) if np.linalg.norm(v_r[:2]) > 0.5 else self._last_yaw
+        else:
+            target=math.atan2(v_r[1],v_r[0]) if np.linalg.norm(v_r[:2])>.05 else self._last_yaw
+            difference=math.atan2(math.sin(target-self._last_yaw),math.cos(target-self._last_yaw))
+            step=self.yaw_rate_limit*self._heading_dt
+            yaw=self._last_yaw+float(np.clip(difference,-step,step))
         self._last_yaw = yaw
         x_c = np.array([math.cos(yaw), math.sin(yaw), 0.0])
         y_d = np.cross(z_d, x_c)

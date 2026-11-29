@@ -89,3 +89,22 @@ def test_tracking_feedforward_tracks_rotating_heading_and_stays_bounded():
     assert rates[2] == pytest.approx(2., abs=.001)
     _, rates = ctrl.position_controller(p, -velocity, rotation, (p, -velocity, np.zeros(3)))
     assert np.isfinite(rates).all() and np.linalg.norm(rates) <= 12.000001
+
+
+def test_optional_heading_slew_does_not_snap_at_speed_threshold_or_wrap():
+    np=pytest.importorskip("numpy");mujoco=pytest.importorskip("mujoco")
+    from sim.codesign_sim.drone_model import DroneDesign,build_mjcf
+    from sim.codesign_sim.tracking_controller import TrackingController
+    design=DroneDesign();model=mujoco.MjModel.from_xml_string(build_mjcf(design))
+    ctrl=TrackingController(model,design,yaw_rate_limit=1.)
+    point=np.array([0.,0.,2.]);previous=0.
+    for velocity in ([.49,0,0],[0,.51,0],[-.6,0,0],[0,-.6,0]):
+        velocity=np.array(velocity)
+        ctrl.position_controller(point,velocity,np.eye(3),(point,velocity,np.zeros(3)))
+        difference=math.atan2(math.sin(ctrl._last_yaw-previous),math.cos(ctrl._last_yaw-previous))
+        assert abs(difference)<=model.opt.timestep+1e-12
+        previous=ctrl._last_yaw
+    ctrl._last_yaw=math.pi-.0005
+    velocity=np.array([-1.,-.001,0.])
+    ctrl.position_controller(point,velocity,np.eye(3),(point,velocity,np.zeros(3)))
+    assert ctrl._last_yaw>math.pi-.0005  # Follow the short turn across +/-pi.

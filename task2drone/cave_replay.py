@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 import hashlib
 import json
 import math
@@ -23,17 +23,20 @@ from .cave import BACKEND, FIDELITY, CaveBehavior, cave_catalog, cave_mission, c
 from .cave_world import CaveSpec, CaveWorld
 from .models import EvaluationRequest, ResolvedVehicle
 from .provenance import identifier
+from .cave_trajectory import SmoothWaypointReference
 
 
 FLIGHT_FORMAT = "task2drone-cave-flight-v1"
 NATIVE_FORMAT = "task2drone-cave-native-v1"
 NATIVE_FIDELITY = "mujoco-4.0.0-retimed-estimated-waypoints-state-feedback-v1"
+SMOOTH_FIDELITY = "mujoco-4.0.0-c2-measured-corridor-slew-heading-state-feedback-v2"
 TURNOVER_S = 1.20
 MAX_SPEED_M_S = 0.50
 MAX_ACCELERATION_M_S2 = 1.50
 SETTLE_S = 1.0
 FINAL_ERROR_M = 0.25
 FINAL_SPEED_M_S = 0.30
+SMOOTH_TRACKING_LIMIT_M = 0.05
 _COLLISION_GROUP = 3
 _CUTAWAY_GROUP = 4
 
@@ -45,6 +48,8 @@ class CaveFlightArtifact:
     behavior: CaveBehavior
     estimated_path: np.ndarray
     source_sha256: str
+    measured_cells: np.ndarray | None = None
+    events: tuple[tuple[str, float], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -72,6 +77,7 @@ class CaveNativeOutcome:
         "time_s", "x_m", "y_m", "z_m", "quat_w", "quat_x", "quat_y", "quat_z",
         "vx_m_s", "vy_m_s", "vz_m_s",
     )
+    reference_metrics: dict[str, float] = field(default_factory=dict)
 
 
 def load_artifact(path: Path) -> CaveFlightArtifact:
@@ -110,7 +116,32 @@ def load_artifact(path: Path) -> CaveFlightArtifact:
     if not np.allclose(path[0, 1:], CaveWorld.generate(spec).start, atol=1e-8, rtol=0.0):
         raise ValueError("recorded estimates do not start at the cave entry")
     path.setflags(write=False)
-    return CaveFlightArtifact(request, spec, behavior, path, hashlib.sha256(raw).hexdigest())
+    cells=None
+    if "map_cells" in outcome:
+        cells=np.asarray(outcome["map_cells"])
+        if cells.shape!=CaveWorld.generate(spec).shape or not np.isin(cells,(-1,0,1)).all():
+            raise ValueError("recorded map must contain unknown/free/occupied cave voxels")
+        cells=cells.astype(np.int8)
+        cells.setflags(write=False)
+    events=tuple((str(event["phase"]),float(event["time_s"])) for event in outcome.get("events",[]))
+    if any(not math.isfinite(t) or t<0 for _,t in events):raise ValueError("invalid mission event time")
+    return CaveFlightArtifact(request, spec, behavior, path, hashlib.sha256(raw).hexdigest(),cells,events)
+
+
+def create_reference(artifact: CaveFlightArtifact,trajectory_mode="smooth"):
+    if trajectory_mode=="legacy":return WaypointReference(artifact.estimated_path[:,1:])
+    if trajectory_mode!="smooth":raise ValueError("trajectory mode must be smooth or legacy")
+    if artifact.measured_cells is None:
+        raise ValueError("smooth execution requires a saved measured map; use --trajectory legacy for older artifacts")
+    stops=[];keep=[]
+    for phase,time in artifact.events:
+        i=int(np.clip(np.searchsorted(artifact.estimated_path[:,0],time,side="right")-1,0,len(artifact.estimated_path)-1))
+        if phase=="first_bearing":keep.append(i)
+        if phase=="target_confirmed_return":stops.append(i)
+    vehicle=artifact.request.vehicle
+    return SmoothWaypointReference(artifact.estimated_path[:,1:],cells=artifact.measured_cells,
+        resolution=artifact.spec.resolution_m,radius=vehicle.arm_length_m+vehicle.propeller_diameter_m/2+.008,
+        stop_indices=stops,keep_indices=keep)
 
 
 class WaypointReference:
@@ -230,7 +261,7 @@ def _cave_mjcf(vehicle: ResolvedVehicle, world: CaveWorld, *, cutaway: bool = Fa
 class _CaveVideo:
     """Render native poses and a visual-only cutaway of the collision world."""
 
-    def __init__(self, mujoco, model, world, path: Path, fps: int, reference: WaypointReference):
+    def __init__(self, mujoco, model, world, path: Path, fps: int, reference,original_route=None):
         import imageio.v2 as imageio
         from PIL import Image, ImageDraw, ImageFont
 
@@ -241,6 +272,7 @@ class _CaveVideo:
         self.fps = fps
         self.frame_index = 0
         self.reference = reference
+        self.original_route=reference.waypoints if original_route is None else original_route
         self.trail: list[np.ndarray] = []
         self.renderer = mujoco.Renderer(model, height=544, width=960)
         self.options = mujoco.MjvOption()
@@ -266,6 +298,7 @@ class _CaveVideo:
         color = np.asarray(rgba, dtype=np.float32)
         kind = self.mujoco.mjtGeom.mjGEOM_CAPSULE
         for source, destination in zip(points[:-1], points[1:]):
+            if np.linalg.norm(destination-source)<1e-10:continue
             if scene.ngeom >= scene.maxgeom:
                 break
             geom = scene.geoms[scene.ngeom]
@@ -278,7 +311,9 @@ class _CaveVideo:
         draw.rectangle((0, 0, 960, 81), fill="#0c1420")
         title = "Cave navigation" if self.task == "navigate" else "Cave inspection"
         draw.text((28, 13), title, font=self.display, fill="#f2f7fb")
-        draw.text((29, 51), "MuJoCo 4.0  |  Retimed sensor-estimated waypoints  |  State feedback",
+        subtitle=("MuJoCo 4.0  |  C2 sensor-route execution  |  State feedback" if isinstance(self.reference,SmoothWaypointReference)
+                  else "MuJoCo 4.0  |  Legacy stopped-waypoint execution  |  State feedback")
+        draw.text((29, 51), subtitle,
                   font=self.body, fill="#acbbce")
         draw.text((424, 22), f"Native time  {data.time:05.1f} s", font=self.body, fill="#e8f4fd")
         draw.text((625, 22), f"Altitude  {float(data.qpos[2]):.2f} m", font=self.body, fill="#e8f4fd")
@@ -287,7 +322,7 @@ class _CaveVideo:
         if progress > 0:
             draw.rounded_rectangle((780, 27, 780 + 147 * progress, 35), radius=4, fill="#54d9e3")
         draw.rectangle((0, 506, 960, 544), fill="#0c1420")
-        for left, color, label in ((28, "#aebacc", "Saved route"), (164, "#21dbe8", "Native flight")):
+        for left, color, label in ((28, "#aebacc", "Original grid route"), (260, "#21dbe8", "Native flight")):
             draw.line((left, 526, left + 23, 526), fill=color, width=3)
             draw.text((left + 29, 517), label, font=self.body, fill="#ced8e8")
         draw.text((671, 517), "Visual cutaway · full rock geometry in physics",
@@ -299,7 +334,7 @@ class _CaveVideo:
         self.frame_index += 1
         self.trail.append(data.qpos[:3].copy())
         self.renderer.update_scene(data, camera="overview", scene_option=self.options)
-        self._line(self.reference.waypoints, (0.82, 0.86, 0.94, 0.55), 0.019)
+        self._line(self.original_route, (0.82, 0.86, 0.94, 0.55), 0.019)
         self._line(self.trail[::4], (0.03, 0.92, 1.0, 1.0), 0.026)
         image = self.image.fromarray(self.renderer.render())
         self._annotate(data, image)
@@ -338,7 +373,8 @@ def _first_contact(model, data):
     return None
 
 
-def verify_flight(artifact: CaveFlightArtifact, *, video_path: Path | None = None, fps: int = 20) -> CaveNativeOutcome:
+def verify_flight(artifact: CaveFlightArtifact, *, video_path: Path | None = None, fps: int = 20,
+                  trajectory_mode: str = "smooth") -> CaveNativeOutcome:
     """Fly the saved estimated route using native dynamics and true state feedback."""
     if type(fps) is not int or not 1 <= fps <= 60:
         raise ValueError("video fps must be an integer in [1, 60]")
@@ -352,14 +388,22 @@ def verify_flight(artifact: CaveFlightArtifact, *, video_path: Path | None = Non
     usable = vehicle.battery_energy_wh * (1.0 - request.mission.energy_reserve_fraction)
     extra_power = installed_power_w(vehicle.components.frame_id)
     world = CaveWorld.generate(artifact.spec)
-    reference = WaypointReference(artifact.estimated_path[:, 1:])
+    reference = create_reference(artifact,trajectory_mode)
+    fidelity=SMOOTH_FIDELITY if trajectory_mode=="smooth" else NATIVE_FIDELITY
+    reference_metrics={"source_waypoints":float(len(artifact.estimated_path)),"retained_waypoints":float(len(reference.waypoints))}
+    if isinstance(reference,SmoothWaypointReference):
+        reference_metrics.update(speed_bound_m_s=reference.speed_bound_m_s,
+            acceleration_bound_m_s2=reference.acceleration_bound_m_s2,path_length_m=reference.path_length_m,
+            required_stops=float(len(reference.stop_indices)),
+            original_line_fallbacks=float(sum(not v for v in reference.clearance_verified)),
+            yaw_rate_limit_rad_s=1.0,max_tracking_limit_m=SMOOTH_TRACKING_LIMIT_M)
     xml, boxes = _cave_mjcf(vehicle, world, cutaway=video_path is not None)
     source_id = identifier(request)
     try:
         model = mujoco.MjModel.from_xml_string(xml)
         data = mujoco.MjData(model)
         design = vehicle_to_design(vehicle)
-        controller = TrackingController(model, design)
+        controller = TrackingController(model, design,**({"yaw_rate_limit":1.0} if trajectory_mode=="smooth" else {}))
         hover = vehicle.total_mass_kg * 9.81 / 4.0
         data.act[:] = min(hover, controller.fmax)
         data.ctrl[:] = data.act
@@ -368,8 +412,9 @@ def verify_flight(artifact: CaveFlightArtifact, *, video_path: Path | None = Non
         return CaveNativeOutcome(
             source_id, artifact.source_sha256, False, "SIMULATOR_ERROR", str(exc),
             0.0, reference.end_time_s, 0.0, usable, 0.0, 0.0, 0.0, 0.0, 0.0, None, [], boxes,
+            fidelity=fidelity,reference_metrics=reference_metrics,
         )
-    writer = _CaveVideo(mujoco, model, world, video_path, fps, reference) if video_path else None
+    writer = _CaveVideo(mujoco, model, world, video_path, fps, reference,artifact.estimated_path[:,1:]) if video_path else None
     dt = float(model.opt.timestep)
     final = reference.waypoints[-1]
     finish_time = reference.end_time_s + SETTLE_S
@@ -433,13 +478,15 @@ def verify_flight(artifact: CaveFlightArtifact, *, video_path: Path | None = Non
             failure_code, failure_message = "ENERGY_LIMIT", "Estimated native flight exceeded usable battery energy"
         elif max_time < finish_time:
             failure_code, failure_message = "TIME_LIMIT", "Retimed path and settling exceeded the mission deadline"
+        elif trajectory_mode=="smooth" and error_max>SMOOTH_TRACKING_LIMIT_M:
+            failure_code, failure_message = "TRACKING_LIMIT", "Native midflight tracking error exceeded 0.05 m"
         elif error_m > FINAL_ERROR_M or speed_m_s > FINAL_SPEED_M_S:
             failure_code, failure_message = "TRACKING_LIMIT", "Native final position or settling speed missed tolerance"
     return CaveNativeOutcome(
         source_id, artifact.source_sha256, failure_code is None, failure_code, failure_message,
         last[0], reference.end_time_s, energy, usable, error_m, speed_m_s,
         math.sqrt(error_sum / max(1, sample_count)), error_max, sat_count / max(1, sample_count),
-        contact, trajectory, boxes,
+        contact, trajectory, boxes,fidelity=fidelity,reference_metrics=reference_metrics,
     )
 
 
@@ -451,6 +498,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="write the verification result and native trajectory")
     parser.add_argument("--video", type=Path, help="also render a native cutaway MP4")
     parser.add_argument("--fps", type=int, default=20)
+    parser.add_argument("--trajectory",choices=("smooth","legacy"),default="smooth",
+                        help="C2 corridor-checked execution (default) or the archived full-stop reference")
     args = parser.parse_args()
     if args.check and (args.verify or args.output or args.video):
         parser.error("--check cannot be combined with verification or rendering")
@@ -470,7 +519,7 @@ def main() -> int:
             args.video.resolve(), args.video.with_suffix(".png").resolve(),
         ):
             raise ValueError("native JSON, video and snapshot require distinct output paths")
-        outcome = verify_flight(artifact, video_path=args.video, fps=args.fps)
+        outcome = verify_flight(artifact, video_path=args.video, fps=args.fps,trajectory_mode=args.trajectory)
         payload = asdict(outcome)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

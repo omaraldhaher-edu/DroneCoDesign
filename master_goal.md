@@ -209,7 +209,7 @@ This file is intentionally self-contained so Codex can make progress even if the
   - [x] First live bench-catalog matrix: 36 searches, 12 full reference enumerations, 3 budgets, 3 courses plus payload ablation, and finer-pace finalist sensitivity. See `docs/bench_experiments.md`.
   - [x] Validate frozen finalists on 20 common disturbed draws plus physics/stress checks; then train conservative retiming on separate scenarios and score on a fresh held-out split. See `docs/validation_experiments.md`.
 - [ ] Demonstrate meaningful task/budget-dependent hardware selection and quantified co-design benefit that survives controller refinement and independent validation.
-  - Bench and joint studies show different budget/course/payload BOMs. Nominal gains do not uniformly survive physical uncertainty: independently trained retiming reveals reliability/time/energy trade-offs, with no universal hardware winner. Catalog-wide robust co-design remains open.
+  - Bench and joint studies show different budget/course/payload BOMs. Nominal gains do not uniformly survive physical uncertainty: independently trained retiming reveals reliability/time/energy trade-offs, with no universal hardware winner. The pulled reliability study covers all 20 eligible designs at 0.3 kg / 0.50 m and retains a 13-way training tie; the retimed nominal winner finishes 38/40 fresh draws. See `docs/reliable_hardware_experiments.md`. Wider task coverage and uncertainty-aware path/gain training remain open.
 - [x] Produce traceable simulation time/estimated-energy/cost plots, convergence, BOMs, representative trajectories and a reproducible presentation evidence package. Physical calibration is outside this simulation-only scope.
 - [ ] Reconcile these acceptance criteria with the original course proposal if it becomes available. The referenced proposal DOCX and proposal slides are not present in this checkout; `../../dronecodesign.pdf` is a background research paper, not that proposal.
 
@@ -295,3 +295,20 @@ full hardware catalog; integrate actual estimation and raw sensing with native
 control; extend delivery/energy/geometry tasks; then a configuration editor and
 coupled multi-drone load sharing. `docs/next_experiments.md` records the readiness
 gates. This checkpoint supplies presentation evidence; the project is ongoing.
+
+## 15. Cave flight-path repair, 2026-11-28
+
+Native cave execution now removes redundant grid points within a measured-free
+corridor and follows C2 quintic curves with shared through-velocities. Required
+inspection and turnaround poses remain stops. Speed/acceleration are bounded;
+unknown space cannot certify a shortcut. Heading changes are limited to 1 rad/s
+instead of snapping at the racing controller's velocity threshold. Native
+scoring also rejects more than 5 cm of midflight tracking error.
+
+The paired nine-route comparison and two new native videos are in
+`results/cave_path_improvement_v2`. The first smoothing attempt exposed large
+heading-induced overshoots; its raw evidence is preserved separately in
+`results/cave_path_development_v1`. See `docs/cave_path_improvement.md` for
+measured results and reproduction. Historical hardware rankings, fast-model
+sensor-policy results and held-out failures remain unchanged. This is better
+native route execution, not a closed-loop native sensing/SLAM implementation.

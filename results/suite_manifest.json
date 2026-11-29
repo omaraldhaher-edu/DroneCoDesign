@@ -11,6 +11,10 @@
     "physics_rollouts": 3456
   },
   "files": {
+    "candidate_2_pace_training.json": {
+      "bytes": 46129,
+      "sha256": "9beb19d2a1131d0319aa803bf0c8896e376f3872d745591dc2fa905d7238e1e9"
+    },
     "cave_development_v3/README.md": {
       "bytes": 357,
       "sha256": "444e3269bd969efac30f1ae32bacf29fcfa486b2360fde7ac258271a10e60cc7"
@@ -22,6 +26,158 @@
     "cave_development_v3/flights.jsonl": {
       "bytes": 37851,
       "sha256": "b07af8b126639029f0e6c17f505c83624232a98a2d4a5aa843737f3176a79792"
+    },
+    "cave_path_development_v1/legacy_control.json": {
+      "bytes": 547236,
+      "sha256": "faa67cea98b45128a0046181add28b6c4180858c0fec409122bfb5d88d4f6dc6"
+    },
+    "cave_path_development_v1/manifest.json": {
+      "bytes": 24220,
+      "sha256": "af97e5e66f82af8fc35bd14563a0ca2664d3862940ea23a9ef0f2fd7c9369b4c"
+    },
+    "cave_path_development_v1/passage_dark_1250.json": {
+      "bytes": 164453,
+      "sha256": "8fe0bba0fee87980745a0d3c5f8f4fd0689719ee550442abecafe2b56591959e"
+    },
+    "cave_path_development_v1/passage_dark_800.json": {
+      "bytes": 167395,
+      "sha256": "977aea924d08fd2e19263d461a540ea16150169f92d72a7a37fe2b3b23ca30df"
+    },
+    "cave_path_development_v1/rescue_bright_1250.json": {
+      "bytes": 300365,
+      "sha256": "e044bb47fe923f26f8873b8781e2525137791d73a19f8e68219b29ef457037b0"
+    },
+    "cave_path_development_v1/rescue_bright_450.json": {
+      "bytes": 292589,
+      "sha256": "8ff0de902a216533de53a8422deb26c8c6d4be4ed654970976e1ef0175aa7d0a"
+    },
+    "cave_path_development_v1/rescue_bright_800.json": {
+      "bytes": 288483,
+      "sha256": "a827b99786c8e09cbf0d98f194c3ade3c44d5f41112fa246e68cadb59f4fa96d"
+    },
+    "cave_path_development_v1/rescue_dark_1250.json": {
+      "bytes": 300365,
+      "sha256": "a60f1e13366aea1268a1b80ae32cf5a3b5e9202f5c984bacf3e94eb7bc2b3aa6"
+    },
+    "cave_path_development_v1/rescue_dark_1250.mp4": {
+      "bytes": 763024,
+      "sha256": "7c3d142dcf86ebc05b77aadf6d5d024c35c62bb7cbe8f09d81c4b7121136e080"
+    },
+    "cave_path_development_v1/rescue_dark_1250.png": {
+      "bytes": 66218,
+      "sha256": "3ecff02381469ad6fdc5d3b18a09d5e70d18c7c9ce1d43a725eea127647b08ab"
+    },
+    "cave_path_development_v1/rescue_dark_800.json": {
+      "bytes": 292660,
+      "sha256": "3f34d6e8c47e743abaa6bdaf63c12dfb3c3c0b1bc5b1ab1e2d51844fef3409b8"
+    },
+    "cave_path_development_v1/route_speed.png": {
+      "bytes": 199164,
+      "sha256": "cfd121fc9ad3b4b97644d8c2f077851ca6af952816c400d71a76c852c5715a2d"
+    },
+    "cave_path_development_v1/route_speed.svg": {
+      "bytes": 104910,
+      "sha256": "0038f81a44832773c6420a29f8fb90d77f08010e9a153b143ca4efd0d2edfd88"
+    },
+    "cave_path_development_v1/time_energy.png": {
+      "bytes": 133805,
+      "sha256": "b65154dad48349a96611c153cfc6468e6fd8fb0da54b294ac43e96ed583aa5d7"
+    },
+    "cave_path_development_v1/time_energy.svg": {
+      "bytes": 101030,
+      "sha256": "0655d2ad8700a957da86ebfc5f2cea103a1e0e9ce0ff05a97919fe8c6d5ecd51"
+    },
+    "cave_path_development_v1/vault_dark_1250.json": {
+      "bytes": 199949,
+      "sha256": "dc06a3be9dd939e7ec47daffd07b3b2722abe13703c3750779a2b7a43eea3cb8"
+    },
+    "cave_path_development_v1/vault_dark_1250.mp4": {
+      "bytes": 513566,
+      "sha256": "b7f16d329a6aeb24bf120cf2cf7e4a7434267c3f815337f319451d31dba9163f"
+    },
+    "cave_path_development_v1/vault_dark_1250.png": {
+      "bytes": 61361,
+      "sha256": "17cd51da5e624987be42aa52b783b0851e942dcefc4d6fa36e308d8a05f04cb1"
+    },
+    "cave_path_development_v1/vault_dark_800.json": {
+      "bytes": 199965,
+      "sha256": "b0147ffc2bba0c49a3851b5a053b57cc050d0c2256eb79c8a4c7f38fe4718a43"
+    },
+    "cave_path_improvement_v2/legacy_control.json": {
+      "bytes": 547236,
+      "sha256": "faa67cea98b45128a0046181add28b6c4180858c0fec409122bfb5d88d4f6dc6"
+    },
+    "cave_path_improvement_v2/manifest.json": {
+      "bytes": 25127,
+      "sha256": "c1a1003eeb067e812a2ac3ea2961e526f80dfb7ae366fefb3d2bfa5341b6955d"
+    },
+    "cave_path_improvement_v2/passage_dark_1250.json": {
+      "bytes": 164536,
+      "sha256": "50c91d065b5acf8b8bdc1f5731cbdfad195af59d5c43067de88e474bfc7e745a"
+    },
+    "cave_path_improvement_v2/passage_dark_800.json": {
+      "bytes": 167558,
+      "sha256": "14f8e0026daaa5085d62bcda1736c5d21829071ee9c23211f7d1b70310795547"
+    },
+    "cave_path_improvement_v2/rescue_bright_1250.json": {
+      "bytes": 301253,
+      "sha256": "1a9c100e9d2180401a39a95ab29eea45bc653454694a1a63f3eeaec6f79fd9fa"
+    },
+    "cave_path_improvement_v2/rescue_bright_450.json": {
+      "bytes": 293496,
+      "sha256": "3a037669f09d1bff39cabf859fb1de6ca4fda15e93b3776f37aae5b784b74536"
+    },
+    "cave_path_improvement_v2/rescue_bright_800.json": {
+      "bytes": 290073,
+      "sha256": "aca83c19a0d108e02840e339c3457fd1fd8d3cace0179014f8e50b67b435e364"
+    },
+    "cave_path_improvement_v2/rescue_dark_1250.json": {
+      "bytes": 301253,
+      "sha256": "a521dfde8eecc9cb2dd4225113387fddadbf8e1b007981cb8fa3028872c96a28"
+    },
+    "cave_path_improvement_v2/rescue_dark_1250.mp4": {
+      "bytes": 702599,
+      "sha256": "2379b1916f9f35c7a1aca3b18d1e6f45e2d969056a60ec29d68f4ef7b776fa94"
+    },
+    "cave_path_improvement_v2/rescue_dark_1250.png": {
+      "bytes": 63850,
+      "sha256": "22962f61dd6453d36e6a65552bdda5f8b56d643351cce7865d4f311d53355a2d"
+    },
+    "cave_path_improvement_v2/rescue_dark_800.json": {
+      "bytes": 294352,
+      "sha256": "033d8a88319a96059c52c981f0f259a1e8f9f16dc7f211c42867a20b929c4392"
+    },
+    "cave_path_improvement_v2/route_speed.png": {
+      "bytes": 246993,
+      "sha256": "0d58e272a688e6c240428774c89863068265762292954068f1f8ae42355937c4"
+    },
+    "cave_path_improvement_v2/route_speed.svg": {
+      "bytes": 103791,
+      "sha256": "6229b6704d0297008ee5331a476da6b55cfc5f75fce55d9aac43c2ccfb0b13f4"
+    },
+    "cave_path_improvement_v2/time_energy.png": {
+      "bytes": 133069,
+      "sha256": "e5a9cb924aa933f0d4ebe2f626abecae5a53a28ca2209804fd6234f553a3efd2"
+    },
+    "cave_path_improvement_v2/time_energy.svg": {
+      "bytes": 101030,
+      "sha256": "1301fb17ebce100266961e58807cb27620afa2873df9b560b11cf081d1ab0300"
+    },
+    "cave_path_improvement_v2/vault_dark_1250.json": {
+      "bytes": 199623,
+      "sha256": "cf0d72cbbe6ac3f68569761510a05e9ad6bcb0059770c43d980b03881b87242e"
+    },
+    "cave_path_improvement_v2/vault_dark_1250.mp4": {
+      "bytes": 515802,
+      "sha256": "f8a22598c6e7096ff6a0c2973c70d0ddfacc1866fba8647a16fb789393889ea2"
+    },
+    "cave_path_improvement_v2/vault_dark_1250.png": {
+      "bytes": 61376,
+      "sha256": "38bc8451c4e6f68928dbdbf17fcbdf998ef1891c81f08148d44347c48c3b2082"
+    },
+    "cave_path_improvement_v2/vault_dark_800.json": {
+      "bytes": 199720,
+      "sha256": "0525f6481e76d91c5fa8ddb2153e5c1af49691bc03eb325b561a0a286d67fb6f"
     },
     "cave_v2/REVISION.md": {
       "bytes": 499,
@@ -930,6 +1086,50 @@
     "race_collision_audit_v1/summary.json": {
       "bytes": 483,
       "sha256": "4c7221295fded600b4fa3e4aa6daa9fcf3f6e3e0abeee9d046832eade2b33f53"
+    },
+    "reliable_hardware_v1/figures/holdout.png": {
+      "bytes": 185725,
+      "sha256": "8dd7e2559dd3b396b7382f68109ef0123f8f3e5ce79a5a9b71f76e78eecb8487"
+    },
+    "reliable_hardware_v1/figures/holdout.svg": {
+      "bytes": 120393,
+      "sha256": "e80687c153fbf1375bf6c5de7c5995becd01d6bf0c00006b128c8a178f891431"
+    },
+    "reliable_hardware_v1/figures/training.png": {
+      "bytes": 172302,
+      "sha256": "86537f656bbb7c4b54ac8f23ed4ef2d2254c6ebf47670160e195761959ec784b"
+    },
+    "reliable_hardware_v1/figures/training.svg": {
+      "bytes": 152301,
+      "sha256": "01782fc921b5be2bb8cfad4345262238e766ee53039c8021d89237be3db3af8c"
+    },
+    "reliable_hardware_v1/holdout.jsonl": {
+      "bytes": 390758,
+      "sha256": "698e66d4f05155c11844202dced4e6c0ec328807c8f91e35ffc3267539df9eb9"
+    },
+    "reliable_hardware_v1/holdout_summary.json": {
+      "bytes": 13518,
+      "sha256": "cc9d073f518ec6493ac73f5180e590a01933aa3cc410e0a2f3a2aae12fae4c87"
+    },
+    "reliable_hardware_v1/manifest.json": {
+      "bytes": 1288,
+      "sha256": "5364d0c9f068af7af51f028d5901b76b918e2b68447e795493f45a5256ca5173"
+    },
+    "reliable_hardware_v1/plans.json": {
+      "bytes": 49125,
+      "sha256": "b9b1ef230691e84e6d8f1aadd98a4e7e246bac35eced9115072bf42085961299"
+    },
+    "reliable_hardware_v1/protocol.json": {
+      "bytes": 20992,
+      "sha256": "0897acbd188e1f3572e35a6195e4b75318658e365c91f66da81d9f21581838da"
+    },
+    "reliable_hardware_v1/selection.json": {
+      "bytes": 19946,
+      "sha256": "bdc366bb77eaa79a1042a7a8f07e62adecd7eb6f6d73a6f76222b7930401dd7c"
+    },
+    "reliable_hardware_v1/training.jsonl": {
+      "bytes": 428081,
+      "sha256": "8eae3125bd4e7d0ad1baeae846df9caad1f944b9d30bd9df4f5e1efab0edea77"
     },
     "validation_v1/flights.jsonl": {
       "bytes": 118704,

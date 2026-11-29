@@ -141,8 +141,14 @@ turn time consume hover energy. It is a controlled fast surrogate, not MuJoCo.
 Cave missions begin at the entry hover; takeoff and landing are outside this
 task boundary. Search returns to that hover, rather than landing.
 
-Independent native verification takes the saved sensor-estimated route and
-retimes it to at most 0.50 m/s using smooth stops. MuJoCo then flies the quad
+The archived V3 native verification takes the saved sensor-estimated route and
+retimes it to at most 0.50 m/s using full stops. The current default instead
+uses C2 continuous segments, measured-corridor simplification, a 0.90 m/s speed
+cap and 1.20 m/s² acceleration cap, with 1 rad/s heading slew and required
+inspection/turnaround stops. `--trajectory legacy` reproduces the archived
+controller and stopped reference. See [the paired path repair](cave_path_improvement.md)
+for its separate native results and preserved development failure.
+MuJoCo then flies the quad
 with exact resolved mass/diagonal inertia, actuators, controller and rock contact
 checks. It checks reserve, endpoint position and settling speed. This supports
 route tracking and collision feasibility under state feedback; native times
