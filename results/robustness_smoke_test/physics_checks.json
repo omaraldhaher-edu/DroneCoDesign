@@ -1,0 +1,152 @@
+{
+  "1ce3fd2fc80ee1d2ba73e12eeaebca780d537b1f6e69d472f4dd00ccf56d055d": {
+    "derated_hover_vertical_accel_m_s2": -0.9809999999999995,
+    "energy_reserve_termination": "ENERGY_LIMIT",
+    "energy_step_error_wh": 0.0,
+    "estimated_power_at_hover_w": 350.3929627165046,
+    "expected_derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "expected_mass_kg": 1.4294,
+    "expected_power_at_zero_thrust_w": 8.0,
+    "expected_principal_inertia_kg_m2": [
+      0.00309458,
+      0.00309458,
+      0.004232359999999999
+    ],
+    "hover_actuator_command_n": 3.5056035000000003,
+    "hover_vertical_accel_m_s2": 0.0,
+    "lag_command_step_ratio": 0.7999999999999999,
+    "model_mass_kg": 1.4294,
+    "model_principal_inertia_kg_m2": [
+      0.00309458,
+      0.00309458,
+      0.004232359999999999
+    ],
+    "power_at_zero_thrust_w": 8.0,
+    "wind_passive_force_x_n": 0.0296360622475973
+  },
+  "6373974f43847074876d10589de67a2354392a0c1e569a94a616956f318da49b": {
+    "derated_hover_vertical_accel_m_s2": -0.9810000000000004,
+    "energy_reserve_termination": "ENERGY_LIMIT",
+    "energy_step_error_wh": 0.0,
+    "estimated_power_at_hover_w": 200.6374634355259,
+    "expected_derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "expected_mass_kg": 0.9294,
+    "expected_power_at_zero_thrust_w": 8.0,
+    "expected_principal_inertia_kg_m2": [
+      0.00229458,
+      0.00229458,
+      0.0034323599999999998
+    ],
+    "hover_actuator_command_n": 2.2793535,
+    "hover_vertical_accel_m_s2": 0.0,
+    "lag_command_step_ratio": 0.8,
+    "model_mass_kg": 0.9294,
+    "model_principal_inertia_kg_m2": [
+      0.00229458,
+      0.00229458,
+      0.0034323599999999998
+    ],
+    "power_at_zero_thrust_w": 8.0,
+    "wind_passive_force_x_n": 0.03156010701712114
+  },
+  "66091556e1e23f7858deeff805bde601c8a4ef53d2983241e1a2aef8fcb6a327": {
+    "derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "energy_reserve_termination": "ENERGY_LIMIT",
+    "energy_step_error_wh": 0.0,
+    "estimated_power_at_hover_w": 290.43248691691963,
+    "expected_derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "expected_mass_kg": 1.2294,
+    "expected_power_at_zero_thrust_w": 8.0,
+    "expected_principal_inertia_kg_m2": [
+      0.00277458,
+      0.00277458,
+      0.00391236
+    ],
+    "hover_actuator_command_n": 3.0151035000000004,
+    "hover_vertical_accel_m_s2": 0.0,
+    "lag_command_step_ratio": 0.8,
+    "model_mass_kg": 1.2294,
+    "model_principal_inertia_kg_m2": [
+      0.00277458,
+      0.00277458,
+      0.00391236
+    ],
+    "power_at_zero_thrust_w": 8.0,
+    "wind_passive_force_x_n": 0.03029944221314155
+  },
+  "abfb40a51309ccbca4dbc47fe57bfd2c57b186c550b0c76feac3341bb3885d4c": {
+    "derated_hover_vertical_accel_m_s2": -0.9810000000000003,
+    "energy_reserve_termination": "ENERGY_LIMIT",
+    "energy_step_error_wh": 0.0,
+    "estimated_power_at_hover_w": 264.08455997667284,
+    "expected_derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "expected_mass_kg": 1.4014,
+    "expected_power_at_zero_thrust_w": 8.0,
+    "expected_principal_inertia_kg_m2": [
+      0.0049288000000000005,
+      0.0049288000000000005,
+      0.0080608
+    ],
+    "hover_actuator_command_n": 3.4369335000000003,
+    "hover_vertical_accel_m_s2": 0.0,
+    "lag_command_step_ratio": 0.8,
+    "model_mass_kg": 1.4014,
+    "model_principal_inertia_kg_m2": [
+      0.0049288000000000005,
+      0.0049288000000000005,
+      0.0080608
+    ],
+    "power_at_zero_thrust_w": 8.0,
+    "wind_passive_force_x_n": 0.039972274416027874
+  },
+  "ccbd355cf6760e35b371bfcccf6c076f2cad71b50c9f69bcaa000f08ede324e1": {
+    "derated_hover_vertical_accel_m_s2": -0.9809999999999995,
+    "energy_reserve_termination": "ENERGY_LIMIT",
+    "energy_step_error_wh": 0.0,
+    "estimated_power_at_hover_w": 350.3929627165046,
+    "expected_derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "expected_mass_kg": 1.4294,
+    "expected_power_at_zero_thrust_w": 8.0,
+    "expected_principal_inertia_kg_m2": [
+      0.00309458,
+      0.00309458,
+      0.004232359999999999
+    ],
+    "hover_actuator_command_n": 3.5056035000000003,
+    "hover_vertical_accel_m_s2": 0.0,
+    "lag_command_step_ratio": 0.7999999999999999,
+    "model_mass_kg": 1.4294,
+    "model_principal_inertia_kg_m2": [
+      0.00309458,
+      0.00309458,
+      0.004232359999999999
+    ],
+    "power_at_zero_thrust_w": 8.0,
+    "wind_passive_force_x_n": 0.0296360622475973
+  },
+  "f6e1be805317e6a3dec041166e756967b4338e2aa91814ac0290b9590b7c308d": {
+    "derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "energy_reserve_termination": "ENERGY_LIMIT",
+    "energy_step_error_wh": 0.0,
+    "estimated_power_at_hover_w": 233.31012524931452,
+    "expected_derated_hover_vertical_accel_m_s2": -0.9810000000000001,
+    "expected_mass_kg": 1.1116,
+    "expected_power_at_zero_thrust_w": 8.0,
+    "expected_principal_inertia_kg_m2": [
+      0.00292992,
+      0.00292992,
+      0.00441024
+    ],
+    "hover_actuator_command_n": 2.726199,
+    "hover_vertical_accel_m_s2": 0.0,
+    "lag_command_step_ratio": 0.7999999999999999,
+    "model_mass_kg": 1.1116,
+    "model_principal_inertia_kg_m2": [
+      0.00292992,
+      0.00292992,
+      0.00441024
+    ],
+    "power_at_zero_thrust_w": 8.0,
+    "wind_passive_force_x_n": 0.03348164867774777
+  }
+}

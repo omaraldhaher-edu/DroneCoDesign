@@ -1,0 +1,156 @@
+[
+  {
+    "drag_scale": 1.0,
+    "kind": "nominal",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "nominal",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.202718836726934,
+    "kind": "iid",
+    "mass_scale": 0.9536891449932351,
+    "motor_lag_scale": 0.9360407746842375,
+    "scenario_id": "iid-001",
+    "schema_version": "1.0",
+    "thrust_scale": 0.9392416273996159,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      -1.332254878168996,
+      -0.4256885279048719
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "dt-1-ms",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.001,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "dt-0.5-ms",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.0005,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.08,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "mass-plus-8pct",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "thrust-minus-15pct",
+    "schema_version": "1.0",
+    "thrust_scale": 0.85,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.5,
+    "scenario_id": "lag-plus-50pct",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.5,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "drag-plus-50pct",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "wind-plus-x",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      4.0,
+      0.0
+    ]
+  },
+  {
+    "drag_scale": 1.0,
+    "kind": "stress",
+    "mass_scale": 1.0,
+    "motor_lag_scale": 1.0,
+    "scenario_id": "wind-minus-y",
+    "schema_version": "1.0",
+    "thrust_scale": 1.0,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      0.0,
+      -4.0
+    ]
+  },
+  {
+    "drag_scale": 1.5,
+    "kind": "stress",
+    "mass_scale": 1.08,
+    "motor_lag_scale": 1.5,
+    "scenario_id": "combined",
+    "schema_version": "1.0",
+    "thrust_scale": 0.85,
+    "timestep_s": 0.002,
+    "wind_xy_m_s": [
+      4.0,
+      -4.0
+    ]
+  }
+]
