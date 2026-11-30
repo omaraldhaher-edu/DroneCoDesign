@@ -1,0 +1,79 @@
+# RL inner loop: work log
+
+A running record of what was done and why, newest entries at the bottom. The plan is in [PLAN.md](PLAN.md).
+
+## 2026-11-29 (Day 1)
+
+### Branch setup
+
+- Committed the previously uncommitted pure-JAX backend on **`sim-setup`** (commit `8cb61b8`). That covers `jax_quad.py`, `jax_control.py`, `bench_jax_vs_mjx.py`, `docs/jax_vs_mjx.md`, the benchmark JSON, and the README update. Nothing is pushed.
+- Created **`rl-inner-loop`** from `origin/Outer-Loop-Optimization` and merged `sim-setup` into it.
+  - **Decision:** base the work on the teammates' branch so the RL work can reuse their catalog, tracks, perturbation scenarios and archived baselines without copying them. Their branches stay untouched; `rl-inner-loop` is a new branch.
+  - The README conflict was a single hunk. Kept their `### Setup` heading and added the JAX-backend paragraph above it.
+- A read-only worktree of their branch also exists at `../DroneCoDesign-outer-loop`, used for running their tests. No commits there.
+
+### D1.2: Cell export (`rl/export_cell.py` → `rl/data/cell_0.3kg_0.50m.json`, 104 KB)
+
+- Exported the 20 feasible designs of the teammates' reliability cell: 0.3 kg payload, track `technical_gap_v1:0.5`. For each design: mass, inertia, max thrust, arm length, airframe clearance, the tuned plan and its nominal lap time and energy, and the full archived vehicle and mission for MuJoCo replay. Also exported the gate geometry, the i.i.d. perturbation bounds, their 40 exact held-out scenarios, and their held-out summary and selection.
+  - **Decision:** a self-contained JSON means the Colab side needs only JAX and optax, with no `task2drone` or MuJoCo import.
+- **Finding:** thrust-to-weight runs from 5.2 to 7.4 across the 20 designs, and it is unrelated to the tuned controller's ranking.
+  - The highest-T/W design (nominal rank 20, T/W 7.44) has the *slowest* tuned lap, 9.10 s.
+  - The two fastest tuned designs have T/W of only 5.5–5.6.
+  - This is consistent with the motivation for the RL experiment: the tuned tracker isn't converting thrust margin into lap time.
+
+### D1.3: Drag, wind and perturbations in the JAX plant
+
+- **Measured, not guessed:** I probed MuJoCo's fluid forces on each exact vehicle MJCF from their `vehicle_mjcf` and fitted coefficients.
+  - The drag is per-body-axis quadratic, `F_i = -c_i |v_i| v_i`, with zero fit residual.
+  - The per-axis form fits the diagonal probe exactly. A `|v| v_i` form would be 57–71% off.
+  - Example: c ≈ (0.0084, 0.0084, 0.0146) N/(m/s)² for the rank-1 design.
+  - The linear and rotational fluid terms are about 1000× smaller, so they're dropped.
+- Added three optional fields to `jax_quad.QuadParams`: `drag_body` (per-axis drag on airspeed), `wind` and `thrust_eff`. Their defaults are 0, 0 and 1, so existing code and the benchmark are unchanged. Also added `params_from_physical(...)`, which builds params from aggregate mass and inertia as their catalog defines them.
+- Perturbations follow their `apply_scenario` semantics. Mass and inertia, thrust effectiveness (scales the wrench but not the command limit), motor lag, air density and wind change in the plant only; the controller keeps nominal parameters.
+- **Validation (`rl/check_dynamics.py`):** the legacy controller flies the cell track on ranks 1, 7 and 20. JAX is compared against MuJoCo running through their exact `create_sim` + `apply_scenario` path.
+  - Nominal: RMS 0.03–0.2 mm.
+  - Held-out scenario 3003 (1.6 m/s wind, plus drag, lag and mass changes): RMS 0.04–0.26 mm.
+  - Each stress factor alone (mass ×1.08, thrust ×0.85, lag ×1.5, drag ×1.5, wind 4 m/s): RMS ≤ 0.08 mm.
+  - Combined stress diverges at t = 0.21 s. The overloaded drone sags to z ≈ 3 cm at takeoff and touches the floor in MuJoCo. That's a contact effect, not a dynamics mismatch; their scorer ignores floor contact before 2 s.
+  - Drag ablation: with JAX drag off, the error is 89 mm RMS, so the drag term matters.
+
+### D1.4: JAX racing environment (`rl/env.py`)
+
+Decisions:
+
+- **Timing.** The policy runs at 100 Hz. Under it, the rate controller and the semi-implicit Euler dynamics run at 2 ms substeps (×5). This is exactly what MuJoCo `QuadSim` does with `external_action`, which keeps the sim-to-sim check like for like.
+- **Action.** Normalized `[-1, 1]^4` mapped to collective thrust from 0 to 4·fmax and body rates of ±(10, 10, 4) rad/s. These go to the existing `jax_control.rate_controller` and mixer with the *nominal* design. The plant uses the perturbed design, mirroring `apply_scenario`.
+- **Scoring copies `GateRaceTracker`:**
+  - a forward plane crossing inside the opening shrunk by the airframe radius (`arm + prop radius`) on both axes counts;
+  - an in-opening crossing of a different gate fails the attempt (GATE_ORDER);
+  - a lap is gates 0…5 then 0, timed from the first gate-0 crossing, with interpolated crossing times.
+- **Collisions** are geometric, using a sphere of the same airframe radius against the gate bar ring, the posts, the ground (z < 3 cm after 0.3 s) and an out-of-bounds box. The aperture rule already treats the drone as that sphere, so the two rules are consistent.
+  - **Note:** the shrunk opening at the 0.50 m gate is only ±6 cm for the rank-1 frame and ±1.1 cm for the 7-inch rank-20 frame. That is likely why the large frames are slow under the tuned controller, and it's a real precision test for RL.
+- **Observations (43-D):** rotation matrix, body-frame velocity, body rates, altitude; for the next two gates, the body-frame relative position, gate normal and shrunk half-opening; the previous action; an 8-D normalized design descriptor (mass, T/W, inertia, arm, clearance, drag). The design descriptor stays in even for single-design runs, so the same network serves both.
+- **Reward:** progress toward the target gate's centre, +5 per gate, −5 for a crash (which ends the episode), −0.005‖ω‖, and −0.01‖Δa‖². This follows the standard drone-racing PPO formulation (progress, gate bonus, crash, smoothness).
+- **Resets:** 30% start from the standard start, on the pad at rest with identity attitude, the same state as MuJoCo. 70% start mid-track at a random phase, near the path, moving along it at 0–6 m/s, with the next gate as target. These are for exploration only; evaluation always uses the standard start. Each reset samples a design from the allowed set and, if randomization is on, an i.i.d. perturbation.
+- **Check (`rl/smoke_env.py`):** the legacy autopilot, flown *through the RL action interface*, completes an ordered lap in 10.019 s against a 10 s reference, with its first gate at 4.30 s as in the MuJoCo demo, and no crash. CPU throughput is about 0.5 M policy steps/s (×5 physics).
+
+### D1.5: PPO (`rl/ppo.py`, `rl/train.py`, `rl/evaluate.py`)
+
+- PureJaxRL-style PPO: rollout, GAE and minibatch epochs all inside `jit`, with `lax.scan` over several updates per call.
+  - Separate actor and critic tanh MLPs (256, 256), state-independent log-std, running observation normalization, clipped value loss, Adam with linear LR decay, gradient clipping at 0.5.
+  - **Decision:** plain parameter dicts plus `optax` instead of flax. That means fewer Colab dependencies, and checkpoints are numpy pickles that the MuJoCo verifier can load on CPU.
+- Defaults for the GPU: 4096 envs × 64 steps = 262k transitions per update, 4 epochs × 8 minibatches, γ = 0.99, λ = 0.95.
+- `rl/train.py` writes `config.json`, `metrics.jsonl` (per chunk: return, gates per episode, crash breakdown, laps, mean lap time) and `ckpt_latest.pkl`. It runs a periodic deterministic nominal evaluation and keeps `ckpt_best.pkl` (most laps, then fastest). `--init` warm-starts from a checkpoint for fine-tuning.
+- `rl/evaluate.py` runs deterministic flights from the standard start with the 35 s horizon from their `run_flight`, on nominal physics and with `--holdout` on their 40 exact held-out scenarios. Results are per design.
+
+### D1.6: CPU smoke runs
+
+- 3 M steps on the rank-7 design, with randomization: return rose from −9.5 to −3, gates per episode from 0.07 to 0.71, and the crash fraction fell from 1.0 to 0.83 in 1.2 min at about 45 k steps/s on CPU. The loop compiles and learns. The real budget, 150–200 M steps, is for the GPU.
+
+### D1.7: Colab path
+
+- `notebooks/colab_train.ipynb` is generated by `rl/make_notebook.py`. It mounts Drive, gets the code, installs optax, then has cells for M1 (nominal and randomized), the 4 extra seeds, the conditioned policy (2 seeds), finalist fine-tunes and learning curves. Every run writes to `MyDrive/drone_rl_runs/<run>`.
+- Getting the code onto Colab:
+  - **A:** `git clone` the `rl-inner-loop` branch. This needs the branch pushed, which is left for the user to approve.
+  - **B:** upload `drone_rl_code.zip`, built by `bash rl/make_colab_zip.sh`: 21 files with only `rl/`, `sim/` and the cell JSON. **Tested:** unzipped into an empty directory outside the repo, it trains (single-design and conditioned) with no `task2drone` or MuJoCo present.
+
+### D2.3, done early: MuJoCo sim-to-sim verifier (`rl/mujoco_verify.py`)
+
+- Flies a checkpoint inside the teammates' *own* `create_sim` → `apply_scenario` → `run_flight`, which means MuJoCo contacts, their tracker, the energy limit and the 35 s deadline. It wraps `QuadSim.step` so the policy updates `external_action` every 5 substeps (10 ms). Plumbing tested on the smoke checkpoint: an untrained policy is scored as COLLISION, as expected.

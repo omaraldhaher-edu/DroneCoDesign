@@ -1,0 +1,310 @@
+"""Batched JAX gate-racing environment for the reliability cell (pure functions, vmap-able).
+
+Plant: sim/codesign_sim/jax_quad.py with per-vehicle drag fitted to MuJoCo (rl/export_cell.py).
+Action: (collective thrust, body rates) -> the existing rate controller + mixer
+(jax_control.rate_controller), run with the dynamics at 2 ms substeps under a 100 Hz
+policy; this is exactly what MuJoCo QuadSim does with `external_action`.
+
+Scoring follows the teammates' GateRaceTracker: a gate counts when the centre crosses its
+plane forwards inside the opening shrunk by the airframe radius (both axes); crossing a
+different gate inside its opening fails with GATE_ORDER; a lap is gates 0..5 then 0, timed
+from the first gate-0 crossing. Collisions (gate bars, posts, ground) are geometric checks
+with a sphere of that same airframe radius, consistent with the aperture rule.
+
+Each env samples a design (from an allowed set) and, optionally, a physical perturbation
+from the teammates' i.i.d. bounds at every reset. The controller/observation always uses
+the *nominal* design, like their apply_scenario: the plant changes, the pilot's model does not.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import NamedTuple
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+
+from sim.codesign_sim import jax_control as jc
+from sim.codesign_sim import jax_quad as jq
+
+CELL_PATH = Path(__file__).resolve().parent / "data" / "cell_0.3kg_0.50m.json"
+
+CTRL_DT = 0.01        # policy period [s]
+SUBSTEPS = 5          # physics/rate-controller steps per policy step (2 ms, as MuJoCo)
+MAX_RATE = jnp.array([10.0, 10.0, 4.0])   # rad/s at |action| = 1
+POST_RADIUS = 0.03
+N_GATES = 6
+LAP_PASSES = N_GATES + 1
+
+
+class Config(NamedTuple):
+    episode_s: float = 12.0          # training episode cap (eval uses its own horizon)
+    randomize: bool = True           # physical perturbations at reset
+    random_start_frac: float = 0.7   # fraction of resets started mid-track (exploration)
+    progress_w: float = 1.0
+    gate_bonus: float = 5.0
+    crash_penalty: float = 5.0
+    rate_w: float = 0.005
+    smooth_w: float = 0.01
+
+
+# ----------------------------------------------------------------------------- cell data
+class Cell(NamedTuple):
+    """Static arrays; designs are stacked along axis 0."""
+    gate_pos: jax.Array      # (6,3)
+    gate_n: jax.Array        # (6,3) forward normal
+    gate_lat: jax.Array      # (6,3) lateral axis
+    gate_inner: jax.Array    # (6,)
+    gate_bar: jax.Array      # (6,)
+    gate_phi: jax.Array      # (6,) path phase of each gate
+    start: jax.Array         # (3,)
+    path: tuple              # (ax, ay, h, dz)
+    mass: jax.Array          # (D,)
+    inertia: jax.Array       # (D,3)
+    arm: jax.Array           # (D,)
+    fmax: jax.Array          # (D,)
+    km: jax.Array            # (D,)
+    tau: jax.Array           # (D,)
+    drag: jax.Array          # (D,3)
+    clearance: jax.Array     # (D,)
+    features: jax.Array      # (D,F) normalized design descriptor for the policy
+    iid_lo: jax.Array        # (6,) mass, thrust, lag, drag, wind_x, wind_y
+    iid_hi: jax.Array
+
+
+def load_cell(path: Path = CELL_PATH) -> tuple[Cell, dict]:
+    raw = json.loads(Path(path).read_text())
+    tr = raw["track"]
+    g = tr["gates"]
+    yaw = np.array([x["yaw"] for x in g])
+    ds = raw["designs"]
+    mass = np.array([d["mass_kg"] for d in ds])
+    inertia = np.array([d["inertia_diag"] for d in ds])
+    fmax = np.array([d["max_thrust_per_motor_n"] for d in ds])
+    arm = np.array([d["arm_length_m"] for d in ds])
+    drag = np.array([d["fluid"]["drag_quad"] for d in ds])
+    clr = np.array([d["clearance_m"] for d in ds])
+    tw = 4 * fmax / (mass * 9.81)
+    features = np.stack([mass / 1.0, tw / 6.0, inertia[:, 0] * 300, inertia[:, 2] * 200,
+                         arm / 0.12, clr / 0.2, drag[:, 0] * 100, drag[:, 2] * 60], 1)
+    b = raw["iid_bounds"]
+    keys = ("mass_scale", "thrust_scale", "motor_lag_scale", "drag_scale", "wind_x_m_s", "wind_y_m_s")
+    cell = Cell(
+        gate_pos=jnp.array([x["pos"] for x in g]),
+        gate_n=jnp.array(np.stack([np.cos(yaw), np.sin(yaw), 0 * yaw], 1)),
+        gate_lat=jnp.array(np.stack([-np.sin(yaw), np.cos(yaw), 0 * yaw], 1)),
+        gate_inner=jnp.array([x["inner"] for x in g]),
+        gate_bar=jnp.array([x["bar"] for x in g]),
+        gate_phi=jnp.array([(k + 0.5) * 2 * math.pi / N_GATES for k in range(N_GATES)]),
+        start=jnp.array(tr["start"]),
+        path=(tr["ax"], tr["ay"], tr["h"], tr["dz"]),
+        mass=jnp.array(mass), inertia=jnp.array(inertia), arm=jnp.array(arm), fmax=jnp.array(fmax),
+        km=jnp.array([d["torque_coeff_m"] for d in ds]), tau=jnp.array([d["motor_time_const_s"] for d in ds]),
+        drag=jnp.array(drag), clearance=jnp.array(clr), features=jnp.array(features, dtype=jnp.float32),
+        iid_lo=jnp.array([b[k][0] for k in keys]), iid_hi=jnp.array([b[k][1] for k in keys]),
+    )
+    return cell, raw
+
+
+def nominal_params(cell: Cell, d):
+    return jq.params_from_physical(cell.mass[d], cell.inertia[d], cell.arm[d], cell.fmax[d],
+                                   cell.km[d], cell.tau[d], drag_body=cell.drag[d])
+
+
+def plant_params(cell: Cell, d, pert):
+    """pert = (mass, thrust, lag, drag, wind_x, wind_y) scales, as in task2drone.validation."""
+    return jq.params_from_physical(cell.mass[d] * pert[0], cell.inertia[d] * pert[0], cell.arm[d],
+                                   cell.fmax[d], cell.km[d], cell.tau[d] * pert[2],
+                                   drag_body=cell.drag[d] * pert[3],
+                                   wind=jnp.array([pert[4], pert[5], 0.0]), thrust_eff=pert[1])
+
+
+NO_PERT = jnp.array([1.0, 1.0, 1.0, 1.0, 0.0, 0.0])
+
+
+# ----------------------------------------------------------------------------- state
+class EnvState(NamedTuple):
+    quad: jq.QuadState
+    t: jax.Array
+    steps: jax.Array
+    target: jax.Array          # index of the next gate to pass
+    passes: jax.Array          # ordered gate passes so far
+    first_pass_t: jax.Array    # time of the first gate-0 pass (lap start), -1 if none
+    lap_time: jax.Array        # -1 until the lap completes
+    prev_dist: jax.Array
+    prev_action: jax.Array
+    design: jax.Array
+    pert: jax.Array            # (6,)
+    nominal: jq.QuadParams
+    plant: jq.QuadParams
+
+
+def _path_point(cell, phi):
+    ax, ay, h, dz = cell.path
+    c = jc.Figure8(ax, ay, h, dz)
+    return jc._p(c, phi), jc._dp(c, phi)
+
+
+def _yaw_quat(yaw):
+    return jnp.array([jnp.cos(yaw / 2), 0.0, 0.0, jnp.sin(yaw / 2)])
+
+
+def reset(cell: Cell, cfg: Config, key, design, pert=None, standard_start=None):
+    """design: int index. pert: (6,) or None to sample (if cfg.randomize). standard_start: bool or None=random."""
+    k_pert, k_start, k_phi, k_pos, k_spd, k_yaw = jax.random.split(key, 6)
+    if pert is None:
+        u = jax.random.uniform(k_pert, (6,))
+        sampled = cell.iid_lo + u * (cell.iid_hi - cell.iid_lo)
+        pert = jnp.where(cfg.randomize, sampled, NO_PERT)
+    if standard_start is None:
+        standard_start = jax.random.uniform(k_start) >= cfg.random_start_frac
+    # Mid-track start: random phase, near the path, moving along it.
+    phi = jax.random.uniform(k_phi, (), minval=0.0, maxval=2 * math.pi)
+    p_path, tangent = _path_point(cell, phi)
+    t_hat = tangent / jnp.linalg.norm(tangent)
+    p_mid = p_path + 0.3 * jax.random.normal(k_pos, (3,))
+    v_mid = t_hat * jax.random.uniform(k_spd, (), minval=0.0, maxval=6.0)
+    yaw_mid = jnp.arctan2(t_hat[1], t_hat[0]) + 0.3 * jax.random.normal(k_yaw)
+    seg = 2 * math.pi / N_GATES
+    target_mid = jnp.mod(jnp.ceil(phi / seg - 0.5), N_GATES).astype(jnp.int32)
+
+    p = jnp.where(standard_start, cell.start, p_mid)
+    v = jnp.where(standard_start, jnp.zeros(3), v_mid)
+    # Standard start = MuJoCo QuadSim's initial state: identity attitude, motors at rest.
+    q = jnp.where(standard_start, jnp.array([1.0, 0.0, 0.0, 0.0]), _yaw_quat(yaw_mid))
+    target = jnp.where(standard_start, 0, target_mid)
+    nominal = nominal_params(cell, design)
+    plant = plant_params(cell, design, pert)
+    hover = nominal.mass * jq.G / 4
+    quad = jq.QuadState(p=p, v=v, q=q, w=jnp.zeros(3), f=jnp.where(standard_start, 0.0, hover) * jnp.ones(4))
+    dist = jnp.linalg.norm(cell.gate_pos[target] - p)
+    return EnvState(quad=quad, t=jnp.zeros(()), steps=jnp.zeros((), jnp.int32), target=target,
+                    passes=jnp.zeros((), jnp.int32), first_pass_t=-jnp.ones(()), lap_time=-jnp.ones(()),
+                    prev_dist=dist, prev_action=jnp.zeros(4), design=jnp.asarray(design, jnp.int32),
+                    pert=pert, nominal=nominal, plant=plant)
+
+
+# ----------------------------------------------------------------------------- observation
+OBS_DIM = 9 + 3 + 3 + 1 + 2 * 7 + 4 + 8
+
+
+def observe(cell: Cell, s: EnvState):
+    R = jq.quat_to_R(s.quad.q)
+    p, v, w = s.quad.p, s.quad.v, s.quad.w
+    clr = cell.clearance[s.design]
+    parts = [R.reshape(-1), (R.T @ v) / 10.0, w / 10.0, p[2:3] / 3.0]
+    for k in range(2):
+        g = jnp.mod(s.target + k, N_GATES)
+        rel = R.T @ (cell.gate_pos[g] - p)
+        parts += [rel / 5.0, R.T @ cell.gate_n[g], ((cell.gate_inner[g] / 2 - clr) * 10.0)[None]]
+    parts += [s.prev_action, cell.features[s.design]]
+    return jnp.concatenate(parts).astype(jnp.float32)
+
+
+# ----------------------------------------------------------------------------- dynamics
+def _action_to_command(nominal: jq.QuadParams, a):
+    a = jnp.clip(a, -1.0, 1.0)
+    thrust = (a[0] + 1.0) * 0.5 * 4.0 * nominal.fmax
+    rates = a[1:] * MAX_RATE
+    return thrust, rates
+
+
+def _gate_events(cell: Cell, clr, p0, p1, target):
+    """Ordered-gate crossing (GateRaceTracker rule) and geometric collisions for segment p0->p1."""
+    rel0 = p0 - cell.gate_pos
+    rel1 = p1 - cell.gate_pos
+    a = jnp.sum(rel0 * cell.gate_n, 1)
+    b = jnp.sum(rel1 * cell.gate_n, 1)
+    crosses = (a < 0) & (b >= 0)
+    frac = jnp.clip(-a / jnp.where(crosses, b - a, 1.0), 0.0, 1.0)
+    off = rel0 + frac[:, None] * (rel1 - rel0)
+    lat = jnp.abs(jnp.sum(off * cell.gate_lat, 1))
+    vert = jnp.abs(off[:, 2])
+    half = cell.gate_inner / 2 - clr
+    inside = (lat <= half) & (vert <= half)
+    passing = crosses & inside
+    idx = jnp.arange(N_GATES)
+    target_pass = passing[target]
+    wrong = jnp.any(passing & (idx != target))
+    # Frame ring (bars) as a square annulus expanded by the airframe radius.
+    ring_out = cell.gate_inner / 2 + cell.gate_bar + clr
+    hit_plane = crosses & ~inside & (jnp.maximum(lat, vert) < ring_out)
+    x1 = jnp.abs(b)
+    y1 = jnp.abs(jnp.sum(rel1 * cell.gate_lat, 1))
+    z1 = jnp.abs(rel1[:, 2])
+    m1 = jnp.maximum(y1, z1)
+    in_slab = x1 < cell.gate_bar / 2 + clr
+    hit_ring = in_slab & (m1 > half) & (m1 < ring_out)
+    post_top = cell.gate_pos[:, 2] - cell.gate_inner / 2 - cell.gate_bar
+    hit_post = (jnp.sqrt(b**2 + y1**2) < POST_RADIUS + clr) & (p1[2] < post_top + clr)
+    collide = jnp.any(hit_plane | hit_ring | hit_post)
+    return target_pass, frac[target], wrong, collide
+
+
+def step(cell: Cell, cfg: Config, s: EnvState, action):
+    """One 100 Hz policy step. Returns (state, reward, done, info) without auto-reset."""
+    thrust, rates = _action_to_command(s.nominal, action)
+
+    def sub(q, _):
+        u = jc.rate_controller(s.nominal, thrust, rates, q.w)
+        return jq.step_euler(s.plant, q, u, CTRL_DT / SUBSTEPS), None
+
+    quad, _ = jax.lax.scan(sub, s.quad, None, length=SUBSTEPS)
+    p0, p1 = s.quad.p, quad.p
+    t1 = s.t + CTRL_DT
+    clr = cell.clearance[s.design]
+    passed, frac, wrong, collide = _gate_events(cell, clr, p0, p1, s.target)
+
+    t_cross = s.t + frac * CTRL_DT
+    passes = s.passes + passed.astype(jnp.int32)
+    first_pass_t = jnp.where(passed & (s.first_pass_t < 0) & (s.target == 0), t_cross, s.first_pass_t)
+    lap_done = passed & (passes >= LAP_PASSES) & (s.first_pass_t >= 0)
+    lap_time = jnp.where(lap_done & (s.lap_time < 0), t_cross - s.first_pass_t, s.lap_time)
+    new_target = jnp.where(passed, jnp.mod(s.target + 1, N_GATES), s.target)
+
+    ground = (p1[2] < 0.03) & (s.t > 0.3)
+    oob = (jnp.abs(p1[0]) > 10.0) | (jnp.abs(p1[1]) > 8.0) | (p1[2] > 7.0)
+    bad = ~jnp.all(jnp.isfinite(p1))
+    crash = collide | ground | oob | wrong | bad
+
+    d_old = jnp.linalg.norm(cell.gate_pos[s.target] - p1)
+    progress = s.prev_dist - d_old
+    new_dist = jnp.linalg.norm(cell.gate_pos[new_target] - p1)
+    a = jnp.clip(action, -1.0, 1.0)
+    reward = (cfg.progress_w * progress + cfg.gate_bonus * passed - cfg.crash_penalty * crash
+              - cfg.rate_w * jnp.linalg.norm(quad.w) - cfg.smooth_w * jnp.sum((a - s.prev_action) ** 2))
+    reward = jnp.where(bad, -cfg.crash_penalty, reward)
+
+    steps = s.steps + 1
+    timeout = t1 >= cfg.episode_s
+    done = crash | timeout
+    quad = jax.tree_util.tree_map(lambda x, y: jnp.where(bad, x, y), s.quad, quad)  # never carry NaNs
+    ns = s._replace(quad=quad, t=t1, steps=steps, target=new_target, passes=passes, first_pass_t=first_pass_t,
+                    lap_time=lap_time, prev_dist=new_dist, prev_action=a)
+    info = {"passed": passed, "crash": crash, "collide": collide, "wrong": wrong, "ground": ground,
+            "lap_time": lap_time, "lap_done": lap_done, "passes": passes, "timeout": timeout & ~crash}
+    return ns, reward.astype(jnp.float32), done, info
+
+
+# ----------------------------------------------------------------------------- batched helpers
+def make_batched(cell: Cell, cfg: Config, designs):
+    """designs: 1-D int array of allowed design indices (sampled uniformly at each reset)."""
+    designs = jnp.asarray(designs, jnp.int32)
+
+    def _reset(key):
+        kd, kr = jax.random.split(key)
+        d = designs[jax.random.randint(kd, (), 0, designs.shape[0])]
+        return reset(cell, cfg, kr, d)
+
+    def _step(key, s, a):
+        ns, r, done, info = step(cell, cfg, s, a)
+        rs = _reset(key)
+        ns = jax.tree_util.tree_map(lambda x, y: jnp.where(done, x, y), rs, ns)
+        return ns, observe(cell, ns), r, done, info
+
+    v_reset = jax.vmap(_reset)
+    v_step = jax.vmap(_step)
+    v_obs = jax.vmap(lambda s: observe(cell, s))
+    return v_reset, v_step, v_obs

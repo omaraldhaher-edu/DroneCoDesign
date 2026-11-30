@@ -39,6 +39,10 @@ class QuadParams(NamedTuple):
     unmix: jax.Array       # (4,4)  [T, tau_x, tau_y, tau_z] -> motor thrusts
     drag_lin: jax.Array    # (3,)   N / (m/s)
     drag_quad: jax.Array   # (3,)   N / (m/s)^2
+    # Optional terms. The defaults switch them off, so older code paths are unchanged.
+    drag_body: jax.Array = 0.0   # (3,) N/(m/s)^2 per body axis: F_i = -c_i |v_i| v_i on airspeed
+    wind: jax.Array = 0.0        # (3,) m/s, world frame
+    thrust_eff: jax.Array = 1.0  # () scales the motor wrench (thrust and yaw torque)
 
 
 class QuadState(NamedTuple):
@@ -92,6 +96,25 @@ def params_from_design(d: dict, drag_lin=0.0, drag_quad=0.0) -> QuadParams:
         unmix=_mixer(motor_xy, km),
         drag_lin=jnp.broadcast_to(jnp.asarray(drag_lin, dtype=J.dtype), (3,)),
         drag_quad=jnp.broadcast_to(jnp.asarray(drag_quad, dtype=J.dtype), (3,)),
+    )
+
+
+def params_from_physical(mass, inertia_diag, arm_length, fmax, km, tau_m,
+                         drag_body=(0.0, 0.0, 0.0), wind=(0.0, 0.0, 0.0), thrust_eff=1.0) -> QuadParams:
+    """Params from aggregate mass and diagonal inertia, as the teammates' catalog vehicles define them.
+
+    Every argument may be a traced jnp value (for vmap over designs or randomization).
+    """
+    inertia_diag = jnp.asarray(inertia_diag)
+    J = jnp.diag(inertia_diag)
+    motor_xy = MOTOR_DIRS * arm_length
+    km = jnp.asarray(km)
+    return QuadParams(
+        mass=jnp.asarray(mass), J=J, J_inv=jnp.diag(1.0 / inertia_diag),
+        motor_xy=motor_xy, km=km, fmax=jnp.asarray(fmax), tau_m=jnp.asarray(tau_m),
+        unmix=_mixer(motor_xy, km),
+        drag_lin=jnp.zeros(3), drag_quad=jnp.zeros(3),
+        drag_body=jnp.asarray(drag_body), wind=jnp.asarray(wind), thrust_eff=jnp.asarray(thrust_eff),
     )
 
 
@@ -151,15 +174,21 @@ def quat_integrate(q, w_body, dt):
 # --------------------------------------------------------------------------- dynamics
 def _accels(params: QuadParams, s: QuadState):
     R = quat_to_R(s.q)
-    thrust = jnp.sum(s.f)
+    f = params.thrust_eff * s.f
+    thrust = jnp.sum(f)
     xy = params.motor_xy
     torque = jnp.array([
-        jnp.sum(xy[:, 1] * s.f),
-        -jnp.sum(xy[:, 0] * s.f),
-        -jnp.sum(SPIN * params.km * s.f),
+        jnp.sum(xy[:, 1] * f),
+        -jnp.sum(xy[:, 0] * f),
+        -jnp.sum(SPIN * params.km * f),
     ])
     speed = jnp.sqrt(jnp.sum(s.v**2) + _EPS)
     drag = params.drag_lin * s.v + params.drag_quad * speed * s.v
+    # Body-axis quadratic drag on airspeed. This matches MuJoCo's inertia-box fluid model,
+    # fitted per vehicle in rl/export_cell.py; MuJoCo's linear and rotational terms are
+    # about 1000x smaller and are left out.
+    v_air_b = R.T @ (s.v - params.wind)
+    drag = drag + R @ (params.drag_body * jnp.sqrt(v_air_b**2 + _EPS) * v_air_b)
     acc = R[:, 2] * thrust / params.mass + jnp.array([0.0, 0.0, -G]) - drag / params.mass
     w_dot = params.J_inv @ (torque - jnp.cross(s.w, params.J @ s.w))
     return acc, w_dot

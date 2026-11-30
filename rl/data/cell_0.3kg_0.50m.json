@@ -1,0 +1,4164 @@
+{
+ "schema": "rl-cell-v1",
+ "case": "0.3 kg / 0.50 m",
+ "environment_id": "technical_gap_v1:0.5",
+ "track": {
+  "ax": 6.0,
+  "ay": 3.0,
+  "h": 2.5,
+  "dz": 0.8,
+  "gates": [
+   {
+    "pos": [
+     2.9999999999999996,
+     2.5980762113533156,
+     3.192820323027551
+    ],
+    "yaw": 0.523598775598299,
+    "inner": 1.5,
+    "bar": 0.08
+   },
+   {
+    "pos": [
+     6.0,
+     3.6739403974420594e-16,
+     2.5
+    ],
+    "yaw": -1.5707963267948966,
+    "inner": 1.5,
+    "bar": 0.08
+   },
+   {
+    "pos": [
+     2.9999999999999996,
+     -2.5980762113533156,
+     1.8071796769724489
+    ],
+    "yaw": 2.6179938779914944,
+    "inner": 0.5,
+    "bar": 0.08
+   },
+   {
+    "pos": [
+     -2.9999999999999982,
+     2.598076211353315,
+     1.8071796769724489
+    ],
+    "yaw": 2.617993877991494,
+    "inner": 1.5,
+    "bar": 0.08
+   },
+   {
+    "pos": [
+     -6.0,
+     1.102182119232618e-15,
+     2.5
+    ],
+    "yaw": -1.5707963267948968,
+    "inner": 1.5,
+    "bar": 0.08
+   },
+   {
+    "pos": [
+     -3.0000000000000027,
+     -2.5980762113533173,
+     3.1928203230275507
+    ],
+    "yaw": 0.5235987755982983,
+    "inner": 1.5,
+    "bar": 0.08
+   }
+  ],
+  "start": [
+   0.0,
+   -3.0,
+   0.1
+  ]
+ },
+ "lap_rule": "ordered gates 0..5 then 0; lap time = first-gate to return; aperture shrunk by clearance_m",
+ "max_time_s": 25.0,
+ "designs": [
+  {
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "nominal_rank": 1,
+   "role": "Co-design",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_6in"
+   },
+   "mass_kg": 1.1116,
+   "inertia_diag": [
+    0.00292992,
+    0.00292992,
+    0.00441024
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.12,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.527556354889301,
+   "clearance_m": 0.18985,
+   "cost_usd": 233.95000000000002,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.2451622152940527e-05,
+     2.2451622152940527e-05,
+     2.2451622152968845e-05
+    ],
+    "drag_quad": [
+     0.00835918635836047,
+     0.00835918635836047,
+     0.014580453400503783
+    ],
+    "ang_drag_lin": [
+     1.310794632492453e-07,
+     1.310794632492453e-07,
+     1.310794632492465e-07
+    ],
+    "ang_drag_quad": [
+     1.8542686641879643e-06,
+     1.8542686641879643e-06,
+     1.918851778674877e-06
+    ],
+    "axis_fit_max_rel_residual": 3.399691676721922e-16,
+    "diagonal_probe_rel_err_per_axis_model": 1.6638298778250517e-16,
+    "diagonal_probe_rel_err_norm_model": 0.5862461325905829,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 4.066182612509657,
+    "nominal_lap_energy_wh": 1.4415830462995651,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 8.0,
+     "kp": 16.0,
+     "reference_lap_time_s": 4.0
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.12,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 60.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00292992,
+     0.00292992,
+     0.00441024
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.1116,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_2200_6s|estimated_6in",
+   "nominal_rank": 2,
+   "role": "Candidate 2",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_6in"
+   },
+   "mass_kg": 1.1124,
+   "inertia_diag": [
+    0.0029356800000000004,
+    0.0029356800000000004,
+    0.00442176
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.12,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.635168623066239,
+   "clearance_m": 0.1835,
+   "cost_usd": 233.95000000000002,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.2466314468568506e-05,
+     2.2466314468568506e-05,
+     2.246631446854745e-05
+    ],
+    "drag_quad": [
+     0.008364077277972165,
+     0.008364077277972165,
+     0.014608025889967633
+    ],
+    "ang_drag_lin": [
+     1.3133696643253098e-07,
+     1.3133696643253098e-07,
+     1.313369664325232e-07
+    ],
+    "ang_drag_quad": [
+     1.8621021422216722e-06,
+     1.8621021422216722e-06,
+     1.9254232394869825e-06
+    ],
+    "axis_fit_max_rel_residual": 1.9455031989267862e-16,
+    "diagonal_probe_rel_err_per_axis_model": 6.821088493146421e-16,
+    "diagonal_probe_rel_err_norm_model": 0.5866613961494654,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 4.067038430808865,
+    "nominal_lap_energy_wh": 1.6558949531118758,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 10.884319999999999,
+     "kp": 22.278399999999998,
+     "reference_lap_time_s": 4.0
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.12,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 60.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0029356800000000004,
+     0.0029356800000000004,
+     0.00442176
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.1124,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_1050_6s|estimated_7in",
+   "nominal_rank": 3,
+   "role": "Nominal rank 3",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_1050_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.0064,
+   "inertia_diag": [
+    0.0036019999999999993,
+    0.0036019999999999993,
+    0.005923999999999999
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.228697909676953,
+   "clearance_m": 0.2135,
+   "cost_usd": 241.95000000000002,
+   "battery_energy_wh": 23.31,
+   "fluid": {
+    "drag_lin": [
+     2.6194361054254477e-05,
+     2.6194361054254477e-05,
+     2.6194361054314996e-05
+    ],
+    "drag_quad": [
+     0.010055397076217451,
+     0.010055397076217451,
+     0.02163225357710651
+    ],
+    "ang_drag_lin": [
+     2.081684499506318e-07,
+     2.081684499506318e-07,
+     2.0816844995056462e-07
+    ],
+    "ang_drag_quad": [
+     4.6963650985378116e-06,
+     4.6963650985378116e-06,
+     4.171312727976741e-06
+    ],
+    "axis_fit_max_rel_residual": 1.4131091977568879e-16,
+    "diagonal_probe_rel_err_per_axis_model": 4.792334117372332e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6631890959294852,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.495701089620402,
+    "nominal_lap_energy_wh": 1.1407708558102676,
+    "plan": {
+     "corner_contraction": 0.07076055427471102,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.34794031194828406,
+     "k_att": 11.37127598023335,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 10.36102108227082,
+     "kp": 25.891387685568287,
+     "reference_lap_time_s": 5.404750277947654
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 23.31,
+    "battery_max_current_a": 136.5,
+    "components": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 33.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0036019999999999993,
+     0.0036019999999999993,
+     0.005923999999999999
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0064,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_2200_6s|estimated_5in",
+   "nominal_rank": 4,
+   "role": "Nominal rank 4",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_5in"
+   },
+   "mass_kg": 1.0724,
+   "inertia_diag": [
+    0.00252338,
+    0.00252338,
+    0.0036611599999999997
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.105,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.845357680248867,
+   "clearance_m": 0.16849999999999998,
+   "cost_usd": 218.95000000000002,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.1165682440789722e-05,
+     2.1165682440789722e-05,
+     2.116568244079404e-05
+    ],
+    "drag_quad": [
+     0.007718427512842357,
+     0.007718427512842357,
+     0.012546403394255872
+    ],
+    "ang_drag_lin": [
+     1.0982173687056288e-07,
+     1.0982173687056288e-07,
+     1.0982173687058145e-07
+    ],
+    "ang_drag_quad": [
+     1.3140840852665592e-06,
+     1.3140840852665592e-06,
+     1.414257785010944e-06
+    ],
+    "axis_fit_max_rel_residual": 1.1505983640114875e-16,
+    "diagonal_probe_rel_err_per_axis_model": 9.34035603135967e-16,
+    "diagonal_probe_rel_err_norm_model": 0.5648789375509786,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.600810004461459,
+    "nominal_lap_energy_wh": 1.0407841697669702,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 5.561250000000001
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.105,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 45.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00252338,
+     0.00252338,
+     0.0036611599999999997
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0724,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_2200_6s|estimated_7in",
+   "nominal_rank": 5,
+   "role": "Nominal rank 5",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.1723999999999999,
+   "inertia_diag": [
+    0.0038675999999999997,
+    0.0038675999999999997,
+    0.006189599999999999
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.346777188927742,
+   "clearance_m": 0.2135,
+   "cost_usd": 253.95000000000002,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.5158275123210647e-05,
+     2.5158275123210647e-05,
+     2.5158275123265812e-05
+    ],
+    "drag_quad": [
+     0.009695302861795952,
+     0.009695302861795952,
+     0.01940189355168884
+    ],
+    "ang_drag_lin": [
+     1.8443106182071135e-07,
+     1.8443106182071135e-07,
+     1.8443106182070436e-07
+    ],
+    "ang_drag_quad": [
+     3.631371753145517e-06,
+     3.631371753145517e-06,
+     3.416240477638869e-06
+    ],
+    "axis_fit_max_rel_residual": 1.4655942207116285e-16,
+    "diagonal_probe_rel_err_per_axis_model": 8.052848069573075e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6342546344612275,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.620683547999832,
+    "nominal_lap_energy_wh": 1.5169672448867515,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.417,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 9.44,
+     "kp": 22.278399999999998,
+     "reference_lap_time_s": 5.66
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0038675999999999997,
+     0.0038675999999999997,
+     0.006189599999999999
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.1723999999999999,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_5in",
+   "nominal_rank": 6,
+   "role": "Nominal rank 6",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_5in"
+   },
+   "mass_kg": 1.0715999999999999,
+   "inertia_diag": [
+    0.0025189699999999997,
+    0.0025189699999999997,
+    0.0036523399999999996
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.105,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.733885446150566,
+   "clearance_m": 0.17485,
+   "cost_usd": 218.95000000000002,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.115406502395358e-05,
+     2.115406502395358e-05,
+     2.115406502396272e-05
+    ],
+    "drag_quad": [
+     0.007714880006526919,
+     0.007714880006526919,
+     0.012525522116461369
+    ],
+    "ang_drag_lin": [
+     1.0964099929279909e-07,
+     1.0964099929279909e-07,
+     1.0964099929280505e-07
+    ],
+    "ang_drag_quad": [
+     1.3094160668646012e-06,
+     1.3094160668646012e-06,
+     1.4100801878794998e-06
+    ],
+    "axis_fit_max_rel_residual": 2.2689504888588144e-16,
+    "diagonal_probe_rel_err_per_axis_model": 6.70490007897059e-17,
+    "diagonal_probe_rel_err_norm_model": 0.5645315330082082,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.749727755630952,
+    "nominal_lap_energy_wh": 0.9001388383029123,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 5.7075000000000005
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.105,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 45.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0025189699999999997,
+     0.0025189699999999997,
+     0.0036523399999999996
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0715999999999999,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "nominal_rank": 7,
+   "role": "Fixed hardware",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_5in"
+   },
+   "mass_kg": 0.9294,
+   "inertia_diag": [
+    0.00229458,
+    0.00229458,
+    0.0034323599999999998
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.105,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.7447402370334455,
+   "clearance_m": 0.16849999999999998,
+   "cost_usd": 208.95000000000002,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.1722200085838238e-05,
+     2.1722200085838238e-05,
+     2.1722200085955396e-05
+    ],
+    "drag_quad": [
+     0.007879165654237363,
+     0.007879165654237363,
+     0.013572114267269201
+    ],
+    "ang_drag_lin": [
+     1.1871426538511147e-07,
+     1.1871426538511147e-07,
+     1.1871426538511546e-07
+    ],
+    "ang_drag_quad": [
+     1.5578801159153672e-06,
+     1.5578801159153672e-06,
+     1.6243229117758498e-06
+    ],
+    "axis_fit_max_rel_residual": 2.0939913580724624e-16,
+    "diagonal_probe_rel_err_per_axis_model": 3.379632736693596e-16,
+    "diagonal_probe_rel_err_norm_model": 0.5822914435467395,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.753535274053434,
+    "nominal_lap_energy_wh": 0.8134382978258341,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 5.7075000000000005
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.105,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 45.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00229458,
+     0.00229458,
+     0.0034323599999999998
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9294,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_1050_6s|estimated_5in",
+   "nominal_rank": 8,
+   "role": "Nominal rank 8",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_1050_6s",
+    "frame_id": "estimated_5in"
+   },
+   "mass_kg": 0.9063999999999999,
+   "inertia_diag": [
+    0.0022577799999999996,
+    0.0022577799999999996,
+    0.0033955599999999993
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.105,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.915888764672203,
+   "clearance_m": 0.16849999999999998,
+   "cost_usd": 206.95000000000002,
+   "battery_energy_wh": 23.31,
+   "fluid": {
+    "drag_lin": [
+     2.182509528559601e-05,
+     2.182509528559601e-05,
+     2.1825095285665915e-05
+    ],
+    "drag_quad": [
+     0.007906825648055301,
+     0.007906825648055301,
+     0.01376730251544572
+    ],
+    "ang_drag_lin": [
+     1.2040927060649317e-07,
+     1.2040927060649317e-07,
+     1.204092706064985e-07
+    ],
+    "ang_drag_quad": [
+     1.6075507808332202e-06,
+     1.6075507808332202e-06,
+     1.6653147295467732e-06
+    ],
+    "axis_fit_max_rel_residual": 4.128609399357438e-16,
+    "diagonal_probe_rel_err_per_axis_model": 1.0090565768008206e-15,
+    "diagonal_probe_rel_err_norm_model": 0.585685140276317,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.754254574163407,
+    "nominal_lap_energy_wh": 0.7838747484523625,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 5.7075000000000005
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.105,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 23.31,
+    "battery_max_current_a": 136.5,
+    "components": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 33.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 45.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0022577799999999996,
+     0.0022577799999999996,
+     0.0033955599999999993
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9063999999999999,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_1300_6s|estimated_5in",
+   "nominal_rank": 9,
+   "role": "Nominal rank 9",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_5in"
+   },
+   "mass_kg": 0.9286000000000001,
+   "inertia_diag": [
+    0.0022901700000000002,
+    0.0022901700000000002,
+    0.00342354
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.105,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.616876635898068,
+   "clearance_m": 0.17485,
+   "cost_usd": 208.95000000000002,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.1709901190278528e-05,
+     2.1709901190278528e-05,
+     2.1709901190276227e-05
+    ],
+    "drag_quad": [
+     0.007875815020335289,
+     0.007875815020335289,
+     0.013548901033814342
+    ],
+    "ang_drag_lin": [
+     1.1851273499071694e-07,
+     1.1851273499071694e-07,
+     1.1851273499073674e-07
+    ],
+    "ang_drag_quad": [
+     1.5520436367455019e-06,
+     1.5520436367455019e-06,
+     1.619468447214048e-06
+    ],
+    "axis_fit_max_rel_residual": 2.097578824313144e-16,
+    "diagonal_probe_rel_err_per_axis_model": 8.142914443248692e-16,
+    "diagonal_probe_rel_err_norm_model": 0.581889598763987,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.901789495868898,
+    "nominal_lap_energy_wh": 0.7040427304951762,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 5.85375
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.105,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 45.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0022901700000000002,
+     0.0022901700000000002,
+     0.00342354
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9286000000000001,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_1050_6s|estimated_5in",
+   "nominal_rank": 10,
+   "role": "Nominal rank 10",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_1050_6s",
+    "frame_id": "estimated_5in"
+   },
+   "mass_kg": 0.9056,
+   "inertia_diag": [
+    0.0022533699999999998,
+    0.0022533699999999998,
+    0.0033867399999999996
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.105,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.784928935617211,
+   "clearance_m": 0.17485,
+   "cost_usd": 206.95000000000002,
+   "battery_energy_wh": 23.31,
+   "fluid": {
+    "drag_lin": [
+     2.181268746246202e-05,
+     2.181268746246202e-05,
+     2.1812687462434114e-05
+    ],
+    "drag_quad": [
+     0.007903525693622833,
+     0.007903525693622833,
+     0.013743672151060073
+    ],
+    "ang_drag_lin": [
+     1.2020402508001443e-07,
+     1.2020402508001443e-07,
+     1.2020402508001073e-07
+    ],
+    "ang_drag_quad": [
+     1.601480720602272e-06,
+     1.601480720602272e-06,
+     1.6603357813667031e-06
+    ],
+    "axis_fit_max_rel_residual": 1.0339269192415965e-16,
+    "diagonal_probe_rel_err_per_axis_model": 4.1336884152391875e-16,
+    "diagonal_probe_rel_err_norm_model": 0.5852728692097241,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 5.902509811630781,
+    "nominal_lap_energy_wh": 0.6786866248909127,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 5.85375
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.105,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 23.31,
+    "battery_max_current_a": 136.5,
+    "components": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 33.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 45.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0022533699999999998,
+     0.0022533699999999998,
+     0.0033867399999999996
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9056,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_6in",
+   "nominal_rank": 11,
+   "role": "Nominal rank 11",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_6in"
+   },
+   "mass_kg": 0.9694,
+   "inertia_diag": [
+    0.00270688,
+    0.00270688,
+    0.00419296
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.12,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.4664344711150035,
+   "clearance_m": 0.1835,
+   "cost_usd": 223.95000000000002,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.3135028565258226e-05,
+     2.3135028565258226e-05,
+     2.3135028565299927e-05
+    ],
+    "drag_quad": [
+     0.008577030373084394,
+     0.008577030373084394,
+     0.015895531256447288
+    ],
+    "ang_drag_lin": [
+     1.4341731925650756e-07,
+     1.4341731925650756e-07,
+     1.4341731925650988e-07
+    ],
+    "ang_drag_quad": [
+     2.2527686307751336e-06,
+     2.2527686307751336e-06,
+     2.2411472755752566e-06
+    ],
+    "axis_fit_max_rel_residual": 1.787927337683384e-16,
+    "diagonal_probe_rel_err_per_axis_model": 3.2386843749196127e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6063482899415216,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.052295373647996,
+    "nominal_lap_energy_wh": 0.8141007807559847,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 6.0
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.12,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 60.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00270688,
+     0.00270688,
+     0.00419296
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9694,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_1050_6s|estimated_6in",
+   "nominal_rank": 12,
+   "role": "Nominal rank 12",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_1050_6s",
+    "frame_id": "estimated_6in"
+   },
+   "mass_kg": 0.9463999999999999,
+   "inertia_diag": [
+    0.00267008,
+    0.00267008,
+    0.00415616
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.12,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.623585773773124,
+   "clearance_m": 0.1835,
+   "cost_usd": 221.95000000000002,
+   "battery_energy_wh": 23.31,
+   "fluid": {
+    "drag_lin": [
+     2.325780943782778e-05,
+     2.325780943782778e-05,
+     2.3257809437882726e-05
+    ],
+    "drag_quad": [
+     0.008613994539654881,
+     0.008613994539654881,
+     0.0161389349112426
+    ],
+    "ang_drag_lin": [
+     1.4571286712760125e-07,
+     1.4571286712760125e-07,
+     1.4571286712759278e-07
+    ],
+    "ang_drag_quad": [
+     2.332202674931317e-06,
+     2.332202674931317e-06,
+     2.3027021954525015e-06
+    ],
+    "axis_fit_max_rel_residual": 1.6495622375451649e-16,
+    "diagonal_probe_rel_err_per_axis_model": 8.424022157781369e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6101379340542125,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.053095877253368,
+    "nominal_lap_energy_wh": 0.7858964410412549,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 9.48,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 5.55632,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 6.0
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.12,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 23.31,
+    "battery_max_current_a": 136.5,
+    "components": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 33.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 60.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00267008,
+     0.00267008,
+     0.00415616
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9463999999999999,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_1300_6s|estimated_6in",
+   "nominal_rank": 13,
+   "role": "Nominal rank 13",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_6in"
+   },
+   "mass_kg": 0.9685999999999999,
+   "inertia_diag": [
+    0.00270112,
+    0.00270112,
+    0.00418144
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.12,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.343621354630339,
+   "clearance_m": 0.18985,
+   "cost_usd": 223.95000000000002,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.3119524326043924e-05,
+     2.3119524326043924e-05,
+     2.3119524326038702e-05
+    ],
+    "drag_quad": [
+     0.00857231406025864,
+     0.00857231406025864,
+     0.01586495147635763
+    ],
+    "ang_drag_lin": [
+     1.431291735210138e-07,
+     1.431291735210138e-07,
+     1.4312917352101495e-07
+    ],
+    "ang_drag_quad": [
+     2.24291627875691e-06,
+     2.24291627875691e-06,
+     2.233454316256825e-06
+    ],
+    "axis_fit_max_rel_residual": 1.791373446346655e-16,
+    "diagonal_probe_rel_err_per_axis_model": 8.699534185352884e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6058737562904287,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.06291036022788,
+    "nominal_lap_energy_wh": 0.7241800146290975,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 6.5600000000000005,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 6.0
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.12,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 60.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00270112,
+     0.00270112,
+     0.00418144
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9685999999999999,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_1050_6s|estimated_6in",
+   "nominal_rank": 14,
+   "role": "Nominal rank 14",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_1050_6s",
+    "frame_id": "estimated_6in"
+   },
+   "mass_kg": 0.9456,
+   "inertia_diag": [
+    0.00266432,
+    0.00266432,
+    0.00414464
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.12,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.4979184053457555,
+   "clearance_m": 0.18985,
+   "cost_usd": 221.95000000000002,
+   "battery_energy_wh": 23.31,
+   "fluid": {
+    "drag_lin": [
+     2.3242174341763308e-05,
+     2.3242174341763308e-05,
+     2.3242174341766537e-05
+    ],
+    "drag_quad": [
+     0.0086093257030859,
+     0.0086093257030859,
+     0.016107817258883245
+    ],
+    "ang_drag_lin": [
+     1.4541919757787088e-07,
+     1.4541919757787088e-07,
+     1.4541919757786823e-07
+    ],
+    "ang_drag_quad": [
+     2.3219469047828974e-06,
+     2.3219469047828974e-06,
+     2.2948011392791165e-06
+    ],
+    "axis_fit_max_rel_residual": 1.7643650077769658e-16,
+    "diagonal_probe_rel_err_per_axis_model": 1.1859877045702248e-15,
+    "diagonal_probe_rel_err_norm_model": 0.6096522022653738,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.06374149133943,
+    "nominal_lap_energy_wh": 0.699388965871101,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 6.5600000000000005,
+     "kp": 10.758400000000002,
+     "reference_lap_time_s": 6.0
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.12,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 23.31,
+    "battery_max_current_a": 136.5,
+    "components": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 33.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 60.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.00266432,
+     0.00266432,
+     0.00414464
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 0.9456,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_7in",
+   "nominal_rank": 15,
+   "role": "Nominal rank 15",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1900_dal5046",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.0293999999999999,
+   "inertia_diag": [
+    0.0036387999999999993,
+    0.0036387999999999993,
+    0.005960799999999999
+   ],
+   "max_thrust_per_motor_n": 15.373647265873014,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.0635,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.089529411597906,
+   "clearance_m": 0.2135,
+   "cost_usd": 243.95000000000002,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.603496568981625e-05,
+     2.603496568981625e-05,
+     2.603496568989175e-05
+    ],
+    "drag_quad": [
+     0.010001965763518614,
+     0.010001965763518614,
+     0.021280299203419464
+    ],
+    "ang_drag_lin": [
+     2.0439134863664408e-07,
+     2.0439134863664408e-07,
+     2.0439134863662045e-07
+    ],
+    "ang_drag_quad": [
+     4.516774240739038e-06,
+     4.516774240739038e-06,
+     4.048301377469912e-06
+    ],
+    "axis_fit_max_rel_residual": 2.8413165130940447e-16,
+    "diagonal_probe_rel_err_per_axis_model": 5.264622028111182e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6585869259130859,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.653541470633205,
+    "nominal_lap_energy_wh": 1.0775830326372093,
+    "plan": {
+     "corner_contraction": -0.036000000000000004,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.417,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 8.0,
+     "kp": 16.0,
+     "reference_lap_time_s": 6.83
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0036387999999999993,
+     0.0036387999999999993,
+     0.005960799999999999
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.127,
+    "propulsion_max_power_w": 2797.9752380952377,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0293999999999999,
+    "total_max_thrust_n": 61.49458906349206
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_1050_6s|estimated_7in",
+   "nominal_rank": 16,
+   "role": "Nominal rank 16",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_1050_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.0056,
+   "inertia_diag": [
+    0.003593,
+    0.003593,
+    0.005906
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.1102144432129535,
+   "clearance_m": 0.21985,
+   "cost_usd": 241.95000000000002,
+   "battery_energy_wh": 23.31,
+   "fluid": {
+    "drag_lin": [
+     2.6172450245410883e-05,
+     2.6172450245410883e-05,
+     2.6172450245702273e-05
+    ],
+    "drag_quad": [
+     0.01004809621279052,
+     0.01004809621279052,
+     0.021583681384248203
+    ],
+    "ang_drag_lin": [
+     2.0764650651640374e-07,
+     2.0764650651640374e-07,
+     2.076465065163545e-07
+    ],
+    "ang_drag_quad": [
+     4.671318545438717e-06,
+     4.671318545438717e-06,
+     4.154253024508297e-06
+    ],
+    "axis_fit_max_rel_residual": 2.633501710907871e-16,
+    "diagonal_probe_rel_err_per_axis_model": 1.0083636887651917e-15,
+    "diagonal_probe_rel_err_norm_model": 0.6625531064335771,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.686213361886624,
+    "nominal_lap_energy_wh": 0.7795089068897819,
+    "plan": {
+     "corner_contraction": 0.03599999999999999,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.417,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 9.224,
+     "kp": 16.0,
+     "reference_lap_time_s": 6.68375
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 23.31,
+    "battery_max_current_a": 136.5,
+    "components": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 33.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.003593,
+     0.003593,
+     0.005906
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0056,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_1300_6s|estimated_7in",
+   "nominal_rank": 17,
+   "role": "Nominal rank 17",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.0286,
+   "inertia_diag": [
+    0.0036298,
+    0.0036298,
+    0.0059428
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.973587054340799,
+   "clearance_m": 0.21985,
+   "cost_usd": 243.95000000000002,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.6013222468474638e-05,
+     2.6013222468474638e-05,
+     2.601322246843196e-05
+    ],
+    "drag_quad": [
+     0.009994620069431305,
+     0.009994620069431305,
+     0.021232539373906286
+    ],
+    "ang_drag_lin": [
+     2.0387968106939283e-07,
+     2.0387968106939283e-07,
+     2.0387968106943752e-07
+    ],
+    "ang_drag_quad": [
+     4.492742079510347e-06,
+     4.492742079510347e-06,
+     4.031717322932946e-06
+    ],
+    "axis_fit_max_rel_residual": 3.554256013248436e-16,
+    "diagonal_probe_rel_err_per_axis_model": 1.0994844808351247e-15,
+    "diagonal_probe_rel_err_norm_model": 0.6579635169566818,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.822211793168218,
+    "nominal_lap_energy_wh": 0.8519487102055013,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.417,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 9.224,
+     "kp": 16.0,
+     "reference_lap_time_s": 6.83
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0036298,
+     0.0036298,
+     0.0059428
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.0286,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_7in",
+   "nominal_rank": 18,
+   "role": "Nominal rank 18",
+   "components": {
+    "propulsion_pair_id": "emax_2207_1700_hq5543",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.1716,
+   "inertia_diag": [
+    0.0038586000000000002,
+    0.0038586000000000002,
+    0.0061716
+   ],
+   "max_thrust_per_motor_n": 15.069218607142856,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.06985,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 5.2444790407092405,
+   "clearance_m": 0.21985,
+   "cost_usd": 253.95000000000002,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.513756316566551e-05,
+     2.513756316566551e-05,
+     2.5137563165708434e-05
+    ],
+    "drag_quad": [
+     0.009687805704012406,
+     0.009687805704012406,
+     0.019358680437009224
+    ],
+    "ang_drag_lin": [
+     1.8397592914580194e-07,
+     1.8397592914580194e-07,
+     1.839759291457876e-07
+    ],
+    "ang_drag_quad": [
+     3.6124236584821947e-06,
+     3.6124236584821947e-06,
+     3.402200656847881e-06
+    ],
+    "axis_fit_max_rel_residual": 1.468087319141987e-16,
+    "diagonal_probe_rel_err_per_axis_model": 3.614057418445285e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6336991334326616,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 6.889158061095358,
+    "nominal_lap_energy_wh": 0.8419689084567155,
+    "plan": {
+     "corner_contraction": 0.0,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.3,
+     "k_att": 12.0,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 6.776,
+     "kp": 16.0,
+     "reference_lap_time_s": 6.83
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 87.96000000000001,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0038586000000000002,
+     0.0038586000000000002,
+     0.0061716
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1397,
+    "propulsion_max_power_w": 2467.1801360544214,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.1716,
+    "total_max_thrust_n": 60.276874428571425
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2807_1300_hq743|tattu_2200_6s|estimated_7in",
+   "nominal_rank": 19,
+   "role": "Nominal rank 19",
+   "components": {
+    "propulsion_pair_id": "emax_2807_1300_hq743",
+    "battery_id": "tattu_2200_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.2444,
+   "inertia_diag": [
+    0.0046776000000000005,
+    0.0046776000000000005,
+    0.007809600000000001
+   ],
+   "max_thrust_per_motor_n": 20.092291476190475,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.0889,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 6.5835547456283585,
+   "clearance_m": 0.2389,
+   "cost_usd": 283.95,
+   "battery_energy_wh": 48.84,
+   "fluid": {
+    "drag_lin": [
+     2.6828003701921956e-05,
+     2.6828003701921956e-05,
+     2.6828003702123858e-05
+    ],
+    "drag_quad": [
+     0.01026030546726033,
+     0.01026030546726033,
+     0.023063548698167787
+    ],
+    "ang_drag_lin": [
+     2.2364364044138234e-07,
+     2.2364364044138234e-07,
+     2.2364364044136553e-07
+    ],
+    "ang_drag_quad": [
+     5.472580675922629e-06,
+     5.472580675922629e-06,
+     4.685655610993067e-06
+    ],
+    "axis_fit_max_rel_residual": 2.464528545430909e-16,
+    "diagonal_probe_rel_err_per_axis_model": 7.08766686472234e-16,
+    "diagonal_probe_rel_err_norm_model": 0.6820591388951653,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 7.949209726030043,
+    "nominal_lap_energy_wh": 0.6094538743547471,
+    "plan": {
+     "corner_contraction": 0.03599999999999999,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.0,
+     "k_att": 11.52,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 4.205891215244273,
+     "kp": 10.045665229607774,
+     "reference_lap_time_s": 7.905000000000002
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 48.84,
+    "battery_max_current_a": 330.0,
+    "components": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "cost_breakdown_usd": {
+     "battery": 45.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 117.96,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0046776000000000005,
+     0.0046776000000000005,
+     0.007809600000000001
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1778,
+    "propulsion_max_power_w": 3528.4810884353737,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.2444,
+    "total_max_thrust_n": 80.3691659047619
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  },
+  {
+   "id": "emax_2807_1300_hq743|tattu_1300_6s|estimated_7in",
+   "nominal_rank": 20,
+   "role": "Nominal rank 20",
+   "components": {
+    "propulsion_pair_id": "emax_2807_1300_hq743",
+    "battery_id": "tattu_1300_6s",
+    "frame_id": "estimated_7in"
+   },
+   "mass_kg": 1.1014,
+   "inertia_diag": [
+    0.0044488,
+    0.0044488,
+    0.0075808
+   ],
+   "max_thrust_per_motor_n": 20.092291476190475,
+   "arm_length_m": 0.15,
+   "prop_radius_m": 0.0889,
+   "torque_coeff_m": 0.016,
+   "motor_time_const_s": 0.03,
+   "thrust_to_weight": 7.438328968095087,
+   "clearance_m": 0.2389,
+   "cost_usd": 273.95,
+   "battery_energy_wh": 28.86,
+   "fluid": {
+    "drag_lin": [
+     2.7772778596059073e-05,
+     2.7772778596059073e-05,
+     2.777277859591438e-05
+    ],
+    "drag_quad": [
+     0.01054216234116646,
+     0.01054216234116646,
+     0.025294570546577095
+    ],
+    "ang_drag_lin": [
+     2.48112975011646e-07,
+     2.48112975011646e-07,
+     2.481129750116848e-07
+    ],
+    "ang_drag_quad": [
+     6.833906922093893e-06,
+     6.833906922093893e-06,
+     5.529572326676609e-06
+    ],
+    "axis_fit_max_rel_residual": 1.3478598510275774e-16,
+    "diagonal_probe_rel_err_per_axis_model": 8.713166485785112e-16,
+    "diagonal_probe_rel_err_norm_model": 0.7120185152464628,
+    "quad_form": "per_axis"
+   },
+   "tuned": {
+    "nominal_lap_time_s": 9.103066040068828,
+    "nominal_lap_energy_wh": 0.5614133312477132,
+    "plan": {
+     "corner_contraction": 0.03599999999999999,
+     "feedforward_scale": 1.0,
+     "gate_slowdown": 0.0,
+     "k_att": 6.4799999999999995,
+     "k_rate_rp": 28.0,
+     "k_rate_yaw": 12.0,
+     "kd": 4.205891215244273,
+     "kp": 10.045665229607774,
+     "reference_lap_time_s": 9.075000000000001
+    }
+   },
+   "vehicle": {
+    "arm_length_m": 0.15,
+    "avionics_mass_kg": 0.12,
+    "avionics_power_w": 8.0,
+    "battery_energy_wh": 28.86,
+    "battery_max_current_a": 208.0,
+    "components": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "cost_breakdown_usd": {
+     "battery": 35.99,
+     "fixed_avionics": 40.0,
+     "four_motor_prop_esc_units": 117.96,
+     "frame": 80.0
+    },
+    "inertia_diagonal_kg_m2": [
+     0.0044488,
+     0.0044488,
+     0.0075808
+    ],
+    "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+    "nominal_voltage_v": 22.2,
+    "payload_mass_kg": 0.3,
+    "propeller_diameter_m": 0.1778,
+    "propulsion_max_power_w": 3528.4810884353737,
+    "rotor_count": 4,
+    "topology": "quad_x",
+    "total_mass_kg": 1.1014,
+    "total_max_thrust_n": 80.3691659047619
+   },
+   "mission": {
+    "energy_reserve_fraction": 0.1,
+    "environment_id": "technical_gap_v1:0.5",
+    "max_cost_usd": 300.0,
+    "max_mass_kg": 1.5,
+    "max_time_s": 25.0,
+    "min_thrust_to_weight": 2.0,
+    "path_length_m": 36.783551881084136,
+    "payload_mass_kg": 0.3,
+    "task_id": "racing"
+   }
+  }
+ ],
+ "iid_bounds": {
+  "mass_scale": [
+   0.95,
+   1.05
+  ],
+  "thrust_scale": [
+   0.9,
+   1.05
+  ],
+  "motor_lag_scale": [
+   0.8,
+   1.25
+  ],
+  "drag_scale": [
+   0.7,
+   1.3
+  ],
+  "wind_x_m_s": [
+   -2.0,
+   2.0
+  ],
+  "wind_y_m_s": [
+   -2.0,
+   2.0
+  ]
+ },
+ "holdout_scenarios": [
+  {
+   "drag_scale": 0.8456891937871232,
+   "kind": "iid",
+   "mass_scale": 0.9791373734913683,
+   "motor_lag_scale": 0.9583096113852546,
+   "scenario_id": "holdout-3001",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9666181226958992,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.868090857319157,
+    0.7066747519677641
+   ]
+  },
+  {
+   "drag_scale": 0.7373824197796817,
+   "kind": "iid",
+   "mass_scale": 0.9696433117558225,
+   "motor_lag_scale": 0.9793503012625688,
+   "scenario_id": "holdout-3002",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9950213736016548,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.45591182300307054,
+    0.3219386772591317
+   ]
+  },
+  {
+   "drag_scale": 1.0416822302026894,
+   "kind": "iid",
+   "mass_scale": 1.005587963362307,
+   "motor_lag_scale": 1.1018589315592282,
+   "scenario_id": "holdout-3003",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0093246123731865,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.5621083901008865,
+    1.6274838964391782
+   ]
+  },
+  {
+   "drag_scale": 1.2653094562588252,
+   "kind": "iid",
+   "mass_scale": 0.9994650598485183,
+   "motor_lag_scale": 0.8362681792813189,
+   "scenario_id": "holdout-3004",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9309706088539418,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.6480060228527873,
+    0.864698197165549
+   ]
+  },
+  {
+   "drag_scale": 0.8301320779822415,
+   "kind": "iid",
+   "mass_scale": 1.0228713959913873,
+   "motor_lag_scale": 0.9505924591637268,
+   "scenario_id": "holdout-3005",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0219878700349343,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.1804924931680598,
+    0.9156150229604516
+   ]
+  },
+  {
+   "drag_scale": 1.2649901767891545,
+   "kind": "iid",
+   "mass_scale": 1.0208649201008566,
+   "motor_lag_scale": 1.1603850884974154,
+   "scenario_id": "holdout-3006",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0058566096425308,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.26168710857233224,
+    0.05622340218481092
+   ]
+  },
+  {
+   "drag_scale": 0.9609195584257055,
+   "kind": "iid",
+   "mass_scale": 1.0168497512822132,
+   "motor_lag_scale": 1.2419679624443853,
+   "scenario_id": "holdout-3007",
+   "schema_version": "1.0",
+   "thrust_scale": 0.956713770160894,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.2705526975124766,
+    -0.550903783873617
+   ]
+  },
+  {
+   "drag_scale": 0.7421152662145443,
+   "kind": "iid",
+   "mass_scale": 0.9761916931625763,
+   "motor_lag_scale": 0.9881609122288035,
+   "scenario_id": "holdout-3008",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9035350421358332,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.951539050786562,
+    -1.671879319070269
+   ]
+  },
+  {
+   "drag_scale": 1.2975865814322842,
+   "kind": "iid",
+   "mass_scale": 0.9961624425475732,
+   "motor_lag_scale": 1.0919151540841938,
+   "scenario_id": "holdout-3009",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9511210259058365,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.0571306134977405,
+    1.3923270238975674
+   ]
+  },
+  {
+   "drag_scale": 0.9243155176008773,
+   "kind": "iid",
+   "mass_scale": 1.014652486884982,
+   "motor_lag_scale": 1.1216779062529971,
+   "scenario_id": "holdout-3010",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9835523557227503,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.11195989153447439,
+    -1.7867603856073861
+   ]
+  },
+  {
+   "drag_scale": 1.2333958772121125,
+   "kind": "iid",
+   "mass_scale": 0.9749488894616095,
+   "motor_lag_scale": 1.0346130947321117,
+   "scenario_id": "holdout-3011",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9941858250922773,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.9186914793808847,
+    0.42937124190279574
+   ]
+  },
+  {
+   "drag_scale": 1.1153869477148475,
+   "kind": "iid",
+   "mass_scale": 0.9765847483275757,
+   "motor_lag_scale": 0.8880289824738632,
+   "scenario_id": "holdout-3012",
+   "schema_version": "1.0",
+   "thrust_scale": 1.019192736780511,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.5510972948727253,
+    1.3395167244270754
+   ]
+  },
+  {
+   "drag_scale": 1.2682662570052683,
+   "kind": "iid",
+   "mass_scale": 1.0183936833292535,
+   "motor_lag_scale": 1.1187900097613692,
+   "scenario_id": "holdout-3013",
+   "schema_version": "1.0",
+   "thrust_scale": 1.02307456153726,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.793011631764553,
+    -1.4666518360019314
+   ]
+  },
+  {
+   "drag_scale": 0.7739080027109274,
+   "kind": "iid",
+   "mass_scale": 0.9610759762536631,
+   "motor_lag_scale": 1.1276858638663634,
+   "scenario_id": "holdout-3014",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9840671854821765,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.968965967287907,
+    -0.38716639628788396
+   ]
+  },
+  {
+   "drag_scale": 0.7353847467805997,
+   "kind": "iid",
+   "mass_scale": 1.0224097616095753,
+   "motor_lag_scale": 0.9340093047814584,
+   "scenario_id": "holdout-3015",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0061606823655556,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.1727005027592301,
+    1.8843422426599563
+   ]
+  },
+  {
+   "drag_scale": 0.7488479076526247,
+   "kind": "iid",
+   "mass_scale": 1.019320614514442,
+   "motor_lag_scale": 0.8149207915247271,
+   "scenario_id": "holdout-3016",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9447674239471014,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.7920620514373216,
+    0.43357364524594155
+   ]
+  },
+  {
+   "drag_scale": 1.1271358741119717,
+   "kind": "iid",
+   "mass_scale": 1.0162425685167724,
+   "motor_lag_scale": 1.2310504944284337,
+   "scenario_id": "holdout-3017",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9074871568092946,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    1.9046415606253202,
+    0.16532522493990154
+   ]
+  },
+  {
+   "drag_scale": 0.7785735203384674,
+   "kind": "iid",
+   "mass_scale": 0.9927300089456442,
+   "motor_lag_scale": 1.1469899371351344,
+   "scenario_id": "holdout-3018",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9417378787618091,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.4052920018601078,
+    -1.8669575106161358
+   ]
+  },
+  {
+   "drag_scale": 1.257874926250587,
+   "kind": "iid",
+   "mass_scale": 0.9850985626770234,
+   "motor_lag_scale": 1.0817785353997458,
+   "scenario_id": "holdout-3019",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0174701770435646,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.8789239249996443,
+    -0.20611419996298874
+   ]
+  },
+  {
+   "drag_scale": 1.2360002204120704,
+   "kind": "iid",
+   "mass_scale": 0.9935508913434925,
+   "motor_lag_scale": 0.8930342181249901,
+   "scenario_id": "holdout-3020",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9687538854028999,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.0360597182277127,
+    -0.07163539236646876
+   ]
+  },
+  {
+   "drag_scale": 1.0918463703440726,
+   "kind": "iid",
+   "mass_scale": 1.010738856435491,
+   "motor_lag_scale": 0.8013168146372124,
+   "scenario_id": "holdout-3021",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0352440439343522,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.8751561558516534,
+    1.9436857650519648
+   ]
+  },
+  {
+   "drag_scale": 0.8753360800158088,
+   "kind": "iid",
+   "mass_scale": 0.9950257332282852,
+   "motor_lag_scale": 0.9846798505330926,
+   "scenario_id": "holdout-3022",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0222295054849346,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.0560717452913924,
+    -0.34516527904202743
+   ]
+  },
+  {
+   "drag_scale": 0.9845074000007094,
+   "kind": "iid",
+   "mass_scale": 1.007796179412075,
+   "motor_lag_scale": 1.131479502710678,
+   "scenario_id": "holdout-3023",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9627123275788496,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.31534847634522345,
+    1.4946723344494242
+   ]
+  },
+  {
+   "drag_scale": 0.8265357830943718,
+   "kind": "iid",
+   "mass_scale": 0.9643709351401563,
+   "motor_lag_scale": 1.0171649248550758,
+   "scenario_id": "holdout-3024",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9162408396284712,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.06975029010136602,
+    -0.11965604914586869
+   ]
+  },
+  {
+   "drag_scale": 0.8216296920516787,
+   "kind": "iid",
+   "mass_scale": 0.9552512187925106,
+   "motor_lag_scale": 1.1483297902529586,
+   "scenario_id": "holdout-3025",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0302779141499292,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.09112892350757429,
+    -0.4851801456360447
+   ]
+  },
+  {
+   "drag_scale": 1.2463227466194648,
+   "kind": "iid",
+   "mass_scale": 1.0038316344229288,
+   "motor_lag_scale": 1.1598183767914187,
+   "scenario_id": "holdout-3026",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0344968539141268,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.43614915567287804,
+    1.5737263325294397
+   ]
+  },
+  {
+   "drag_scale": 0.7261298706456626,
+   "kind": "iid",
+   "mass_scale": 0.9684870002220062,
+   "motor_lag_scale": 1.1895238995036619,
+   "scenario_id": "holdout-3027",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0212753327500759,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.2700075066361887,
+    -0.23778356905479514
+   ]
+  },
+  {
+   "drag_scale": 0.9257552645606162,
+   "kind": "iid",
+   "mass_scale": 1.0165161184305034,
+   "motor_lag_scale": 0.8899444373468869,
+   "scenario_id": "holdout-3028",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9974317947809097,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.6509657927099579,
+    -0.7292681080145322
+   ]
+  },
+  {
+   "drag_scale": 1.1694745011150225,
+   "kind": "iid",
+   "mass_scale": 1.0007009172259298,
+   "motor_lag_scale": 0.9183413371967722,
+   "scenario_id": "holdout-3029",
+   "schema_version": "1.0",
+   "thrust_scale": 1.017622249352366,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.03538089914067655,
+    -0.1073459353568591
+   ]
+  },
+  {
+   "drag_scale": 0.71573932013913,
+   "kind": "iid",
+   "mass_scale": 0.9727549279552765,
+   "motor_lag_scale": 1.0710234045064497,
+   "scenario_id": "holdout-3030",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0131122486676587,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.1353636683318893,
+    1.245194713485526
+   ]
+  },
+  {
+   "drag_scale": 0.8343279332084523,
+   "kind": "iid",
+   "mass_scale": 1.0130543185054868,
+   "motor_lag_scale": 1.2320920182923403,
+   "scenario_id": "holdout-3031",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9641558645562038,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.9187775049149689,
+    1.3013753410196869
+   ]
+  },
+  {
+   "drag_scale": 1.138222719781501,
+   "kind": "iid",
+   "mass_scale": 0.9685872235412202,
+   "motor_lag_scale": 0.8325251078312775,
+   "scenario_id": "holdout-3032",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9519864743996151,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.161432838055414,
+    -0.8125113316229071
+   ]
+  },
+  {
+   "drag_scale": 1.2875268161129565,
+   "kind": "iid",
+   "mass_scale": 1.0303073806427598,
+   "motor_lag_scale": 1.1006722499198833,
+   "scenario_id": "holdout-3033",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9876956176842093,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.52055651595861,
+    -1.701007889636987
+   ]
+  },
+  {
+   "drag_scale": 0.9014574301939101,
+   "kind": "iid",
+   "mass_scale": 1.0086672944863715,
+   "motor_lag_scale": 1.11519567153549,
+   "scenario_id": "holdout-3034",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0402758331184438,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.8715926903306035,
+    1.0780539906748312
+   ]
+  },
+  {
+   "drag_scale": 0.7054576462869329,
+   "kind": "iid",
+   "mass_scale": 1.0028458910673204,
+   "motor_lag_scale": 0.9968531648564563,
+   "scenario_id": "holdout-3035",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9443757456536088,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    0.9497733168011613,
+    -0.11213659205824156
+   ]
+  },
+  {
+   "drag_scale": 1.002091044596643,
+   "kind": "iid",
+   "mass_scale": 1.0129516477090417,
+   "motor_lag_scale": 0.8440536472026552,
+   "scenario_id": "holdout-3036",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0353022018863356,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.2970270166248805,
+    1.2085175552362468
+   ]
+  },
+  {
+   "drag_scale": 0.8695469210022636,
+   "kind": "iid",
+   "mass_scale": 1.0128659944238512,
+   "motor_lag_scale": 0.8910359240885001,
+   "scenario_id": "holdout-3037",
+   "schema_version": "1.0",
+   "thrust_scale": 0.913075538848411,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -1.199698777145568,
+    1.5801722645790273
+   ]
+  },
+  {
+   "drag_scale": 1.0327079257368927,
+   "kind": "iid",
+   "mass_scale": 0.9641041495539151,
+   "motor_lag_scale": 1.217008618977728,
+   "scenario_id": "holdout-3038",
+   "schema_version": "1.0",
+   "thrust_scale": 0.9767680373543394,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.8751662287643862,
+    1.7465937972278769
+   ]
+  },
+  {
+   "drag_scale": 1.0267662927328853,
+   "kind": "iid",
+   "mass_scale": 0.9545134292699178,
+   "motor_lag_scale": 0.9516874867489407,
+   "scenario_id": "holdout-3039",
+   "schema_version": "1.0",
+   "thrust_scale": 1.0407964786692476,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.19008365212737655,
+    -1.0220812197982023
+   ]
+  },
+  {
+   "drag_scale": 0.7216421911335221,
+   "kind": "iid",
+   "mass_scale": 1.0460141834755112,
+   "motor_lag_scale": 0.9004022812704189,
+   "scenario_id": "holdout-3040",
+   "schema_version": "1.0",
+   "thrust_scale": 1.041089218615511,
+   "timestep_s": 0.002,
+   "wind_xy_m_s": [
+    -0.9199929799146394,
+    1.6335202141526675
+   ]
+  }
+ ],
+ "tuned_holdout_summary": [
+  {
+   "failure_codes": {
+    "GATE_ORDER": 2
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.7203067020214668,
+    "lap_time_s": 8.04169316690622
+   },
+   "mission_failures": 2,
+   "observed_success_fraction_bounds": [
+    0.95,
+    0.95
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 38,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 0,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": 0.0,
+    "median_paired_time_delta_s_left_minus_right": 0.0
+   },
+   "rank": 1,
+   "successes": 38,
+   "target_s": 8.0,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "c76d8f940d8d2dd482eac907b3c24d98f4f4107f5395e16fa3ce4e3d39e1218f",
+   "wilson_95": [
+    0.8349612263085903,
+    0.9861793326138516
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 4
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.761750327139953,
+    "lap_time_s": 8.380281840370314
+   },
+   "mission_failures": 4,
+   "observed_success_fraction_bounds": [
+    0.9,
+    0.9
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 36,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 2,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": 0.044336821266680926,
+    "median_paired_time_delta_s_left_minus_right": 0.3379226599895837
+   },
+   "rank": 4,
+   "successes": 36,
+   "target_s": 8.341875000000002,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "79c87cb3c932ae9aa226fb028a70d20cc51093d9a38715db6872d9b86066e885",
+   "wilson_95": [
+    0.7694822477247771,
+    0.9604204713173936
+   ]
+  },
+  {
+   "failure_codes": {
+    "COLLISION": 3,
+    "GATE_ORDER": 9
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.9729359536060376,
+    "lap_time_s": 8.519085651091409
+   },
+   "mission_failures": 12,
+   "observed_success_fraction_bounds": [
+    0.7,
+    0.7
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 28,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 10,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": 0.24606640863489943,
+    "median_paired_time_delta_s_left_minus_right": 0.47812482442961635
+   },
+   "rank": 5,
+   "successes": 28,
+   "target_s": 8.49,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "1d545b712afac917e99b4465fd2aa47e0a7a81d0a1deba3752b8b138cbfbb858",
+   "wilson_95": [
+    0.5456998118185507,
+    0.8192515477025347
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 6
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.6867506987454199,
+    "lap_time_s": 8.596867992838854
+   },
+   "mission_failures": 6,
+   "observed_success_fraction_bounds": [
+    0.85,
+    0.85
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 34,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 4,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.030663739880633423,
+    "median_paired_time_delta_s_left_minus_right": 0.5545081079695873
+   },
+   "rank": 6,
+   "successes": 34,
+   "target_s": 8.561250000000001,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "3ace960b4630cbc3fa196e5577966ef15006aa173026d08b9655065e90fb3269",
+   "wilson_95": [
+    0.709276756335103,
+    0.9293881228267964
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 7
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.6710016252822681,
+    "lap_time_s": 6.902863025606392
+   },
+   "mission_failures": 7,
+   "observed_success_fraction_bounds": [
+    0.825,
+    0.825
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 33,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 5,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.04391299325832754,
+    "median_paired_time_delta_s_left_minus_right": -1.14077857789737
+   },
+   "rank": 7,
+   "successes": 33,
+   "target_s": 6.849,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "e24a1de49e758be54bcb9b81fe8e7dfa4874adeaa99123ef44aec214828948cc",
+   "wilson_95": [
+    0.6805000966821229,
+    0.9125458625396408
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 7
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.6491257746737986,
+    "lap_time_s": 6.903213493965477
+   },
+   "mission_failures": 7,
+   "observed_success_fraction_bounds": [
+    0.825,
+    0.825
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 33,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 5,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.0657106653247469,
+    "median_paired_time_delta_s_left_minus_right": -1.1403899280745646
+   },
+   "rank": 8,
+   "successes": 33,
+   "target_s": 6.849,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "68f6b02cbf5f987c081226adb00e2ef9bcc6f76a9d010095433a27858d57641a",
+   "wilson_95": [
+    0.6805000966821229,
+    0.9125458625396408
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 6
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.5797814452273764,
+    "lap_time_s": 8.814947615809984
+   },
+   "mission_failures": 6,
+   "observed_success_fraction_bounds": [
+    0.85,
+    0.85
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 34,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 4,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.1377217900303207,
+    "median_paired_time_delta_s_left_minus_right": 0.7723743987537999
+   },
+   "rank": 9,
+   "successes": 34,
+   "target_s": 8.780625,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "6014f1eff7643a38c72eafb3c378db2d392ffc2a41c44e08e77be57a73a36791",
+   "wilson_95": [
+    0.709276756335103,
+    0.9293881228267964
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 6
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.5629943458073563,
+    "lap_time_s": 8.815162971574836
+   },
+   "mission_failures": 6,
+   "observed_success_fraction_bounds": [
+    0.85,
+    0.85
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 34,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 4,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.15433388521407004,
+    "median_paired_time_delta_s_left_minus_right": 0.7726606518788772
+   },
+   "rank": 10,
+   "successes": 34,
+   "target_s": 8.780625,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "32bbd54773a48168477e3b0fa1008a697ce9e8a2ba88b9b6b0890d7718ee1f37",
+   "wilson_95": [
+    0.709276756335103,
+    0.9293881228267964
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 7
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.6756075674355957,
+    "lap_time_s": 9.031701381067574
+   },
+   "mission_failures": 7,
+   "observed_success_fraction_bounds": [
+    0.825,
+    0.825
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 33,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 5,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.043696175549398975,
+    "median_paired_time_delta_s_left_minus_right": 0.9899289665768389
+   },
+   "rank": 11,
+   "successes": 33,
+   "target_s": 9.0,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "e15fd71169519ea1df783517999dac98d72230dc33ae02fb17ce77a774c28bc3",
+   "wilson_95": [
+    0.6805000966821229,
+    0.9125458625396408
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 7
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.655435364913161,
+    "lap_time_s": 9.032008335763095
+   },
+   "mission_failures": 7,
+   "observed_success_fraction_bounds": [
+    0.825,
+    0.825
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 33,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 5,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.06392525812859617,
+    "median_paired_time_delta_s_left_minus_right": 0.9902602364278437
+   },
+   "rank": 12,
+   "successes": 33,
+   "target_s": 9.0,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "a5e96efb62cfd1df7d8a5120593c5b606bc97f18155a8c2546c8322259bd37c3",
+   "wilson_95": [
+    0.6805000966821229,
+    0.9125458625396408
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 8
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.6117294551093821,
+    "lap_time_s": 9.034570569486684
+   },
+   "mission_failures": 8,
+   "observed_success_fraction_bounds": [
+    0.8,
+    0.8
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 32,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 6,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.10571344657147519,
+    "median_paired_time_delta_s_left_minus_right": 0.9916812979909748
+   },
+   "rank": 13,
+   "successes": 32,
+   "target_s": 9.0,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "c283da4404a8a8480bbe8ddadbd9a7f34443327ffe0b9d03857dc142ae02ad96",
+   "wilson_95": [
+    0.652426936536005,
+    0.895000102745623
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 8
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.5945713464180866,
+    "lap_time_s": 9.035152322065501
+   },
+   "mission_failures": 8,
+   "observed_success_fraction_bounds": [
+    0.8,
+    0.8
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 32,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 6,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": -0.12289550914529895,
+    "median_paired_time_delta_s_left_minus_right": 0.9920910459904198
+   },
+   "rank": 14,
+   "successes": 32,
+   "target_s": 9.0,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "815f75b04ab7ff5aca0f2a4d3e52a74df40f1b8d20296bfab810672952b191f6",
+   "wilson_95": [
+    0.652426936536005,
+    0.895000102745623
+   ]
+  },
+  {
+   "failure_codes": {
+    "GATE_ORDER": 9
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 0.8384013972773725,
+    "lap_time_s": 10.26484522044407
+   },
+   "mission_failures": 9,
+   "observed_success_fraction_bounds": [
+    0.775,
+    0.775
+   ],
+   "pace": "trained",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 31,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 7,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": 0.11931973161652287,
+    "median_paired_time_delta_s_left_minus_right": 2.2236966428533584
+   },
+   "rank": 15,
+   "successes": 31,
+   "target_s": 10.245000000000001,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "171e08610e93225ffe43659b7b05c8a88875b5bb0ff1373ff5581a888284de28",
+   "wilson_95": [
+    0.6249690325768998,
+    0.8768390867645927
+   ]
+  },
+  {
+   "failure_codes": {
+    "COLLISION": 28,
+    "GATE_ORDER": 5
+   },
+   "medians_given_success": {
+    "lap_energy_wh": 1.4297100709162942,
+    "lap_time_s": 4.08090826244563
+   },
+   "mission_failures": 33,
+   "observed_success_fraction_bounds": [
+    0.175,
+    0.175
+   ],
+   "pace": "original",
+   "paired_vs_retimed_nominal_winner": {
+    "iid_pair_counts": {
+     "both_succeeded": 7,
+     "left_only": 0,
+     "neither_succeeded": 2,
+     "right_only": 31,
+     "unknown": 0
+    },
+    "median_paired_energy_delta_wh_left_minus_right": 0.7272012850842694,
+    "median_paired_time_delta_s_left_minus_right": -3.960729972031559
+   },
+   "rank": 1,
+   "successes": 7,
+   "target_s": 4.0,
+   "trials": 40,
+   "unknown": 0,
+   "variant_id": "2357d54db1ecb9af12de4ee441b0f2f7cda8c986f035b8f662cb09168d3dd438",
+   "wilson_95": [
+    0.0874541374603592,
+    0.31949990331787714
+   ]
+  }
+ ],
+ "tuned_selection": {
+  "holdout_plans": [
+   {
+    "pace": "trained",
+    "rank": 1,
+    "target_s": 8.0,
+    "variant_id": "c76d8f940d8d2dd482eac907b3c24d98f4f4107f5395e16fa3ce4e3d39e1218f"
+   },
+   {
+    "pace": "trained",
+    "rank": 4,
+    "target_s": 8.341875000000002,
+    "variant_id": "79c87cb3c932ae9aa226fb028a70d20cc51093d9a38715db6872d9b86066e885"
+   },
+   {
+    "pace": "trained",
+    "rank": 5,
+    "target_s": 8.49,
+    "variant_id": "1d545b712afac917e99b4465fd2aa47e0a7a81d0a1deba3752b8b138cbfbb858"
+   },
+   {
+    "pace": "trained",
+    "rank": 6,
+    "target_s": 8.561250000000001,
+    "variant_id": "3ace960b4630cbc3fa196e5577966ef15006aa173026d08b9655065e90fb3269"
+   },
+   {
+    "pace": "trained",
+    "rank": 7,
+    "target_s": 6.849,
+    "variant_id": "e24a1de49e758be54bcb9b81fe8e7dfa4874adeaa99123ef44aec214828948cc"
+   },
+   {
+    "pace": "trained",
+    "rank": 8,
+    "target_s": 6.849,
+    "variant_id": "68f6b02cbf5f987c081226adb00e2ef9bcc6f76a9d010095433a27858d57641a"
+   },
+   {
+    "pace": "trained",
+    "rank": 9,
+    "target_s": 8.780625,
+    "variant_id": "6014f1eff7643a38c72eafb3c378db2d392ffc2a41c44e08e77be57a73a36791"
+   },
+   {
+    "pace": "trained",
+    "rank": 10,
+    "target_s": 8.780625,
+    "variant_id": "32bbd54773a48168477e3b0fa1008a697ce9e8a2ba88b9b6b0890d7718ee1f37"
+   },
+   {
+    "pace": "trained",
+    "rank": 11,
+    "target_s": 9.0,
+    "variant_id": "e15fd71169519ea1df783517999dac98d72230dc33ae02fb17ce77a774c28bc3"
+   },
+   {
+    "pace": "trained",
+    "rank": 12,
+    "target_s": 9.0,
+    "variant_id": "a5e96efb62cfd1df7d8a5120593c5b606bc97f18155a8c2546c8322259bd37c3"
+   },
+   {
+    "pace": "trained",
+    "rank": 13,
+    "target_s": 9.0,
+    "variant_id": "c283da4404a8a8480bbe8ddadbd9a7f34443327ffe0b9d03857dc142ae02ad96"
+   },
+   {
+    "pace": "trained",
+    "rank": 14,
+    "target_s": 9.0,
+    "variant_id": "815f75b04ab7ff5aca0f2a4d3e52a74df40f1b8d20296bfab810672952b191f6"
+   },
+   {
+    "pace": "trained",
+    "rank": 15,
+    "target_s": 10.245000000000001,
+    "variant_id": "171e08610e93225ffe43659b7b05c8a88875b5bb0ff1373ff5581a888284de28"
+   },
+   {
+    "pace": "original",
+    "rank": 1,
+    "target_s": 4.0,
+    "variant_id": "2357d54db1ecb9af12de4ee441b0f2f7cda8c986f035b8f662cb09168d3dd438"
+   }
+  ],
+  "leaders": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ranking": [
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 2.0,
+    "nominal_time_s": 4.066182612509657,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 1,
+    "role": "Co-design",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 4.067038430808865,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 4,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     }
+    ],
+    "rank": 2,
+    "role": "Candidate 2",
+    "selection": "selected",
+    "successes": 6
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 2.0,
+    "nominal_time_s": 5.495701089620402,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 1,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 3,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 4,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 5,
+      "unknown": 0
+     }
+    ],
+    "rank": 3,
+    "role": "Nominal rank 3",
+    "selection": "selected",
+    "successes": 5
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 5.600810004461459,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 4,
+    "role": "Nominal rank 4",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 5.620683547999832,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 1,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 3,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     }
+    ],
+    "rank": 5,
+    "role": "Nominal rank 5",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 5.749727755630952,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 6,
+    "role": "Nominal rank 6",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.2,
+    "nominal_time_s": 5.753535274053434,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 7,
+    "role": "Fixed hardware",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.2,
+    "nominal_time_s": 5.754254574163407,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 8,
+    "role": "Nominal rank 8",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 5.901789495868898,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 9,
+    "role": "Nominal rank 9",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_5in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 5.902509811630781,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 10,
+    "role": "Nominal rank 10",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 6.052295373647996,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 11,
+    "role": "Nominal rank 11",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 6.053095877253368,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 12,
+    "role": "Nominal rank 12",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 6.06291036022788,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 13,
+    "role": "Nominal rank 13",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_6in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 6.06374149133943,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 6,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 14,
+    "role": "Nominal rank 14",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1900_dal5046"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 6.653541470633205,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 5,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 7,
+      "unknown": 0
+     }
+    ],
+    "rank": 15,
+    "role": "Nominal rank 15",
+    "selection": "selected",
+    "successes": 7
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1050_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 2.0,
+    "nominal_time_s": 6.686213361886624,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 1,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 2,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 4,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 5,
+      "unknown": 0
+     }
+    ],
+    "rank": 16,
+    "role": "Nominal rank 16",
+    "selection": "selected",
+    "successes": 5
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 2.0,
+    "nominal_time_s": 6.822211793168218,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 3,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 3,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 4,
+      "unknown": 0
+     }
+    ],
+    "rank": 17,
+    "role": "Nominal rank 17",
+    "selection": "selected",
+    "successes": 4
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2207_1700_hq5543"
+    },
+    "multiplier": 1.5,
+    "nominal_time_s": 6.889158061095358,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 4,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 5,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 5,
+      "unknown": 0
+     }
+    ],
+    "rank": 18,
+    "role": "Nominal rank 18",
+    "selection": "selected",
+    "successes": 5
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_2200_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "multiplier": null,
+    "nominal_time_s": 7.949209726030043,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     }
+    ],
+    "rank": 19,
+    "role": "Nominal rank 19",
+    "selection": "no_training_success",
+    "successes": 0
+   },
+   {
+    "hardware": {
+     "battery_id": "tattu_1300_6s",
+     "frame_id": "estimated_7in",
+     "propulsion_pair_id": "emax_2807_1300_hq743"
+    },
+    "multiplier": null,
+    "nominal_time_s": 9.103066040068828,
+    "pace_scores": [
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     },
+     {
+      "mean_time_all_complete_s": null,
+      "successes": 0,
+      "unknown": 0
+     }
+    ],
+    "rank": 20,
+    "role": "Nominal rank 20",
+    "selection": "no_training_success",
+    "successes": 0
+   }
+  ]
+ },
+ "source": "results/reliable_hardware_v1 (teammates' archive)"
+}
