@@ -1,0 +1,344 @@
+{
+  "fidelity": {
+    "T": 16.0,
+    "rows": [
+      {
+        "case": "MuJoCo CPU (reference)",
+        "dt": 0.002,
+        "rms_vs_mujoco": 0.0,
+        "max_vs_mujoco": 0.0,
+        "rms_tracking": 0.1323,
+        "gates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        "wall_s": 0.78
+      },
+      {
+        "case": "JAX Euler, MuJoCo inertia",
+        "dt": 0.002,
+        "rms_vs_mujoco": 0.0006,
+        "max_vs_mujoco": 0.0024,
+        "rms_tracking": 0.1324,
+        "gates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        "wall_s": 0.235
+      },
+      {
+        "case": "JAX Euler, analytic inertia",
+        "dt": 0.002,
+        "rms_vs_mujoco": 0.001,
+        "max_vs_mujoco": 0.0031,
+        "rms_tracking": 0.1323,
+        "gates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        "wall_s": 0.234
+      },
+      {
+        "case": "JAX RK4 dt=5 ms (200 Hz ctrl)",
+        "dt": 0.005,
+        "rms_vs_mujoco": 0.0042,
+        "max_vs_mujoco": 0.0062,
+        "rms_tracking": 0.1325,
+        "gates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        "wall_s": 0.131
+      },
+      {
+        "case": "JAX RK4 dt=10 ms (100 Hz ctrl)",
+        "dt": 0.01,
+        "rms_vs_mujoco": 0.0049,
+        "max_vs_mujoco": 0.0086,
+        "rms_tracking": 0.133,
+        "gates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        "wall_s": 0.066
+      },
+      {
+        "case": "JAX Euler dt=10 ms (100 Hz ctrl)",
+        "dt": 0.01,
+        "rms_vs_mujoco": 0.0149,
+        "max_vs_mujoco": 0.0221,
+        "rms_tracking": 0.1339,
+        "gates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ],
+        "wall_s": 0.05
+      }
+    ],
+    "inertia": {
+      "mass_mujoco": 0.556,
+      "mass_analytic": 0.556,
+      "J_diag_mujoco": [
+        0.0011364,
+        0.0016019,
+        0.0025415
+      ],
+      "J_diag_analytic": [
+        0.001124,
+        0.0015895,
+        0.0025182
+      ]
+    }
+  },
+  "throughput": [
+    {
+      "backend": "jax",
+      "integrator": "euler",
+      "dt": 0.002,
+      "n": 1024,
+      "steps": 1000,
+      "compile_s": 0.45,
+      "run_s": 0.036,
+      "env_steps_per_s": 28757040,
+      "sim_s_per_s": 57514,
+      "peak_mem_mb": 64.4,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "jax",
+      "integrator": "euler",
+      "dt": 0.002,
+      "n": 4096,
+      "steps": 1000,
+      "compile_s": 0.49,
+      "run_s": 0.044,
+      "env_steps_per_s": 94078064,
+      "sim_s_per_s": 188156,
+      "peak_mem_mb": 97.4,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "jax",
+      "integrator": "euler",
+      "dt": 0.002,
+      "n": 16384,
+      "steps": 1000,
+      "compile_s": 0.45,
+      "run_s": 0.07,
+      "env_steps_per_s": 233321906,
+      "sim_s_per_s": 466644,
+      "peak_mem_mb": 99.3,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "jax",
+      "integrator": "euler",
+      "dt": 0.002,
+      "n": 65536,
+      "steps": 1000,
+      "compile_s": 0.63,
+      "run_s": 0.214,
+      "env_steps_per_s": 306258017,
+      "sim_s_per_s": 612516,
+      "peak_mem_mb": 117.0,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "jax",
+      "integrator": "euler",
+      "dt": 0.002,
+      "n": 262144,
+      "steps": 1000,
+      "compile_s": 1.32,
+      "run_s": 0.901,
+      "env_steps_per_s": 290919723,
+      "sim_s_per_s": 581839,
+      "peak_mem_mb": 198.0,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "jax",
+      "integrator": "rk4",
+      "dt": 0.01,
+      "n": 4096,
+      "steps": 1000,
+      "compile_s": 0.7,
+      "run_s": 0.066,
+      "env_steps_per_s": 62405421,
+      "sim_s_per_s": 624054,
+      "peak_mem_mb": 161.4,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "jax",
+      "integrator": "rk4",
+      "dt": 0.01,
+      "n": 65536,
+      "steps": 1000,
+      "compile_s": 1.21,
+      "run_s": 0.483,
+      "env_steps_per_s": 135742883,
+      "sim_s_per_s": 1357429,
+      "peak_mem_mb": 184.2,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "mjx",
+      "integrator": "implicitfast",
+      "dt": 0.002,
+      "n": 1024,
+      "steps": 1000,
+      "compile_s": 6.75,
+      "run_s": 1.991,
+      "env_steps_per_s": 514328,
+      "sim_s_per_s": 1029,
+      "peak_mem_mb": 162.2,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "mjx",
+      "integrator": "implicitfast",
+      "dt": 0.002,
+      "n": 4096,
+      "steps": 1000,
+      "compile_s": 9.13,
+      "run_s": 4.315,
+      "env_steps_per_s": 949251,
+      "sim_s_per_s": 1899,
+      "peak_mem_mb": 178.6,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "mjx",
+      "integrator": "implicitfast",
+      "dt": 0.002,
+      "n": 16384,
+      "steps": 1000,
+      "compile_s": 21.83,
+      "run_s": 18.09,
+      "env_steps_per_s": 905685,
+      "sim_s_per_s": 1811,
+      "peak_mem_mb": 676.6,
+      "device": "cuda:0"
+    },
+    {
+      "backend": "mjx",
+      "integrator": "implicitfast",
+      "dt": 0.002,
+      "n": 65536,
+      "steps": 1000,
+      "compile_s": 75.77,
+      "run_s": 71.283,
+      "env_steps_per_s": 919379,
+      "sim_s_per_s": 1839,
+      "peak_mem_mb": 2680.3,
+      "device": "cuda:0"
+    }
+  ],
+  "grad_f32": {
+    "dtype": "float32",
+    "horizon_s": 6.0,
+    "steps": 3000,
+    "loss": 0.012420577928423882,
+    "grad": {
+      "arm_length": 0.05091647058725357,
+      "core_mass": -0.004015807062387466,
+      "max_thrust": 0.0
+    },
+    "compile_s": 2.7,
+    "forward_s": 0.081,
+    "grad_s": 0.3767,
+    "finite_diff": {
+      "arm_length": 0.06561590731143951,
+      "core_mass": -0.005514409393072128,
+      "max_thrust": 0.0
+    },
+    "batched_grad": {
+      "n_designs": 256,
+      "seconds": 0.405
+    },
+    "peak_mem_mb": 512.0
+  },
+  "grad_f64": {
+    "dtype": "float64",
+    "horizon_s": 6.0,
+    "steps": 3000,
+    "loss": 0.01242048476436378,
+    "grad": {
+      "arm_length": 0.05091520745816222,
+      "core_mass": -0.004015770318905861,
+      "max_thrust": 0.0
+    },
+    "compile_s": 2.97,
+    "forward_s": 0.1443,
+    "grad_s": 0.5579,
+    "finite_diff": {
+      "arm_length": 0.05091520733591345,
+      "core_mass": -0.004015770308801517,
+      "max_thrust": 0.0
+    },
+    "batched_grad": {
+      "n_designs": 256,
+      "seconds": 0.625
+    },
+    "peak_mem_mb": 1024.0
+  },
+  "mjx_grad": {
+    "default": {
+      "horizon_s": 1.0,
+      "steps": 500,
+      "error": "ValueError: Reverse-mode differentiation does not work for lax.while_loop or lax.fori_loop with dynamic start/stop values. Try using lax.scan, or using fori_loop with static start/stop."
+    },
+    "constraints_disabled": {
+      "horizon_s": 1.0,
+      "steps": 500,
+      "compile_s": 9.63,
+      "grad_s": 0.6749,
+      "grad": 0.00010428542736917734,
+      "peak_mem_mb": 144.1
+    }
+  },
+  "jax_grad_1s": {
+    "horizon_s": 1.0,
+    "grad_s": 0.0743,
+    "grad": 0.0009867274202406406
+  },
+  "device": "cuda:0",
+  "total_s": 283.0
+}
