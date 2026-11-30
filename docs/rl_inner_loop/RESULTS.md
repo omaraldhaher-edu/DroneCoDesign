@@ -15,7 +15,7 @@ Setup, scope and plan: [PLAN.md](PLAN.md). Work log: [WORKLOG.md](WORKLOG.md). T
 
 ![RL vs tuned](results/rl_vs_tuned.png)
 
-**Demo.** The same rank-7 drone flown by both controllers in the teammates' MuJoCo simulator, with the lap clocks aligned at gate 0. The still is the moment the RL drone (blue) finishes its 2.75 s lap; the tuned drone (white) is about halfway round. Videos: `python -m rl.render_race rl/runs/drone_rl_runs/ft_r7_s0 --rank 7` writes `sim/videos/race_r7.mp4`, and `--align start` replays from takeoff instead.
+**Demo.** The same rank-7 drone flown by both controllers in the teammates' MuJoCo simulator, with the lap clocks aligned at gate 0. The still is the moment the RL drone (blue) finishes its 2.75 s lap; the tuned drone (white) is about halfway round. Videos: [media/race_r7.mp4](media/race_r7.mp4) (lap-aligned) and [media/race_r7_from_takeoff.mp4](media/race_r7_from_takeoff.mp4) (from takeoff). To regenerate: `python -m rl.render_race rl/runs/drone_rl_runs/ft_r7_s0 --rank 7`, and add `--align start` for the takeoff version.
 
 ![race](results/race_r7.png)
 
