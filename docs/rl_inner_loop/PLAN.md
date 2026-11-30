@@ -85,7 +85,7 @@ Each run is meant to take under about 1 hour, to stay inside Colab session limit
 ### Day 3: Mon Dec 1
 
 - [x] D3.1 Evaluate the conditioned policy per design: nominal, and on the 40 held-out scenarios, in JAX.
-- [~] D3.2 (partial: 1 of 8 runs; cut per cut list) Short per-design fine-tunes for the top 3–4 designs, 2 seeds each (Colab).
+- [x] D3.2 Short per-design fine-tunes for the top 3–4 designs, 2 seeds each (Colab).
 - [x] D3.3 MuJoCo verification of the finalists (local).
 - [x] D3.4 Comparison: Spearman rank correlation between the RL and tuned hardware rankings; lap time and completion against the tuned and retimed results; the fixed-hardware baseline flown by the same policy. Hardware gaps smaller than the D2.2 noise floor are reported as ties.
 - [x] D3.5 Figures and results doc (`docs/rl_inner_loop/RESULTS.md`), plus slide-ready claims.

@@ -1,0 +1,485 @@
+{
+ "checkpoint": {
+  "designs_ranks": [
+   1
+  ],
+  "seed": 0,
+  "git": "50297b5",
+  "device": "Tesla T4",
+  "platform": "gpu",
+  "jax": "0.11.1",
+  "argv": {
+   "designs": "1",
+   "no_randomize": false,
+   "total_steps": 60000000.0,
+   "num_envs": 4096,
+   "num_steps": 64,
+   "minibatches": 8,
+   "epochs": 4,
+   "lr": 0.0001,
+   "ent_coef": 0.0,
+   "gamma": 0.995,
+   "hidden": "256,256",
+   "episode_s": 12.0,
+   "random_start_frac": 0.7,
+   "gate_bonus": 5.0,
+   "crash_penalty": 10.0,
+   "time_penalty": 0.01,
+   "wide_gate_frac": 0.5,
+   "hard_gate_start_frac": 0.4,
+   "stall_s": 3.0,
+   "axis_w": 1.0,
+   "seed": 0,
+   "chunk": 10,
+   "eval_every": 5,
+   "init": "/content/drive/MyDrive/drone_rl_runs/cond_dr_s0/ckpt_best.pkl",
+   "out": "/content/drive/MyDrive/drone_rl_runs/ft_r1_s0"
+  },
+  "init": "/content/drive/MyDrive/drone_rl_runs/cond_dr_s0/ckpt_best.pkl",
+  "chunk": 21,
+  "update": 220,
+  "env_steps": 57671680,
+  "wall_s": 128.81080842018127,
+  "sps": 538570.1956377794,
+  "episodes": 3517,
+  "ep_return": 115.68319945976684,
+  "gates_per_episode": 13.318168893943701,
+  "crash_frac": 0.46118851293716234,
+  "collision_frac": 0.45038384987205005,
+  "wrong_gate_frac": 0.008814330395223202,
+  "ground_frac": 0.0011373329542223485,
+  "timeout_frac": 0.5058288313903896,
+  "stall_frac": 0.03298265567244811,
+  "laps": 5733,
+  "lap_time_mean": 3.0977100776207918,
+  "approx_kl": 0.003433250356465578,
+  "vf_loss": 4.300222873687744,
+  "log_std": -3.1291444301605225,
+  "eval_success": 1,
+  "eval_n": 1,
+  "eval_mean_lap": 3.0550451278686523,
+  "eval_passes_mean": 7.0
+ },
+ "nominal": [
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 3.0550451278686523,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  }
+ ],
+ "holdout": [
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 3.0568645000457764,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 3.0078160762786865,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 3.060579538345337,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 3.159430980682373,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 3.0380821228027344,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3006",
+   "success": true,
+   "lap_time_s": 3.112708568572998,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3007",
+   "success": true,
+   "lap_time_s": 3.2618417739868164,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3008",
+   "success": true,
+   "lap_time_s": 3.2050178050994873,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3009",
+   "success": true,
+   "lap_time_s": 3.141677141189575,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3010",
+   "success": true,
+   "lap_time_s": 3.1404192447662354,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3011",
+   "success": true,
+   "lap_time_s": 3.0337166786193848,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3012",
+   "success": true,
+   "lap_time_s": 2.9948947429656982,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3013",
+   "success": true,
+   "lap_time_s": 3.084787368774414,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3014",
+   "success": true,
+   "lap_time_s": 3.0265583992004395,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3015",
+   "success": true,
+   "lap_time_s": 3.0567803382873535,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3016",
+   "success": true,
+   "lap_time_s": 3.167509078979492,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3017",
+   "success": true,
+   "lap_time_s": 3.389493465423584,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3018",
+   "success": true,
+   "lap_time_s": 3.198920488357544,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3019",
+   "success": true,
+   "lap_time_s": 3.027863025665283,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3020",
+   "success": true,
+   "lap_time_s": 3.097304105758667,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3021",
+   "success": true,
+   "lap_time_s": 3.013705253601074,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3022",
+   "success": true,
+   "lap_time_s": 3.0142838954925537,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3023",
+   "success": true,
+   "lap_time_s": 3.1504292488098145,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3024",
+   "success": true,
+   "lap_time_s": 3.1416759490966797,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3025",
+   "success": true,
+   "lap_time_s": 2.965850830078125,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3026",
+   "success": true,
+   "lap_time_s": 3.0429000854492188,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3027",
+   "success": true,
+   "lap_time_s": 2.99595308303833,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3028",
+   "success": true,
+   "lap_time_s": 3.0739212036132812,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3029",
+   "success": true,
+   "lap_time_s": 3.0322394371032715,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3030",
+   "success": true,
+   "lap_time_s": 2.9992780685424805,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3031",
+   "success": true,
+   "lap_time_s": 3.173856258392334,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3032",
+   "success": true,
+   "lap_time_s": 3.08429217338562,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3033",
+   "success": true,
+   "lap_time_s": 3.1529955863952637,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3034",
+   "success": true,
+   "lap_time_s": 3.0178067684173584,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3035",
+   "success": true,
+   "lap_time_s": 3.161266803741455,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3036",
+   "success": true,
+   "lap_time_s": 3.003011465072632,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3037",
+   "success": true,
+   "lap_time_s": 3.2456612586975098,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3038",
+   "success": true,
+   "lap_time_s": 3.0542290210723877,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3039",
+   "success": true,
+   "lap_time_s": 2.9500279426574707,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  },
+  {
+   "rank": 1,
+   "id": "emax_2207_1700_hq5543|tattu_2200_6s|estimated_6in",
+   "scenario": "holdout-3040",
+   "success": true,
+   "lap_time_s": 3.0349864959716797,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 4.066182612509657
+  }
+ ],
+ "holdout_by_rank": {
+  "1": {
+   "successes": 40,
+   "trials": 40,
+   "median_lap_s": 3.0587220191955566
+  }
+ },
+ "eval_seconds": 8.202964067459106
+}

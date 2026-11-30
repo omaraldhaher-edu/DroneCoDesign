@@ -1,0 +1,168 @@
+{
+ "checkpoint": {
+  "designs_ranks": [
+   1
+  ],
+  "seed": 1,
+  "git": "50297b5",
+  "device": "Tesla T4",
+  "platform": "gpu",
+  "jax": "0.11.1",
+  "argv": {
+   "designs": "1",
+   "no_randomize": false,
+   "total_steps": 60000000.0,
+   "num_envs": 4096,
+   "num_steps": 64,
+   "minibatches": 8,
+   "epochs": 4,
+   "lr": 0.0001,
+   "ent_coef": 0.0,
+   "gamma": 0.995,
+   "hidden": "256,256",
+   "episode_s": 12.0,
+   "random_start_frac": 0.7,
+   "gate_bonus": 5.0,
+   "crash_penalty": 10.0,
+   "time_penalty": 0.01,
+   "wide_gate_frac": 0.5,
+   "hard_gate_start_frac": 0.4,
+   "stall_s": 3.0,
+   "axis_w": 1.0,
+   "seed": 1,
+   "chunk": 10,
+   "eval_every": 5,
+   "init": "/content/drive/MyDrive/drone_rl_runs/cond_dr_s0/ckpt_best.pkl",
+   "out": "/content/drive/MyDrive/drone_rl_runs/ft_r1_s1"
+  },
+  "init": "/content/drive/MyDrive/drone_rl_runs/cond_dr_s0/ckpt_best.pkl",
+  "chunk": 15,
+  "update": 160,
+  "env_steps": 41943040,
+  "wall_s": 99.69289565086365,
+  "sps": 546906.0233269491,
+  "episodes": 4019,
+  "ep_return": 96.06638000746455,
+  "gates_per_episode": 11.485444140333417,
+  "crash_frac": 0.5543667578999751,
+  "collision_frac": 0.5486439412789251,
+  "wrong_gate_frac": 0.003981089823339139,
+  "ground_frac": 0.0009952724558347848,
+  "timeout_frac": 0.41005225180393134,
+  "stall_frac": 0.03558099029609355,
+  "laps": 5344,
+  "lap_time_mean": 3.0853797775542664,
+  "approx_kl": 0.005155570805072784,
+  "vf_loss": 4.608865261077881,
+  "log_std": -3.1072254180908203,
+  "eval_success": 1,
+  "eval_n": 1,
+  "eval_mean_lap": 3.049420118331909,
+  "eval_passes_mean": 7.0
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 3.061380850058307,
+   "lap_energy_wh": 1.4115445531924764,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 3.074813704363134,
+   "lap_energy_wh": 1.4284816445653012,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 3.0056113679193572,
+   "lap_energy_wh": 1.393362860901553,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 3.046634633458587,
+   "lap_energy_wh": 1.4102530479729327,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 3.163806145872508,
+   "lap_energy_wh": 1.4860556823236402,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 3.039637318872994,
+   "lap_energy_wh": 1.427142747834726,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  }
+ ],
+ "seconds": 6.298145771026611
+}
