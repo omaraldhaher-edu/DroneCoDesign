@@ -1,0 +1,484 @@
+{
+ "checkpoint": {
+  "designs_ranks": [
+   7
+  ],
+  "seed": 3,
+  "git": "50297b5",
+  "device": "Tesla T4",
+  "platform": "gpu",
+  "jax": "0.11.1",
+  "argv": {
+   "designs": "7",
+   "no_randomize": false,
+   "total_steps": 200000000.0,
+   "num_envs": 4096,
+   "num_steps": 64,
+   "minibatches": 8,
+   "epochs": 4,
+   "lr": 0.0003,
+   "ent_coef": 0.0,
+   "gamma": 0.995,
+   "hidden": "256,256",
+   "episode_s": 12.0,
+   "random_start_frac": 0.7,
+   "gate_bonus": 5.0,
+   "crash_penalty": 10.0,
+   "time_penalty": 0.01,
+   "wide_gate_frac": 0.5,
+   "hard_gate_start_frac": 0.4,
+   "stall_s": 3.0,
+   "axis_w": 1.0,
+   "seed": 3,
+   "chunk": 10,
+   "eval_every": 5,
+   "init": null,
+   "out": "/content/drive/MyDrive/drone_rl_runs/m1_dr_s3"
+  },
+  "chunk": 75,
+  "update": 760,
+  "env_steps": 199229440,
+  "wall_s": 411.80294942855835,
+  "sps": 536472.3821746872,
+  "episodes": 3313,
+  "ep_return": 40.417069121642015,
+  "gates_per_episode": 5.645336552973136,
+  "crash_frac": 0.3552671294898883,
+  "collision_frac": 0.3465137337760338,
+  "wrong_gate_frac": 0.008753395713854513,
+  "ground_frac": 0.0,
+  "timeout_frac": 0.5671596740114699,
+  "stall_frac": 0.07757319649864171,
+  "laps": 1197,
+  "lap_time_mean": 7.7237152125104425,
+  "approx_kl": 0.0033989022485911846,
+  "vf_loss": 0.634209156036377,
+  "log_std": -2.223942518234253,
+  "eval_success": 1,
+  "eval_n": 1,
+  "eval_mean_lap": 7.548675537109375,
+  "eval_passes_mean": 7.0
+ },
+ "nominal": [
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 7.548675537109375,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  }
+ ],
+ "holdout": [
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 7.498891830444336,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 7.464101791381836,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 7.61556339263916,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 7.720219612121582,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 7.481382846832275,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3006",
+   "success": true,
+   "lap_time_s": 7.626227855682373,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3007",
+   "success": true,
+   "lap_time_s": 7.620425701141357,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3008",
+   "success": true,
+   "lap_time_s": 7.574568748474121,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3009",
+   "success": true,
+   "lap_time_s": 7.676129341125488,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3010",
+   "success": true,
+   "lap_time_s": 7.580100059509277,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3011",
+   "success": true,
+   "lap_time_s": 7.657370090484619,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3012",
+   "success": true,
+   "lap_time_s": 7.648670196533203,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3013",
+   "success": true,
+   "lap_time_s": 7.617262363433838,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3014",
+   "success": true,
+   "lap_time_s": 7.5582098960876465,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3015",
+   "success": true,
+   "lap_time_s": 7.4564008712768555,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3016",
+   "success": true,
+   "lap_time_s": 7.570799350738525,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3017",
+   "success": true,
+   "lap_time_s": 7.660469055175781,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3018",
+   "success": true,
+   "lap_time_s": 7.549764156341553,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3019",
+   "success": true,
+   "lap_time_s": 7.618191242218018,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3020",
+   "success": true,
+   "lap_time_s": 7.59116792678833,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3021",
+   "success": true,
+   "lap_time_s": 7.6735992431640625,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3022",
+   "success": true,
+   "lap_time_s": 7.4853434562683105,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3023",
+   "success": true,
+   "lap_time_s": 7.5637993812561035,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3024",
+   "success": true,
+   "lap_time_s": 7.546161651611328,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3025",
+   "success": true,
+   "lap_time_s": 7.499087333679199,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3026",
+   "success": true,
+   "lap_time_s": 7.572452545166016,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3027",
+   "success": true,
+   "lap_time_s": 7.502272605895996,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3028",
+   "success": true,
+   "lap_time_s": 7.527811050415039,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3029",
+   "success": true,
+   "lap_time_s": 7.642586708068848,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3030",
+   "success": true,
+   "lap_time_s": 7.475661277770996,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3031",
+   "success": true,
+   "lap_time_s": 7.545822620391846,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3032",
+   "success": true,
+   "lap_time_s": 7.693831920623779,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3033",
+   "success": true,
+   "lap_time_s": 7.620418548583984,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3034",
+   "success": true,
+   "lap_time_s": 7.508363246917725,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3035",
+   "success": true,
+   "lap_time_s": 7.543032646179199,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3036",
+   "success": true,
+   "lap_time_s": 7.658540725708008,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3037",
+   "success": true,
+   "lap_time_s": 7.500308513641357,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3038",
+   "success": true,
+   "lap_time_s": 7.577142238616943,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3039",
+   "success": true,
+   "lap_time_s": 7.516252040863037,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  },
+  {
+   "rank": 7,
+   "id": "emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in",
+   "scenario": "holdout-3040",
+   "success": true,
+   "lap_time_s": 7.452714443206787,
+   "failure": "ok",
+   "passes": 7,
+   "tuned_nominal_lap_s": 5.753535274053434
+  }
+ ],
+ "holdout_by_rank": {
+  "7": {
+   "successes": 40,
+   "trials": 40,
+   "median_lap_s": 7.5716259479522705
+  }
+ },
+ "eval_seconds": 8.162546634674072
+}

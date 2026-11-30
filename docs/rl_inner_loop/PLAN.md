@@ -1,7 +1,7 @@
 # RL inner loop: 3-day plan (Nov 29 – Dec 1, 2026)
 
 Branch: `rl-inner-loop`. It starts from `Outer-Loop-Optimization` and merges `sim-setup` (the pure-JAX dynamics). The teammates' branches are not modified.
-Running log of work and decisions: [WORKLOG.md](WORKLOG.md). Colab setup and running: [COLAB.md](COLAB.md).
+Running log of work and decisions: [WORKLOG.md](WORKLOG.md). **Results: [RESULTS.md](RESULTS.md).** Colab setup and running: [COLAB.md](COLAB.md).
 
 ## Question
 
@@ -75,20 +75,20 @@ Each run is meant to take under about 1 hour, to stay inside Colab session limit
 
 ### Day 2: Sun Nov 30 (Colab)
 
-- D2.1 **M1.** PPO on the fixed-baseline design, first nominal then with domain randomization.
+- [x] D2.1 **M1.** PPO on the fixed-baseline design, first nominal then with domain randomization.
   - Go: at least 95% lap completion on nominal physics by midday.
   - Fallback: simplify the reward or the observations. If it still fails, report the tuned-controller story and RL as negative or partial.
-- D2.2 **Noise floor.** 3–5 seeds on the same design; report the lap-time standard deviation and completion rate.
-- D2.3 **Sim-to-sim check (local).** Fly the policy in MuJoCo `QuadSim` through `external_action`, using the teammates' scoring (contacts, gate order).
-- D2.4 Start the design-conditioned policy over all 20 designs on Colab, overnight if needed.
+- [x] D2.2 **Noise floor.** 3–5 seeds on the same design; report the lap-time standard deviation and completion rate.
+- [x] D2.3 **Sim-to-sim check (local).** Fly the policy in MuJoCo `QuadSim` through `external_action`, using the teammates' scoring (contacts, gate order).
+- [x] D2.4 Start the design-conditioned policy over all 20 designs on Colab, overnight if needed.
 
 ### Day 3: Mon Dec 1
 
-- D3.1 Evaluate the conditioned policy per design: nominal, and on the 40 held-out scenarios, in JAX.
-- D3.2 Short per-design fine-tunes for the top 3–4 designs, 2 seeds each (Colab).
-- D3.3 MuJoCo verification of the finalists (local).
-- D3.4 Comparison: Spearman rank correlation between the RL and tuned hardware rankings; lap time and completion against the tuned and retimed results; the fixed-hardware baseline flown by the same policy. Hardware gaps smaller than the D2.2 noise floor are reported as ties.
-- D3.5 Figures and results doc (`docs/rl_inner_loop/RESULTS.md`), plus slide-ready claims.
+- [x] D3.1 Evaluate the conditioned policy per design: nominal, and on the 40 held-out scenarios, in JAX.
+- [~] D3.2 (partial: 1 of 8 runs; cut per cut list) Short per-design fine-tunes for the top 3–4 designs, 2 seeds each (Colab).
+- [x] D3.3 MuJoCo verification of the finalists (local).
+- [x] D3.4 Comparison: Spearman rank correlation between the RL and tuned hardware rankings; lap time and completion against the tuned and retimed results; the fixed-hardware baseline flown by the same policy. Hardware gaps smaller than the D2.2 noise floor are reported as ties.
+- [x] D3.5 Figures and results doc (`docs/rl_inner_loop/RESULTS.md`), plus slide-ready claims.
 
 ### Cut list if behind (in this order)
 
