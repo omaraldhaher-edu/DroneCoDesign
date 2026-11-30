@@ -186,3 +186,13 @@ If M1 doesn't reach reliable laps by mid-Day 2, the next levers are:
 - **MuJoCo.** I flew 5 fine-tunes in MuJoCo: 30/30 laps, with nominal times within 0.012 s of JAX.
 - **Reliability discrepancy.** `ft_r1_s1` completes 26/40 held-out laps in JAX but 6/6 in MuJoCo, consistent with JAX's stricter collision check. Its best checkpoint was chosen on one nominal lap. Selecting checkpoints by held-out results would be more robust if more runs are done.
 - **Tooling gotcha.** `wsl.exe` expands `$VAR` before `bash -lc` sees it. Shell variables inside the WSL command silently become empty, which is why the first batched verify failed. Expand them on the Windows side, or write literal paths.
+
+## 2026-11-30: race demo video
+
+- Added `rl/render_race.py`. It flies the same design with the tuned controller (`create_sim` with its tuned `FlightPlan`) and with an RL checkpoint (through `mujoco_verify.fly`, which gained an `on_sim` hook), both in the teammates' MuJoCo evaluator.
+- It records full `qpos` every 10 ms, then replays both drones in one scene using `mjv_addGeoms`.
+- Layout: an overview camera on top and a chase camera per drone below, with lap timers.
+- Colours: tuned is white and RL is blue, because the gates are already orange.
+- Rank 7 with `ft_r7_s0`: the tuned lap is 5.754 s and the RL lap is 2.753 s, matching the scored results.
+- **Alignment decision.** The default video aligns the two lap clocks at gate 0. At a standing start, the tuned controller's takeoff ramp reaches gate 0 at 3.89 s, against 0.74 s for RL. That gap would mix takeoff time into a lap comparison. `--align start` keeps the raw takeoff race.
+- Outputs: `sim/videos/race_r7.mp4` (7.5 s) and `race_r7_from_takeoff.mp4` (10.6 s). Both are gitignored; the still frame is in `results/race_r7.png`.

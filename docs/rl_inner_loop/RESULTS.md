@@ -15,6 +15,10 @@ Setup, scope and plan: [PLAN.md](PLAN.md). Work log: [WORKLOG.md](WORKLOG.md). T
 
 ![RL vs tuned](results/rl_vs_tuned.png)
 
+**Demo.** The same rank-7 drone flown by both controllers in the teammates' MuJoCo simulator, with the lap clocks aligned at gate 0. The still is the moment the RL drone (blue) finishes its 2.75 s lap; the tuned drone (white) is about halfway round. Videos: `python -m rl.render_race rl/runs/drone_rl_runs/ft_r7_s0 --rank 7` writes `sim/videos/race_r7.mp4`, and `--align start` replays from takeoff instead.
+
+![race](results/race_r7.png)
+
 ## What was run (Colab T4, about 540 k env-steps/s)
 
 | Run | Designs | Physics | Steps | Wall time |

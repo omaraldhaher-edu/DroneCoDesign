@@ -55,7 +55,8 @@ def make_policy(ck, cell, design):
     return act, crossed
 
 
-def fly(ck, cell, raw, design, scenario, record=False):
+def fly(ck, cell, raw, design, scenario, record=False, on_sim=None):
+    """on_sim(sim): optional hook called after the policy is installed (e.g. to wrap sim.step for recording)."""
     from task2drone.adapters.mujoco import create_sim, run_flight
     from task2drone.models import EvaluationRequest
     from task2drone.validation import Scenario, apply_scenario
@@ -86,6 +87,8 @@ def fly(ck, cell, raw, design, scenario, record=False):
             state["k"] += 1
 
     sim.step = policy_step
+    if on_sim is not None:
+        on_sim(sim)
     outcome = run_flight(req, 8.0, simulation=sim, record=record)
     return outcome
 
