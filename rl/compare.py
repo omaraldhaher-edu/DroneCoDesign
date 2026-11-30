@@ -66,6 +66,8 @@ def main():
             "rl_nominal_s": float(np.mean(laps)) if len(laps) == len(evals) else None,
             "rl_nominal_seed_sd": float(np.std(laps)) if len(laps) > 1 else None,
             "rl_nominal_success": f"{len(laps)}/{len(evals)}",
+            # lap time from only the seeds that completed (shown separately; excluded from rankings)
+            "rl_nominal_partial_s": float(np.mean(laps)) if 0 < len(laps) < len(evals) else None,
             "rl_holdout_success": f"{sum(h['successes'] for h in hold)}/{sum(h['trials'] for h in hold)}" if hold else None,
             "rl_holdout_median_s": float(np.median([h["median_lap_s"] for h in hold if h["median_lap_s"]])) if any(h["median_lap_s"] for h in hold) else None,
             "tuned_holdout_success": f"{tuned_hold[r]['successes']}/{tuned_hold[r]['trials']}" if r in tuned_hold else None,
@@ -94,15 +96,17 @@ def main():
           "- **RL rank**: the same designs re-sorted by RL nominal lap time (only designs every RL seed completes).",
           "- **design**: motor stator size and KV / propeller · battery capacity (all 6S) · frame size.",
           "- **RL lap**: mean over seeds ± seed std. **RL seeds ok**: seeds whose nominal lap completed. "
+          "**RL lap, some seeds only**: for designs not every seed completes, the mean over the seeds that did; "
+          "these designs are unreliable and are excluded from the RL rank and the correlations. "
           "**held-out**: laps completed over the teammates' 40 held-out scenarios (summed over seeds for RL).",
           "",
-          "| tuned rank | RL rank | design | T/W | tuned lap [s] | RL lap [s] | RL seeds ok | RL held-out | tuned held-out |",
-          "|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
+          "| tuned rank | RL rank | design | T/W | tuned lap [s] | RL lap [s] | RL lap, some seeds only [s] | RL seeds ok | RL held-out | tuned held-out |",
+          "|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     for x in sorted(rows, key=lambda x: x.get("rank_rl", 99)):
         f = lambda v, p=3: "—" if v is None else (f"{v:.{p}f}" if isinstance(v, float) else str(v))
         sd = f" ± {x['rl_nominal_seed_sd']:.3f}" if x["rl_nominal_seed_sd"] else ""
         md.append(f"| {x['rank_tuned']} | {x.get('rank_rl', '—')} | {short_name(x['id'])} | {x['tw']:.2f} | {f(x['tuned_nominal_s'])} | "
-                  f"{f(x['rl_nominal_s'])}{sd} | {x['rl_nominal_success']} | {f(x['rl_holdout_success'])} | {f(x['tuned_holdout_success'])} |")
+                  f"{f(x['rl_nominal_s'])}{sd} | {f(x['rl_nominal_partial_s'])} | {x['rl_nominal_success']} | {f(x['rl_holdout_success'])} | {f(x['tuned_holdout_success'])} |")
     md += ["", f"- Spearman ρ (tuned vs RL lap time over designs both complete): **{rho if rho is None else round(rho, 3)}**",
            f"- Spearman ρ (T/W vs lap time): tuned {tw_rho_tuned:.3f}, RL {tw_rho_rl if tw_rho_rl is None else round(tw_rho_rl, 3)}",
            f"- Best tuned: {short_name(best_tuned['id'])} (tuned rank {best_tuned['rank_tuned']}); best RL: {short_name(best_rl['id']) + ' (tuned rank ' + str(best_rl['rank_tuned']) + ')' if best_rl else '—'}; within 2× noise floor of RL best (tuned ranks): {ties or 'n/a'}"]
