@@ -36,29 +36,30 @@ import os; os.makedirs(RUNS, exist_ok=True)
     md("""
 ## Get the code
 
-Option A: clone the `rl-inner-loop` branch. This needs the branch pushed. For a private repo,
-add a GitHub token as the Colab secret `GH_TOKEN`.
+Option A (default): clone the `rl-inner-loop` branch from the public repo. Re-running this cell
+pulls the latest commits.
 
 Option B: upload `drone_rl_code.zip` to `MyDrive/` and unzip it. Build the zip locally with
 `bash rl/make_colab_zip.sh`.
 """),
     code("""
 import os, subprocess
-SRC = 'B'   # 'A' = git clone, 'B' = zip from Drive
+SRC = 'A'   # 'A' = git clone (default), 'B' = zip from Drive
 os.chdir('/content')
 if SRC == 'A':
-    try:
-        from google.colab import userdata; tok = userdata.get('GH_TOKEN'); auth = f'{tok}@'
-    except Exception:
-        auth = ''
-    if not os.path.exists('DroneCoDesign'):
+    if os.path.exists('DroneCoDesign/.git'):
+        subprocess.run(['git', '-C', 'DroneCoDesign', 'pull', '-q'], check=True)
+    else:
+        subprocess.run(['rm', '-rf', 'DroneCoDesign'], check=True)
         subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', 'rl-inner-loop',
-                        f'https://{auth}github.com/omaraldhaher-edu/DroneCoDesign.git'], check=True)
+                        'https://github.com/omaraldhaher-edu/DroneCoDesign.git'], check=True)
+    print(subprocess.run(['git', '-C', 'DroneCoDesign', 'log', '-1', '--oneline'],
+                         capture_output=True, text=True).stdout)
 else:
     subprocess.run(['rm', '-rf', 'DroneCoDesign'], check=True)
     subprocess.run(['unzip', '-q', '-o', '/content/drive/MyDrive/drone_rl_code.zip', '-d', 'DroneCoDesign'], check=True)
+    print(open('DroneCoDesign/rl/VERSION').read())
 os.chdir('/content/DroneCoDesign')
-print(open('rl/VERSION').read() if os.path.exists('rl/VERSION') else '')
 """),
     code("""
 !pip -q install optax

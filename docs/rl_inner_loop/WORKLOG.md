@@ -136,3 +136,8 @@ If M1 doesn't reach reliable laps by mid-Day 2, the next levers are:
 - `--axis-w 2`;
 - `--wide-gate-frac 0.7`;
 - a larger network (`--hidden 512,512`).
+
+## 2026-11-29 (evening): code pushed for Colab
+
+- With the user's approval, pushed `rl-inner-loop` to GitHub. The repo is public, so Colab clones it without a token. The notebook now clones by default and runs `git pull` when re-run. The zip route remains as option B.
+- Added [COLAB.md](COLAB.md) with short setup and run instructions.

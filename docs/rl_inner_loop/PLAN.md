@@ -1,7 +1,7 @@
 # RL inner loop: 3-day plan (Nov 29 – Dec 1, 2026)
 
 Branch: `rl-inner-loop`. It starts from `Outer-Loop-Optimization` and merges `sim-setup` (the pure-JAX dynamics). The teammates' branches are not modified.
-Running log of work and decisions: [WORKLOG.md](WORKLOG.md).
+Running log of work and decisions: [WORKLOG.md](WORKLOG.md). Colab setup and running: [COLAB.md](COLAB.md).
 
 ## Question
 
