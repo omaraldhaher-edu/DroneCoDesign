@@ -195,4 +195,4 @@ If M1 doesn't reach reliable laps by mid-Day 2, the next levers are:
 - Colours: tuned is white and RL is blue, because the gates are already orange.
 - Rank 7 with `ft_r7_s0`: the tuned lap is 5.754 s and the RL lap is 2.753 s, matching the scored results.
 - **Alignment decision.** The default video aligns the two lap clocks at gate 0. At a standing start, the tuned controller's takeoff ramp reaches gate 0 at 3.89 s, against 0.74 s for RL. That gap would mix takeoff time into a lap comparison. `--align start` keeps the raw takeoff race.
-- Outputs: `sim/videos/race_r7.mp4` (7.5 s) and `race_r7_from_takeoff.mp4` (10.6 s). Both are gitignored; the still frame is in `results/race_r7.png`.
+- Outputs: `sim/videos/race_r7.mp4` (7.5 s) and `race_r7_from_takeoff.mp4` (10.6 s). Copies are committed in `docs/rl_inner_loop/media/` (`sim/videos/` itself is gitignored); the still frame is in `results/race_r7.png`.
