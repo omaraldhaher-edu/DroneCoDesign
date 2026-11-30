@@ -142,6 +142,7 @@ behavior; deterministic evaluator seeds do not establish flight robustness.
 - **Render it.** Headless MP4 with three cameras (overview, chase, onboard FPV) plus a PNG snapshot, or an interactive 3D viewer.
 - **Run thousands of drones on the GPU, each with its own design.** MJX steps a batch of quads where every environment has a different mass and arm length. Measured: 4,096 environments at about 0.8 M physics steps/s on an RTX 3070 Ti Laptop GPU, about 1,600× real time.
 - **Talk ROS 2.** A ROS 2 Jazzy node publishes odometry, IMU, TF, the flown path, and gate markers for RViz. It accepts `(collective thrust, body rates)` commands, the same action interface the RL policy will use. 
+- **Simulate with lean pure-JAX dynamics (prototype for training).** A one-rigid-body quad model in plain JAX runs about 300 M env-steps/s against MJX's 0.9 M on the same GPU. It tracks MuJoCo within about 1 mm over two laps, and gradients of lap performance with respect to design parameters (arm length, mass, ...) match finite differences. The full trade-off study is in [docs/jax_vs_mjx.md](docs/jax_vs_mjx.md).
 
 ### Why MuJoCo + MJX
 
@@ -159,6 +160,8 @@ The other options were set aside for these reasons:
 | Aerial Gym | Built on Isaac Gym Preview, which is deprecated |
 | Flightmare | ROS 1 + Unity, no longer maintained |
 | Gazebo + PX4 | Not GPU-parallel, so too slow for RL, but a good candidate for sim-to-real software-in-the-loop later |
+
+**Update:** a general engine is more than a racing quad needs. A pure-JAX rigid-body model (`codesign_sim/jax_quad.py`) is about 100–300× faster than MJX with near-identical trajectories, so we plan to use it for RL training and the co-design loop. MuJoCo stays for rendering, ROS, and as the validation reference. See [docs/jax_vs_mjx.md](docs/jax_vs_mjx.md).
 
 ### Setup
 
@@ -209,6 +212,10 @@ python render_demo.py --arm 0.15 --core-mass 0.6 --max-thrust 12 --out videos/he
 
 # GPU batch: N drones, each with a different mass and arm length
 python mjx_parallel_check.py --n 4096 --steps 500
+
+# Pure-JAX vs MJX: speed, memory, fidelity, gradients (about 5 min; writes results/jax_vs_mjx.json)
+python bench_jax_vs_mjx.py all
+python bench_jax_vs_mjx.py fidelity       # about 30 s; run after any change to the dynamics
 ```
 
 `render_demo.py` prints the design summary, the gates passed, and the final position. A healthy run of the default design prints `gates passed (8): [0, 1, 2, 3, 4, 5, 0, 1]`.
@@ -258,6 +265,9 @@ DroneDesign ──build_mjcf()──▶ MuJoCo model ──▶ QuadSim.step():  
 | `sim/codesign_sim/sim.py` | `QuadSim`: CPU sim loop, gate-pass detection, and an `external_action` hook (used by ROS, and later by the policy). |
 | `sim/render_demo.py` | Video, snapshot, and interactive viewer. |
 | `sim/mjx_parallel_check.py` | The GPU pattern for RL: per-environment design parameters, `vmap` + `lax.scan`. |
+| `sim/codesign_sim/jax_quad.py` | Pure-JAX dynamics: `params_from_design()` (analytic, differentiable mass/inertia), `step()` (Euler or RK4), `crashed()`. Use with `jit`/`vmap`/`grad`. |
+| `sim/codesign_sim/jax_control.py` | JAX ports of the controller and reference, used by both backends in the benchmark. |
+| `sim/bench_jax_vs_mjx.py` | Trade-off benchmark; `fidelity` mode doubles as the regression test that the JAX model still matches MuJoCo. |
 | `sim/ros2/` | ROS 2 bridge node, RViz config, install script. |
 
 ### Status and known limits
@@ -275,4 +285,4 @@ DroneDesign ──build_mjcf()──▶ MuJoCo model ──▶ QuadSim.step():  
 ### Next steps
 
 1. **Phase 1:** a realistic motor/prop/battery/drag model and a parts database, plus sanity checks (hover throttle, thrust-to-weight, top speed, flight time).
-2. **Phase 2:** PPO in MJX on the fixed design and track, with the action space `(collective thrust, body rates)`, benchmarked against a time-optimal reference.
+2. **Phase 2:** PPO on the pure-JAX dynamics on the fixed design and track, with the action space `(collective thrust, body rates)`, benchmarked against a time-optimal reference.
