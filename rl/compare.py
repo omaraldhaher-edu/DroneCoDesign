@@ -17,6 +17,17 @@ import numpy as np
 from rl.env import CELL_PATH
 
 
+def short_name(design_id: str) -> str:
+    """'emax_2207_1900_dal5046|tattu_1300_6s|estimated_5in' -> '2207 1900KV / DAL5046 · 1300 mAh · 5in'.
+    (Raw ids contain '|', which breaks markdown tables.)"""
+    try:
+        motor, batt, frame = design_id.split("|")
+        _, stator, kv, prop = motor.split("_")
+        return f"{stator} {kv}KV / {prop.upper()} · {batt.split('_')[1]} mAh · {frame.split('_')[-1]}"
+    except ValueError:
+        return design_id.replace("|", "/")
+
+
 def rankdata(x):
     order = np.argsort(x, kind="mergesort")
     r = np.empty(len(x)); r[order] = np.arange(1, len(x) + 1)
@@ -76,16 +87,25 @@ def main():
                "rl_ties_with_best": ties, "noise_floor_s": a.noise_floor_s, "rows": rows}
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / "comparison.json").write_text(json.dumps(summary, indent=1))
-    md = ["| tuned rank | RL rank | design | T/W | tuned lap [s] | RL lap [s] | RL seeds ok | RL held-out | tuned held-out |",
+    md = ["Design-level comparison: the teammates' tuned cascaded controller vs the RL policy.",
+          "",
+          "- **tuned rank**: the design's position when the tuned controller sorts all 20 designs by nominal lap time "
+          "(1 = fastest). Used as the design's fixed ID throughout.",
+          "- **RL rank**: the same designs re-sorted by RL nominal lap time (only designs every RL seed completes).",
+          "- **design**: motor stator size and KV / propeller · battery capacity (all 6S) · frame size.",
+          "- **RL lap**: mean over seeds ± seed std. **RL seeds ok**: seeds whose nominal lap completed. "
+          "**held-out**: laps completed over the teammates' 40 held-out scenarios (summed over seeds for RL).",
+          "",
+          "| tuned rank | RL rank | design | T/W | tuned lap [s] | RL lap [s] | RL seeds ok | RL held-out | tuned held-out |",
           "|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
     for x in sorted(rows, key=lambda x: x.get("rank_rl", 99)):
         f = lambda v, p=3: "—" if v is None else (f"{v:.{p}f}" if isinstance(v, float) else str(v))
         sd = f" ± {x['rl_nominal_seed_sd']:.3f}" if x["rl_nominal_seed_sd"] else ""
-        md.append(f"| {x['rank_tuned']} | {x.get('rank_rl', '—')} | {x['id']} | {x['tw']:.2f} | {f(x['tuned_nominal_s'])} | "
+        md.append(f"| {x['rank_tuned']} | {x.get('rank_rl', '—')} | {short_name(x['id'])} | {x['tw']:.2f} | {f(x['tuned_nominal_s'])} | "
                   f"{f(x['rl_nominal_s'])}{sd} | {x['rl_nominal_success']} | {f(x['rl_holdout_success'])} | {f(x['tuned_holdout_success'])} |")
-    md += ["", f"Spearman ρ (tuned vs RL lap time over designs both complete): **{rho if rho is None else round(rho, 3)}**",
-           f"Spearman ρ (T/W vs lap time): tuned {tw_rho_tuned:.3f}, RL {tw_rho_rl if tw_rho_rl is None else round(tw_rho_rl, 3)}",
-           f"Best tuned: {best_tuned['id']}; best RL: {best_rl['id'] if best_rl else '—'}; within 2× noise floor of RL best (tuned ranks): {ties or 'n/a'}"]
+    md += ["", f"- Spearman ρ (tuned vs RL lap time over designs both complete): **{rho if rho is None else round(rho, 3)}**",
+           f"- Spearman ρ (T/W vs lap time): tuned {tw_rho_tuned:.3f}, RL {tw_rho_rl if tw_rho_rl is None else round(tw_rho_rl, 3)}",
+           f"- Best tuned: {short_name(best_tuned['id'])} (tuned rank {best_tuned['rank_tuned']}); best RL: {short_name(best_rl['id']) + ' (tuned rank ' + str(best_rl['rank_tuned']) + ')' if best_rl else '—'}; within 2× noise floor of RL best (tuned ranks): {ties or 'n/a'}"]
     (out / "comparison.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     try:
