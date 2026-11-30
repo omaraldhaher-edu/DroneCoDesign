@@ -34,12 +34,12 @@ def autopilot_action(cell, s: E.EnvState, lap_time, yaw, gains=jc.Gains()):
 
 
 def autopilot_lap(cell, cfg, design, lap_time=10.0, T=20.0):
-    s = E.reset(cell, cfg, jax.random.PRNGKey(0), design, pert=E.NO_PERT, standard_start=True)
+    s = E.reset(cell, cfg, jax.random.PRNGKey(0), design, pert=E.NO_PERT, standard_start=True, train=False)
 
     def body(c, _):
         s, yaw, done = c
         a, yaw = autopilot_action(cell, s, lap_time, yaw)
-        ns, r, d, info = E.step(cell, cfg._replace(episode_s=1e9), s, a)
+        ns, r, d, info = E.step(cell, cfg._replace(episode_s=1e9, stall_s=1e9), s, a)
         ns = jax.tree_util.tree_map(lambda x, y: jnp.where(done, x, y), s, ns)
         return (ns, yaw, done | d), (info["passed"] & ~done, info["crash"] & ~done)
 

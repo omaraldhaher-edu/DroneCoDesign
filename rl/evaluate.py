@@ -34,11 +34,11 @@ def scenario_pert(sc: dict):
 
 
 def make_eval(cell: E.Cell, cfg: E.Config, horizon_s: float = HORIZON_S):
-    cfg = cfg._replace(episode_s=1e9)
+    cfg = cfg._replace(episode_s=1e9, stall_s=1e9)  # scored like run_flight: 35 s, no stall cut
     n_steps = int(round(horizon_s / E.CTRL_DT))
 
     def one(params, norm, design, pert):
-        s = E.reset(cell, cfg, jax.random.PRNGKey(0), design, pert=pert, standard_start=True)
+        s = E.reset(cell, cfg, jax.random.PRNGKey(0), design, pert=pert, standard_start=True, train=False)
 
         def body(c, _):
             s, done, code, t_fail = c

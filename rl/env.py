@@ -45,7 +45,14 @@ class Config(NamedTuple):
     random_start_frac: float = 0.7   # fraction of resets started mid-track (exploration)
     progress_w: float = 1.0
     gate_bonus: float = 5.0
-    crash_penalty: float = 5.0
+    crash_penalty: float = 10.0
+    time_penalty: float = 0.01       # per policy step (1/s): hovering in front of a gate is not free
+    wide_gate_frac: float = 0.5      # training episodes whose narrow gate is widened at random...
+    wide_gate_max: float = 1.5       # ...up to this opening [m] (the policy observes the opening)
+    hard_gate_start_frac: float = 0.4  # share of mid-track starts placed just before the narrow gate
+    stall_s: float = 3.0             # training: end the episode (crash penalty) if no gate passed for this long
+    axis_w: float = 1.0              # weight of distance-from-gate-axis in the progress potential
+    axis_range: float = 3.0          # [m] in front of the gate over which the axis term fades in
     rate_w: float = 0.005
     smooth_w: float = 0.01
 
@@ -137,6 +144,8 @@ class EnvState(NamedTuple):
     prev_action: jax.Array
     design: jax.Array
     pert: jax.Array            # (6,)
+    gate_inner: jax.Array      # (6,) openings this episode (training may widen the narrow gate)
+    last_pass_t: jax.Array     # time of the latest gate pass (or of the reset), for stall detection
     nominal: jq.QuadParams
     plant: jq.QuadParams
 
@@ -151,23 +160,32 @@ def _yaw_quat(yaw):
     return jnp.array([jnp.cos(yaw / 2), 0.0, 0.0, jnp.sin(yaw / 2)])
 
 
-def reset(cell: Cell, cfg: Config, key, design, pert=None, standard_start=None):
-    """design: int index. pert: (6,) or None to sample (if cfg.randomize). standard_start: bool or None=random."""
-    k_pert, k_start, k_phi, k_pos, k_spd, k_yaw = jax.random.split(key, 6)
+def reset(cell: Cell, cfg: Config, key, design, pert=None, standard_start=None, train=True):
+    """design: int index. pert: (6,) or None to sample (if cfg.randomize). standard_start: bool or None=random.
+    train=False gives the exact evaluation task (true gate openings)."""
+    k_pert, k_start, k_phi, k_pos, k_spd, k_yaw, k_wide, k_wu, k_hard, k_hu = jax.random.split(key, 10)
     if pert is None:
         u = jax.random.uniform(k_pert, (6,))
         sampled = cell.iid_lo + u * (cell.iid_hi - cell.iid_lo)
         pert = jnp.where(cfg.randomize, sampled, NO_PERT)
     if standard_start is None:
         standard_start = jax.random.uniform(k_start) >= cfg.random_start_frac
-    # Mid-track start: random phase, near the path, moving along it.
-    phi = jax.random.uniform(k_phi, (), minval=0.0, maxval=2 * math.pi)
+    # Opening randomization (training only): widen the narrowest gate in some episodes.
+    narrow = jnp.argmin(cell.gate_inner)
+    widened = cell.gate_inner[narrow] + jax.random.uniform(k_wu) * (cfg.wide_gate_max - cell.gate_inner[narrow])
+    use_wide = train & (jax.random.uniform(k_wide) < cfg.wide_gate_frac)
+    gate_inner = cell.gate_inner.at[narrow].set(jnp.where(use_wide, widened, cell.gate_inner[narrow]))
+    # Mid-track start: random phase (or just before the narrow gate), near the path, moving along it.
+    seg = 2 * math.pi / N_GATES
+    phi_uniform = jax.random.uniform(k_phi, (), minval=0.0, maxval=2 * math.pi)
+    phi_hard = jnp.mod(cell.gate_phi[narrow] - seg * jax.random.uniform(k_hu, (), minval=0.15, maxval=0.85),
+                       2 * math.pi)
+    phi = jnp.where(jax.random.uniform(k_hard) < cfg.hard_gate_start_frac, phi_hard, phi_uniform)
     p_path, tangent = _path_point(cell, phi)
     t_hat = tangent / jnp.linalg.norm(tangent)
     p_mid = p_path + 0.3 * jax.random.normal(k_pos, (3,))
     v_mid = t_hat * jax.random.uniform(k_spd, (), minval=0.0, maxval=6.0)
     yaw_mid = jnp.arctan2(t_hat[1], t_hat[0]) + 0.3 * jax.random.normal(k_yaw)
-    seg = 2 * math.pi / N_GATES
     target_mid = jnp.mod(jnp.ceil(phi / seg - 0.5), N_GATES).astype(jnp.int32)
 
     p = jnp.where(standard_start, cell.start, p_mid)
@@ -179,11 +197,11 @@ def reset(cell: Cell, cfg: Config, key, design, pert=None, standard_start=None):
     plant = plant_params(cell, design, pert)
     hover = nominal.mass * jq.G / 4
     quad = jq.QuadState(p=p, v=v, q=q, w=jnp.zeros(3), f=jnp.where(standard_start, 0.0, hover) * jnp.ones(4))
-    dist = jnp.linalg.norm(cell.gate_pos[target] - p)
+    dist = _potential(cell, cfg, target, p)
     return EnvState(quad=quad, t=jnp.zeros(()), steps=jnp.zeros((), jnp.int32), target=target,
                     passes=jnp.zeros((), jnp.int32), first_pass_t=-jnp.ones(()), lap_time=-jnp.ones(()),
                     prev_dist=dist, prev_action=jnp.zeros(4), design=jnp.asarray(design, jnp.int32),
-                    pert=pert, nominal=nominal, plant=plant)
+                    pert=pert, gate_inner=gate_inner, last_pass_t=jnp.zeros(()), nominal=nominal, plant=plant)
 
 
 # ----------------------------------------------------------------------------- observation
@@ -198,7 +216,7 @@ def observe(cell: Cell, s: EnvState):
     for k in range(2):
         g = jnp.mod(s.target + k, N_GATES)
         rel = R.T @ (cell.gate_pos[g] - p)
-        parts += [rel / 5.0, R.T @ cell.gate_n[g], ((cell.gate_inner[g] / 2 - clr) * 10.0)[None]]
+        parts += [rel / 5.0, R.T @ cell.gate_n[g], ((s.gate_inner[g] / 2 - clr) * 10.0)[None]]
     parts += [s.prev_action, cell.features[s.design]]
     return jnp.concatenate(parts).astype(jnp.float32)
 
@@ -211,7 +229,7 @@ def _action_to_command(nominal: jq.QuadParams, a):
     return thrust, rates
 
 
-def _gate_events(cell: Cell, clr, p0, p1, target):
+def _gate_events(cell: Cell, clr, p0, p1, target, inner):
     """Ordered-gate crossing (GateRaceTracker rule) and geometric collisions for segment p0->p1."""
     rel0 = p0 - cell.gate_pos
     rel1 = p1 - cell.gate_pos
@@ -222,14 +240,14 @@ def _gate_events(cell: Cell, clr, p0, p1, target):
     off = rel0 + frac[:, None] * (rel1 - rel0)
     lat = jnp.abs(jnp.sum(off * cell.gate_lat, 1))
     vert = jnp.abs(off[:, 2])
-    half = cell.gate_inner / 2 - clr
+    half = inner / 2 - clr
     inside = (lat <= half) & (vert <= half)
     passing = crosses & inside
     idx = jnp.arange(N_GATES)
     target_pass = passing[target]
     wrong = jnp.any(passing & (idx != target))
     # Frame ring (bars) as a square annulus expanded by the airframe radius.
-    ring_out = cell.gate_inner / 2 + cell.gate_bar + clr
+    ring_out = inner / 2 + cell.gate_bar + clr
     hit_plane = crosses & ~inside & (jnp.maximum(lat, vert) < ring_out)
     x1 = jnp.abs(b)
     y1 = jnp.abs(jnp.sum(rel1 * cell.gate_lat, 1))
@@ -237,10 +255,18 @@ def _gate_events(cell: Cell, clr, p0, p1, target):
     m1 = jnp.maximum(y1, z1)
     in_slab = x1 < cell.gate_bar / 2 + clr
     hit_ring = in_slab & (m1 > half) & (m1 < ring_out)
-    post_top = cell.gate_pos[:, 2] - cell.gate_inner / 2 - cell.gate_bar
+    post_top = cell.gate_pos[:, 2] - inner / 2 - cell.gate_bar
     hit_post = (jnp.sqrt(b**2 + y1**2) < POST_RADIUS + clr) & (p1[2] < post_top + clr)
     collide = jnp.any(hit_plane | hit_ring | hit_post)
     return target_pass, frac[target], wrong, collide
+
+
+def _potential(cell: Cell, cfg: Config, g, p):
+    rel = p - cell.gate_pos[g]
+    x = rel @ cell.gate_n[g]
+    perp = jnp.sqrt((rel @ cell.gate_lat[g]) ** 2 + rel[2] ** 2 + 1e-12)
+    w = jnp.where(x < 0, jnp.clip(1.0 + x / cfg.axis_range, 0.0, 1.0), 0.0)
+    return jnp.linalg.norm(rel) + cfg.axis_w * perp * w
 
 
 def step(cell: Cell, cfg: Config, s: EnvState, action):
@@ -255,12 +281,14 @@ def step(cell: Cell, cfg: Config, s: EnvState, action):
     p0, p1 = s.quad.p, quad.p
     t1 = s.t + CTRL_DT
     clr = cell.clearance[s.design]
-    passed, frac, wrong, collide = _gate_events(cell, clr, p0, p1, s.target)
+    passed, frac, wrong, collide = _gate_events(cell, clr, p0, p1, s.target, s.gate_inner)
 
     t_cross = s.t + frac * CTRL_DT
     passes = s.passes + passed.astype(jnp.int32)
     first_pass_t = jnp.where(passed & (s.first_pass_t < 0) & (s.target == 0), t_cross, s.first_pass_t)
-    lap_done = passed & (passes >= LAP_PASSES) & (s.first_pass_t >= 0)
+    # Ordered passes guarantee gates 1..5 in between, so the next gate-0 pass after the lap
+    # start closes the lap (also correct for mid-track training starts).
+    lap_done = passed & (s.target == 0) & (s.first_pass_t >= 0)
     lap_time = jnp.where(lap_done & (s.lap_time < 0), t_cross - s.first_pass_t, s.lap_time)
     new_target = jnp.where(passed, jnp.mod(s.target + 1, N_GATES), s.target)
 
@@ -269,22 +297,28 @@ def step(cell: Cell, cfg: Config, s: EnvState, action):
     bad = ~jnp.all(jnp.isfinite(p1))
     crash = collide | ground | oob | wrong | bad
 
-    d_old = jnp.linalg.norm(cell.gate_pos[s.target] - p1)
+    # Potential-based progress: distance to the target gate's centre plus, while approaching,
+    # distance from the gate axis (pulls the approach onto the axis before the narrow opening).
+    d_old = _potential(cell, cfg, s.target, p1)
     progress = s.prev_dist - d_old
-    new_dist = jnp.linalg.norm(cell.gate_pos[new_target] - p1)
+    new_dist = _potential(cell, cfg, new_target, p1)
+    last_pass_t = jnp.where(passed, t1, s.last_pass_t)
+    stall = (t1 - last_pass_t > cfg.stall_s) & ~crash
     a = jnp.clip(action, -1.0, 1.0)
-    reward = (cfg.progress_w * progress + cfg.gate_bonus * passed - cfg.crash_penalty * crash
+    reward = (cfg.progress_w * progress + cfg.gate_bonus * passed - cfg.crash_penalty * (crash | stall)
+              - cfg.time_penalty
               - cfg.rate_w * jnp.linalg.norm(quad.w) - cfg.smooth_w * jnp.sum((a - s.prev_action) ** 2))
     reward = jnp.where(bad, -cfg.crash_penalty, reward)
 
     steps = s.steps + 1
     timeout = t1 >= cfg.episode_s
-    done = crash | timeout
+    done = crash | stall | timeout
     quad = jax.tree_util.tree_map(lambda x, y: jnp.where(bad, x, y), s.quad, quad)  # never carry NaNs
     ns = s._replace(quad=quad, t=t1, steps=steps, target=new_target, passes=passes, first_pass_t=first_pass_t,
-                    lap_time=lap_time, prev_dist=new_dist, prev_action=a)
+                    lap_time=lap_time, prev_dist=new_dist, prev_action=a, last_pass_t=last_pass_t)
     info = {"passed": passed, "crash": crash, "collide": collide, "wrong": wrong, "ground": ground,
-            "lap_time": lap_time, "lap_done": lap_done, "passes": passes, "timeout": timeout & ~crash}
+            "lap_time": lap_time, "lap_done": lap_done, "passes": passes, "stall": stall,
+            "timeout": timeout & ~crash & ~stall}
     return ns, reward.astype(jnp.float32), done, info
 
 

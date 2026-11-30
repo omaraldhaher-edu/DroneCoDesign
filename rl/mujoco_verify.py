@@ -42,14 +42,14 @@ def make_policy(ck, cell, design):
         s = E.EnvState(quad=E.jq.QuadState(p, v, q, w, f), t=t, steps=jnp.zeros((), jnp.int32), target=target,
                        passes=jnp.zeros((), jnp.int32), first_pass_t=-jnp.ones(()), lap_time=-jnp.ones(()),
                        prev_dist=jnp.zeros(()), prev_action=prev_action, design=jnp.asarray(design, jnp.int32),
-                       pert=E.NO_PERT, nominal=nominal, plant=nominal)
+                       pert=E.NO_PERT, gate_inner=cell.gate_inner, last_pass_t=jnp.zeros(()), nominal=nominal, plant=nominal)
         a = jnp.clip(ppo.policy_mean(params, norm, E.observe(cell, s)), -1, 1)
         thrust, rates = E._action_to_command(nominal, a)
         return a, thrust, rates
 
     @jax.jit
     def crossed(p0, p1, target):
-        passed, _, _, _ = E._gate_events(cell, cell.clearance[design], p0, p1, target)
+        passed, _, _, _ = E._gate_events(cell, cell.clearance[design], p0, p1, target, cell.gate_inner)
         return passed
 
     return act, crossed

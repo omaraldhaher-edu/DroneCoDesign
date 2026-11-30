@@ -19,7 +19,7 @@ class PPOConfig(NamedTuple):
     total_steps: int = 200_000_000
     lr: float = 3e-4
     anneal_lr: bool = True
-    gamma: float = 0.99
+    gamma: float = 0.995
     gae_lambda: float = 0.95
     clip: float = 0.2
     ent_coef: float = 0.0
@@ -157,7 +157,7 @@ def make_trainer(cfg: PPOConfig, v_reset, v_step, v_obs, obs_dim, act_dim=4):
                 "ep_return_sum": jnp.sum(jnp.where(done, ep_ret, 0.0)), "episodes": jnp.sum(done),
                 "gate_passes": jnp.sum(info["passed"]), "crashes": jnp.sum(info["crash"]),
                 "collisions": jnp.sum(info["collide"]), "wrong_gate": jnp.sum(info["wrong"]),
-                "ground": jnp.sum(info["ground"]), "timeouts": jnp.sum(info["timeout"]),
+                "ground": jnp.sum(info["ground"]), "timeouts": jnp.sum(info["timeout"]), "stalls": jnp.sum(info["stall"]),
                 "laps": jnp.sum(info["lap_done"]),
                 "lap_time_sum": jnp.sum(jnp.where(info["lap_done"], info["lap_time"], 0.0)),
             }

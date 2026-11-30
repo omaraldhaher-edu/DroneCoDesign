@@ -77,3 +77,62 @@ Decisions:
 ### D2.3, done early: MuJoCo sim-to-sim verifier (`rl/mujoco_verify.py`)
 
 - Flies a checkpoint inside the teammates' *own* `create_sim` → `apply_scenario` → `run_flight`, which means MuJoCo contacts, their tracker, the energy limit and the 35 s deadline. It wraps `QuadSim.step` so the policy updates `external_action` every 5 substeps (10 ms). Plumbing tested on the smoke checkpoint: an untrained policy is scored as COLLISION, as expected.
+
+### Fidelity benchmark after the `jax_quad` change
+
+- Re-ran `bench_jax_vs_mjx.py fidelity`, as CLAUDE.md requires after any change to the dynamics. The numbers are identical to the documented ones: Euler 0.6 / 1.0 mm RMS, RK4 4.2 / 4.9 mm. The new optional terms change nothing when switched off.
+
+### First real learning check: a stall at the narrow gate
+
+- A 25 M-step CPU run on rank 7 with nominal physics (7.8 min, about 53 k steps/s):
+  - return rose from −9.5 to +13, and the crash fraction fell from 0.96 to 0.25;
+  - **but** the deterministic evaluation always stopped at 2 passes;
+  - and the training timeout fraction rose to 0.75.
+- **Diagnosis**, by tracing the deterministic flight:
+  - The policy is very aggressive early: 18 m/s within 0.5 s, gates 0 and 1 passed by about 1.0 s.
+  - It reaches gate 2 (the 0.50 m bottleneck) at 7 m/s, overshoots, loops back, then **hovers 0.5 m in front of it** with a (5, 10) cm offset, against a shrunk half-opening of ±8.2 cm for this frame.
+  - This is a local optimum. Hovering costs 0 under a progress-only reward, while attempting the gate risks −5.
+- **Fixes.** The evaluation task is unchanged: exact openings, standard start.
+  1. A **time penalty** of −0.01 per step (−1/s), so stalling has a cost, and the **crash penalty raised to 10**, so crashing on purpose to stop the time penalty doesn't pay. Over a 12 s episode the maximum time cost is 12.
+  2. **Opening randomization during training:** in 50% of episodes the narrowest gate is widened uniformly to 0.5–1.5 m. The policy observes each gate's shrunk half-opening, so it can tell. This gives it a gradient of difficulty instead of a cliff. The evaluation helper calls `reset(..., train=False)`, which always uses the true openings.
+  3. **More practice at the hard gate:** 40% of mid-track starts are placed in the segment just before the narrow gate.
+- All three are CLI flags (`--time-penalty`, `--wide-gate-frac`, `--hard-gate-start-frac`), so the ablation can be run on Colab if needed.
+- Re-running the 25 M-step CPU check with the fixes (`rl/runs/cpu25m_nominal_v2`).
+
+### v2 result: partial fix; the stall persists because of discounting
+
+- 25 M CPU steps with the time penalty, opening randomization and hard-gate starts:
+  - the collision fraction fell from 0.73 to 0.26;
+  - but the timeout fraction rose to 0.73;
+  - and the deterministic evaluation still ends at 2 passes.
+- **Why:** with γ = 0.99 (a 1 s effective horizon), a time penalty of 0.01 per step adds up to only about −1 in discounted terms. That's far below the −10 crash penalty, so stalling is still the better bet until the policy can actually thread the opening.
+- **v3 changes:**
+  1. **Stall termination:** if no gate is passed for 3 s, the episode ends with the crash penalty (training only; evaluation keeps the 35 s run_flight horizon). Stalling is now never better than attempting. For reference, the slowest tuned design averages 1.5 s per gate.
+  2. **Gate-axis shaping:** the progress term becomes potential-based. The potential is the distance to the gate centre plus, within 3 m in front of the gate, the distance from the gate's axis. Potential-based shaping doesn't change the optimal policy, but it rewards lining up on the axis early, which is what threading ±8 cm needs.
+  3. **γ = 0.995** (a 2 s horizon), which better matches gate spacing at racing speed (about 0.5–1.5 s).
+- New flags: `--stall-s`, `--axis-w`, `--gamma`. `smoke_env` still scores the autopilot lap at 10.019 s, so the evaluation path is unchanged.
+
+### v3 result: laps emerge (25 M CPU steps, rank 7, nominal physics)
+
+- Training: return went from −16.8 to +35.9 and gates per episode from 0.05 to 5.5, still rising steeply at the end. The stall fraction fell from a peak of 0.66 to about 0.2, and the policy now attempts and threads the narrow gate. The crash fraction is still high (about 0.65), so it's under-trained, as expected at 1/8 of the planned GPU budget.
+- **Bug found and fixed:** the training lap metric counted partial circuits from mid-track starts, which produced an impossible mean lap of about 2.4 s.
+  - The rule is now "the next gate-0 pass after the lap-start pass closes the lap". With ordered passes, gates 1–5 must lie in between.
+  - Evaluation from the standard start was never affected, because its first pass is gate 0. The `smoke_env` autopilot lap is still 10.019 s.
+- **Deterministic evaluation** of the last checkpoint:
+  - JAX: nominal fails with a collision after 2 gates. Held-out: **2/40 laps, median 3.198 s**.
+  - MuJoCo (`rl/mujoco_verify.py`, their `run_flight` scorer), nominal plus held-out 3001–3005: the same failure mode (collision after gates [0, 1]) in 5 of 6 cases, and **held-out 3004 completes the ordered lap in 3.195 s**.
+- **First evidence for the RL hypothesis.** On the same rank-7 hardware the tuned controller laps in 5.754 s nominal; its retimed reliable pace is 6.85 s target with 33/40 held-out. A learned policy has already shown complete laps around 3.2 s, about 44% faster, but it isn't reliable yet. The question for Day 2 is whether it becomes reliable at GPU scale.
+- **Sim-to-sim note:** JAX and MuJoCo agree on outcomes in 5/6 flights. The disagreement went in the expected direction: JAX's spherical airframe collision check is stricter than MuJoCo's flat-drone geometry. So JAX success rates are, if anything, conservative.
+
+### End of Day 1: status against the plan
+
+D1.1–D1.7 are done, and D2.3 (the MuJoCo verifier) and the Day 3 comparison script (`rl/compare.py`) were done early. **Day 2 starts on Colab** with the notebook cells, in order: M1 nominal, M1 randomized, the seed sweep, then the conditioned policy.
+
+Expected outcome: the CPU curve was still rising steeply at 25 M steps, and the GPU runs are 150–200 M steps.
+
+If M1 doesn't reach reliable laps by mid-Day 2, the next levers are:
+
+- a larger `--total-steps`;
+- `--axis-w 2`;
+- `--wide-gate-frac 0.7`;
+- a larger network (`--hidden 512,512`).

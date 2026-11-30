@@ -61,12 +61,17 @@ def main():
     ap.add_argument("--epochs", type=int, default=4)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--ent-coef", type=float, default=0.0)
-    ap.add_argument("--gamma", type=float, default=0.99)
+    ap.add_argument("--gamma", type=float, default=0.995)
     ap.add_argument("--hidden", default="256,256")
     ap.add_argument("--episode-s", type=float, default=12.0)
     ap.add_argument("--random-start-frac", type=float, default=0.7)
     ap.add_argument("--gate-bonus", type=float, default=5.0)
-    ap.add_argument("--crash-penalty", type=float, default=5.0)
+    ap.add_argument("--crash-penalty", type=float, default=10.0)
+    ap.add_argument("--time-penalty", type=float, default=0.01)
+    ap.add_argument("--wide-gate-frac", type=float, default=0.5)
+    ap.add_argument("--hard-gate-start-frac", type=float, default=0.4)
+    ap.add_argument("--stall-s", type=float, default=3.0)
+    ap.add_argument("--axis-w", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--chunk", type=int, default=10, help="updates per jitted call")
     ap.add_argument("--eval-every", type=int, default=5, help="chunks between evaluations")
@@ -81,7 +86,9 @@ def main():
     designs = list(range(nd)) if a.designs == "all" else [int(x) - 1 for x in a.designs.split(",")]
     env_cfg = E.Config(episode_s=a.episode_s, randomize=not a.no_randomize,
                        random_start_frac=a.random_start_frac, gate_bonus=a.gate_bonus,
-                       crash_penalty=a.crash_penalty)
+                       crash_penalty=a.crash_penalty, time_penalty=a.time_penalty,
+                       wide_gate_frac=a.wide_gate_frac, hard_gate_start_frac=a.hard_gate_start_frac,
+                       stall_s=a.stall_s, axis_w=a.axis_w)
     cfg = ppo.PPOConfig(num_envs=a.num_envs, num_steps=a.num_steps, total_steps=int(a.total_steps), lr=a.lr,
                         ent_coef=a.ent_coef, gamma=a.gamma, epochs=a.epochs, minibatches=a.minibatches,
                         hidden=tuple(int(x) for x in a.hidden.split(",")))
@@ -122,7 +129,7 @@ def main():
                "gates_per_episode": float(ms["gate_passes"].sum() / eps),
                "crash_frac": float(ms["crashes"].sum() / eps), "collision_frac": float(ms["collisions"].sum() / eps),
                "wrong_gate_frac": float(ms["wrong_gate"].sum() / eps), "ground_frac": float(ms["ground"].sum() / eps),
-               "timeout_frac": float(ms["timeouts"].sum() / eps), "laps": int(ms["laps"].sum()),
+               "timeout_frac": float(ms["timeouts"].sum() / eps), "stall_frac": float(ms["stalls"].sum() / eps), "laps": int(ms["laps"].sum()),
                "lap_time_mean": float(ms["lap_time_sum"].sum() / max(1, ms["laps"].sum())),
                "approx_kl": float(ms["approx_kl"].mean()), "vf_loss": float(ms["vf_loss"].mean()),
                "log_std": float(ms["log_std"][-1])}
@@ -140,7 +147,7 @@ def main():
         log.write(json.dumps(row) + "\n"); log.flush()
         print(" ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items()
                        if k in ("update", "env_steps", "sps", "ep_return", "gates_per_episode", "crash_frac",
-                                "laps", "lap_time_mean", "eval_success", "eval_mean_lap", "eval_passes_mean")),
+                                "stall_frac", "laps", "lap_time_mean", "eval_success", "eval_mean_lap", "eval_passes_mean")),
               flush=True)
     save(out / "ckpt_latest.pkl", runner, env_cfg, cfg, {**meta, "final": True})
     print("done in %.1f min" % ((time.time() - t_start) / 60), flush=True)

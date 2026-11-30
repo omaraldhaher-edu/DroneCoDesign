@@ -66,12 +66,12 @@ Each run is meant to take under about 1 hour, to stay inside Colab session limit
 ### Day 1: Sat Nov 29 (local; code, no heavy GPU)
 
 - [x] D1.1 Create branch `rl-inner-loop`; merge the JAX backend; resolve the README conflict.
-- [ ] D1.2 Export the 20 cell designs and the tuned-controller baselines to `rl/data/cell_0.3kg_0.50m.json`.
-- [ ] D1.3 Add body-frame drag and wind to `jax_quad.py`, with coefficients fitted to MuJoCo's fluid model for each vehicle. Re-check JAX vs MuJoCo fidelity with drag on.
-- [ ] D1.4 JAX racing env: track, ordered gate passes with aperture check, gate-frame and ground collisions, reward, observations, domain randomization, auto-reset.
-- [ ] D1.5 PPO in JAX (optax), optionally conditioned on the design.
-- [ ] D1.6 CPU smoke run: the reward curve rises and the drone learns to take off and reach gate 0. Compile and step-rate sanity checks.
-- [ ] D1.7 Colab notebook, plus instructions to push the branch (the push needs the user's approval).
+- [x] D1.2 Export the 20 cell designs and the tuned-controller baselines to `rl/data/cell_0.3kg_0.50m.json`.
+- [x] D1.3 Add body-frame drag and wind to `jax_quad.py`, with coefficients fitted to MuJoCo's fluid model for each vehicle. Re-check JAX vs MuJoCo fidelity with drag on.
+- [x] D1.4 JAX racing env: track, ordered gate passes with aperture check, gate-frame and ground collisions, reward, observations, domain randomization, auto-reset.
+- [x] D1.5 PPO in JAX (optax), optionally conditioned on the design.
+- [x] D1.6 CPU smoke run: the reward curve rises and the drone learns to take off and reach gate 0. Compile and step-rate sanity checks.
+- [x] D1.7 Colab notebook, plus instructions to push the branch (the push needs the user's approval).
 
 ### Day 2: Sun Nov 30 (Colab)
 
