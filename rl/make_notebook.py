@@ -126,6 +126,20 @@ The warm-start checkpoint is read from `MyDrive/drone_rl_runs/cond_dr_s1/ckpt_be
 # Optional second seed (noise floor for the co-design result), about 31 min
 !python -m rl.train --cell rl/data/cell_continuous.json --designs all --init {RUNS}/cond_dr_s1/ckpt_best.pkl --lr 2e-4 --total-steps 1e9 --eval-designs 64 --out {RUNS}/cont_s1 --seed 1
 """),
+    md("""
+### Longer / larger continuous-design policies (for the final report)
+
+`cont_long`: same network, 3e9 steps, warm start (about 1.5 h on a T4).
+`cont_big`: 512x512 network from scratch, 3e9 steps (about 2-3 h on a T4; check the printed sps).
+Run one at a time and keep the tab open. To resume after a disconnect, re-run setup, then the same
+command with `--init {RUNS}/<run>/ckpt_latest.pkl --out {RUNS}/<run>_b`.
+"""),
+    code("""
+!python -m rl.train --cell rl/data/cell_continuous.json --designs all --init {RUNS}/cond_dr_s1/ckpt_best.pkl --lr 2e-4 --total-steps 3e9 --eval-designs 64 --out {RUNS}/cont_long --seed 2
+"""),
+    code("""
+!python -m rl.train --cell rl/data/cell_continuous.json --designs all --hidden 512,512 --total-steps 3e9 --eval-designs 64 --out {RUNS}/cont_big --seed 3
+"""),
     md("## Learning curves"),
     code("""
 import json, glob, matplotlib.pyplot as plt
