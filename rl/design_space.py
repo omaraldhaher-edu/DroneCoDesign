@@ -125,7 +125,7 @@ def resolved_vehicle(v, payload_kg=0.3, model_version=None):
     ref = raw["designs"][0]["vehicle"]
     return {**ref, "components": {"propulsion_pair_id": "continuous_motor", "battery_id": "continuous_battery",
                                   "frame_id": "continuous_frame"},
-            "model_version": model_version or ref["model_version"], "total_mass_kg": v["mass_kg"],
+            "model_version": model_version or "synthetic-fixture-v1", "total_mass_kg": v["mass_kg"],
             "payload_mass_kg": payload_kg, "inertia_diagonal_kg_m2": v["inertia_diag"],
             "total_max_thrust_n": 4 * v["max_thrust_per_motor_n"], "battery_energy_wh": v["battery_energy_wh"],
             "nominal_voltage_v": V_NOM, "battery_max_current_a": v["battery_max_current_a"],
