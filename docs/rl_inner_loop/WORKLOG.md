@@ -257,3 +257,28 @@ The references are the fixed baseline flown by the same policy, so the baseline 
   - the catalog policy is reliable on only 24/64, 6 never lap, and mean held-out success is 0.67;
   - failures correlate with a small gate margin (r = 0.66), a long arm and a lower thrust-to-weight.
 - **Decision.** The optimizer is biased toward designs the policy happens to fly well. So these results are reported as preliminary, and the continuous-design policy is trained longer (1e9 steps, plus an optional second seed) before final numbers.
+
+### Continuous-design policies back (`cont_s0`, `cont_s1`): final co-design results for Dec 2
+
+- **Training.** 1e9 steps each, warm-started from `cond_dr_s1`. Each took 12.9 min on Colab at about 1.4 M steps/s, a faster GPU than the T4. Nominal success on the 64 evaluation designs rose from about 30/64 to 49/64 (seed 0) and 58/64 (seed 1) during training.
+- **Generalization on the 64 unseen designs** (`codesign/generalization.png`):
+
+  | Policy | Reliable designs | Mean held-out success |
+  |---|---:|---:|
+  | `cond_dr_s1` | 24/64 | 0.67 |
+  | `cont_s0` | 45/64 | 0.90 |
+  | `cont_s1` | 55/64 | 0.97 |
+
+  The continuous policies never fail to lap any of the 64.
+- **Co-design** (16 optimizations: 2 policies × 2 race lengths × 4 settings):
+  - CMA-ES beats the best catalog design 16/16 times and random search 15/16;
+  - all winners fly their MuJoCo flights 4/4, within 0.02 s of JAX.
+- **Main results (`cont_s1`, 10 laps):**
+  - speed: −6.8% lap time;
+  - efficiency: −48% energy;
+  - budget: −19% cost.
+- **20 laps:** the speed optimum is 8.7% faster than the best catalog design. Efficient designs need about 20 Wh, fast ones about 45 Wh.
+- **Finding.** The better inner loop more than doubled the co-design gains over the catalog-trained policy (−2.7% → −6.8% lap time, −28% → −48% energy). The optimizer had been avoiding designs the old policy couldn't fly. CODESIGN.md was rewritten around these results; the catalog-policy run is kept as the comparison.
+- **Optimum at the bounds.** Several optima sit at the design-box limits (motor 11 or 22 N, battery 15 Wh). This is noted as a caveat rather than widening the box, because the limits come from the catalog's part range.
+- **Figures.** Fixed the trade-off colour bar (it showed negative Wh) and added `--figures-only` to redraw from `results.json`.
+- **Generalization result.** `cond_dr_s1`'s figures were regenerated. The generalization JSON in `codesign/` now holds all three policies; the earlier catalog-only file is in `rl/runs/` and not tracked.

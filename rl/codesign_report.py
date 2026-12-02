@@ -62,14 +62,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("result_dir")
     ap.add_argument("--mujoco", type=int, default=0, help="also fly finalists in MuJoCo: nominal + N held-out")
+    ap.add_argument("--figures-only", action="store_true", help="only redraw the figures from results.json")
     a = ap.parse_args()
     out = Path(a.result_dir)
     res = json.loads((out / "results.json").read_text())
     run = Path(res["run"])
+    cat_x, raw = DS.catalog_x()
+    if a.figures_only:
+        figures(res, out, cat_x)
+        return
     ck = load_ckpt(run / f"ckpt_{res['ckpt']}.pkl")
     env_cfg = E.Config(**{k: v for k, v in ck["env_cfg"].items() if k in E.Config._fields})
     base, _ = E.load_cell()
-    cat_x, raw = DS.catalog_x()
     prob = C.Problem(ck, raw, base, env_cfg, 1, horizon_s=35.0, pop=8)
     ref = res["ref"]
     race_laps = res["args"]["race_laps"]
@@ -129,7 +133,10 @@ def main():
     (out / "README.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
-    # ---------------------------------------------------------------- figures
+    figures(res, out, cat_x)
+
+
+def figures(res, out, cat_x):
     names = list(res["settings"])
     fig, ax = plt.subplots(1, len(names), figsize=(3.2 * len(names), 2.8), sharey=False)
     ax = np.atleast_1d(ax)
@@ -155,7 +162,8 @@ def main():
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
     for a_, X, xl in ((ax[0], Cc, "parts cost [$]"), (ax[1], W, "energy per lap [Wh]")):
         bw = np.array([p["x"][3] for p in pts])
-        sc = a_.scatter(X, L, c=bw, cmap="Greys", vmin=bw.min() - 0.6 * np.ptp(bw), vmax=bw.max(), s=12, alpha=0.7,
+        grey = matplotlib.colors.LinearSegmentedColormap.from_list("g", ["#c9c8c2", "#1f1f1e"])
+        sc = a_.scatter(X, L, c=bw, cmap=grey, vmin=float(res["lo"][3]), vmax=float(res["hi"][3]), s=12, alpha=0.8,
                         edgecolors="none")
         cat_ok = [r for r in res["catalog"] if r.get("lap_s") is not None]
         Xc = [r["cost_usd"] if a_ is ax[0] else r["lap_energy_wh"] for r in cat_ok]
@@ -183,7 +191,7 @@ def main():
     a_.set_ylabel("position in search range"); a_.set_ylim(-0.05, 1.05); a_.grid(axis="y", color=GRID)
     a_.legend(frameon=False, fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.25))
     plt.tight_layout(); plt.savefig(out / "designs.png", dpi=150); plt.close()
-    print("wrote", out)
+    print("wrote figures in", out)
 
 
 if __name__ == "__main__":
