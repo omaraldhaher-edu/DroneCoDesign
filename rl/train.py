@@ -52,6 +52,9 @@ def save(path: Path, runner, env_cfg, ppo_cfg, meta):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--cell", default=None, help="cell JSON (default: rl/data/cell_0.3kg_0.50m.json); "
+                    "rl/data/cell_continuous.json = sampled continuous design space for co-design")
+    ap.add_argument("--eval-designs", type=int, default=64, help="periodic eval uses at most this many training designs")
     ap.add_argument("--designs", default="7", help="'all' or comma-separated nominal ranks (1-based)")
     ap.add_argument("--no-randomize", action="store_true")
     ap.add_argument("--total-steps", type=float, default=200e6)
@@ -81,7 +84,7 @@ def main():
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    cell, raw = E.load_cell()
+    cell, raw = E.load_cell(a.cell) if a.cell else E.load_cell()
     nd = len(raw["designs"])
     designs = list(range(nd)) if a.designs == "all" else [int(x) - 1 for x in a.designs.split(",")]
     env_cfg = E.Config(episode_s=a.episode_s, randomize=not a.no_randomize,
@@ -92,7 +95,8 @@ def main():
     cfg = ppo.PPOConfig(num_envs=a.num_envs, num_steps=a.num_steps, total_steps=int(a.total_steps), lr=a.lr,
                         ent_coef=a.ent_coef, gamma=a.gamma, epochs=a.epochs, minibatches=a.minibatches,
                         hidden=tuple(int(x) for x in a.hidden.split(",")))
-    meta = {"designs_ranks": [d + 1 for d in designs], "seed": a.seed, "git": git_rev(),
+    eval_designs = designs[:: max(1, len(designs) // a.eval_designs)][: a.eval_designs]
+    meta = {"designs_ranks": [d + 1 for d in designs] if len(designs) <= 64 else f"{len(designs)} designs", "cell": a.cell, "seed": a.seed, "git": git_rev(),
             "device": jax.devices()[0].device_kind, "platform": jax.devices()[0].platform,
             "jax": jax.__version__, "argv": vars(a)}
     (out / "config.json").write_text(json.dumps({"env": env_cfg._asdict(), "ppo": {**cfg._asdict(), "hidden": list(cfg.hidden)},
@@ -134,10 +138,10 @@ def main():
                "approx_kl": float(ms["approx_kl"].mean()), "vf_loss": float(ms["vf_loss"].mean()),
                "log_std": float(ms["log_std"][-1])}
         if c % a.eval_every == 0 or c == n_chunks - 1:
-            res = evaluate(runner.params, runner.norm, designs, [E.NO_PERT.tolist()] * len(designs))
+            res = evaluate(runner.params, runner.norm, eval_designs, [E.NO_PERT.tolist()] * len(eval_designs))
             succ = int(res["success"].sum())
             mlap = float(res["lap_time"][res["success"]].mean()) if succ else None
-            row.update({"eval_success": succ, "eval_n": len(designs), "eval_mean_lap": mlap,
+            row.update({"eval_success": succ, "eval_n": len(eval_designs), "eval_mean_lap": mlap,
                         "eval_passes_mean": float(res["passes"].mean())})
             score = (succ, -(mlap if mlap is not None else 1e9))
             if score > best:

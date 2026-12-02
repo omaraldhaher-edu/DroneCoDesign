@@ -111,6 +111,17 @@ for r in FINALISTS:
         !python -m rl.train --designs {r} --total-steps 60e6 --init {RUNS}/cond_dr_s0/ckpt_best.pkl --lr 1e-4 --out {RUNS}/ft_r{r}_s{s} --seed {s}
         !python -m rl.evaluate {RUNS}/ft_r{r}_s{s} --designs {r} --holdout
 """),
+    md("""
+## Co-design: one policy over the continuous design space (Dec 2)
+
+Trains a design-conditioned policy over 2048 sampled designs (arm, prop, motor thrust, battery) from
+`rl/data/cell_continuous.json`, warm-started from the all-designs catalog policy. About 20-25 min on a T4.
+The outer-loop optimizer (`rl/codesign.py`) then runs locally on CPU using this checkpoint.
+The warm-start checkpoint is read from `MyDrive/drone_rl_runs/cond_dr_s1/ckpt_best.pkl`.
+"""),
+    code("""
+!python -m rl.train --cell rl/data/cell_continuous.json --designs all --init {RUNS}/cond_dr_s1/ckpt_best.pkl --lr 2e-4 --total-steps 700e6 --eval-designs 64 --out {RUNS}/cont_s0 --seed 0
+"""),
     md("## Learning curves"),
     code("""
 import json, glob, matplotlib.pyplot as plt
