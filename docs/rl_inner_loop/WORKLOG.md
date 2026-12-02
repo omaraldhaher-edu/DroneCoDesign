@@ -196,3 +196,50 @@ If M1 doesn't reach reliable laps by mid-Day 2, the next levers are:
 - Rank 7 with `ft_r7_s0`: the tuned lap is 5.754 s and the RL lap is 2.753 s, matching the scored results.
 - **Alignment decision.** The default video aligns the two lap clocks at gate 0. At a standing start, the tuned controller's takeoff ramp reaches gate 0 at 3.89 s, against 0.74 s for RL. That gap would mix takeoff time into a lap comparison. `--align start` keeps the raw takeoff race.
 - Outputs: `sim/videos/race_r7.mp4` (7.5 s) and `race_r7_from_takeoff.mp4` (10.6 s). Copies are committed in `docs/rl_inner_loop/media/` (`sim/videos/` itself is gitignored); the still frame is in `results/race_r7.png`.
+
+## 2026-12-02: full co-design loop (outer optimizer + RL inner loop)
+
+**Goal (user).** Have results for a presentation today and the report by Friday. The optimizer should change a design vector and use the RL inner loop, with lap time, energy and cost fed back to it. A few trained examples are fine if compute is the limit.
+
+**Design vector** (`rl/design_space.py`): x = (arm length, prop diameter, motor max thrust per unit, battery Wh).
+- It's a continuous relaxation of the teammates' bench catalog:
+  - frame mass and cost are linear in arm length;
+  - motor-unit mass and cost are linear in thrust;
+  - max power follows momentum theory, P = k F^1.5 / D, with one fitted k;
+  - battery mass, cost and max current are linear in Wh.
+- The vehicle is assembled with the same rules as `task2drone.catalog.build_vehicle`: avionics, payload, the same simple inertia model, and clearance = arm + prop radius.
+- Drag is regressed on (arm, prop, mass) from the 20 MuJoCo-fitted catalog vehicles.
+- Fit against the 20 catalog vehicles:
+  - mass, inertia and cost within 1.5%;
+  - thrust and clearance exact;
+  - drag within 6.6%;
+  - max power within 10%.
+- Constraints:
+  - the teammates' static constraints (cost ≤ $300, mass ≤ 1.5 kg, thrust-to-weight ≥ 2, supply power ≤ V × I_max, which couples motor size to battery current);
+  - rotor overlap (prop ≤ √2 × arm);
+  - the drone fits through the 0.50 m gate.
+
+**Inner loop.** One design-conditioned PPO policy.
+- **Fallback, available now:** `cond_dr_s1`, trained on the 20 catalog designs. It generalizes to the continuous designs the optimizer picks; they complete all 41 held-out flights, with MuJoCo agreeing.
+- **Main:** `cont_s0`, trained on Colab over 2048 sampled feasible continuous designs, warm-started from `cond_dr_s1` (`--cell rl/data/cell_continuous.json`). Local CPU training would take over 3 h at 51 k steps/s, so it runs on Colab.
+
+**Feedback per candidate** (`rl/codesign.py`), from 33 flights (nominal plus 32 random i.i.d. scenarios, kept separate from the 40 held-out ones):
+- median lap time;
+- median electrical energy per lap, using the teammates' power model `avionics + P_max · mean(frac^1.5)` integrated over the lap;
+- parts cost;
+- reliability (the fraction of flights that complete a lap).
+
+**Objective.** J = lap/lap_ref + w_E · energy/energy_ref + w_C · cost/cost_ref, plus penalties for:
+- constraint violations;
+- reliability under 95%;
+- a battery that can't last the race (`--race-laps`, with the mission's 10% energy reserve).
+
+The references are the fixed baseline flown by the same policy, so the baseline scores J = 1 + w_E + w_C. Four weightings: speed (0, 0), balanced (0.5, 0.5), budget (0, 2), efficiency (2, 0).
+
+**Optimizer.** CMA-ES (pycma) on the normalized box: population 16, 25 generations, 400 evaluations per setting. Random search with the same budget is the sanity check the roadmap asks for in Phase 4.
+- A candidate evaluation is very cheap: about 650 candidates × 33 flights in 38 s on CPU, so compute is not the limit for the outer loop.
+- The finalists are re-scored on the teammates' 40 held-out scenarios (35 s horizon) and flown in MuJoCo through their `create_sim` / `run_flight` (`rl/codesign_report.py`).
+
+**Energy-model note.** For catalog parts, the teammates' MuJoCo scorer uses the measured bench power curves; for anything else it uses the generic formula. With the same bench model, RL on the baseline uses 1.42 Wh per lap (MuJoCo, `ft_r7_s0`), against 0.81 Wh for the tuned controller: 1.75× the energy for a lap 2.1× faster. The generic formula reads about 10% higher on the baseline, so energy comparisons inside the optimizer are relative. Continuous designs are given `model_version="synthetic-fixture-v1"`, so MuJoCo scores them with the same formula as JAX.
+
+**Tooling.** Shell loops through `wsl.exe` use a script file (`rl/runs/run_codesign.sh`) because of the `$VAR` expansion gotcha.
