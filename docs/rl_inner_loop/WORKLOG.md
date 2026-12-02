@@ -243,3 +243,17 @@ The references are the fixed baseline flown by the same policy, so the baseline 
 **Energy-model note.** For catalog parts, the teammates' MuJoCo scorer uses the measured bench power curves; for anything else it uses the generic formula. With the same bench model, RL on the baseline uses 1.42 Wh per lap (MuJoCo, `ft_r7_s0`), against 0.81 Wh for the tuned controller: 1.75× the energy for a lap 2.1× faster. The generic formula reads about 10% higher on the baseline, so energy comparisons inside the optimizer are relative. Continuous designs are given `model_version="synthetic-fixture-v1"`, so MuJoCo scores them with the same formula as JAX.
 
 **Tooling.** Shell loops through `wsl.exe` use a script file (`rl/runs/run_codesign.sh`) because of the `$VAR` expansion gotcha.
+
+### Co-design results with the catalog policy, and a generalization check
+
+- **Runs.** Eight optimizations: 4 objective settings × 10- and 20-lap races. All 8 winners were flown in MuJoCo (nominal plus 3 held-out scenarios): 31/32 flights complete, with lap times within 0.04 s of JAX. Summary in [CODESIGN.md](CODESIGN.md).
+- **Optimizer quality.** CMA-ES beats random search on the same budget, and the best catalog design, in all 8 cases.
+- **10-lap race, against the baseline flown by the same policy:**
+  - speed optimum: −2.7% lap time;
+  - balanced: −25% energy and −11% cost, for +3.3% lap time;
+  - efficiency: −28% energy.
+- **20-lap race.** The baseline fails the race requirement. The optimizer picks an in-between battery (38.6 Wh) and is 5.4% faster than the best catalog design.
+- **Generalization check (`rl/generalization.py`).** 64 fresh designs, each with at least 3 cm of gate margin per side, all unseen in training:
+  - the catalog policy is reliable on only 24/64, 6 never lap, and mean held-out success is 0.67;
+  - failures correlate with a small gate margin (r = 0.66), a long arm and a lower thrust-to-weight.
+- **Decision.** The optimizer is biased toward designs the policy happens to fly well. So these results are reported as preliminary, and the continuous-design policy is trained longer (1e9 steps, plus an optional second seed) before final numbers.
