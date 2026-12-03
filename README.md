@@ -15,6 +15,9 @@ bearing and odometry measurements. It chooses continuous viewpoints and
 clearance-checked trajectories during flight. The
 [native cave study](docs/cave_live_experiments.md) compares all catalog designs
 across three conditions and links to the FPV and range-demo evidence.
+The [final presentation package](presentation/README.md) includes four paired
+MuJoCo videos, the five-minute PowerPoint, and the team handouts.
+
 Install `.[dev,sim,reports]` for the native study and renderer:
 
 ```sh
