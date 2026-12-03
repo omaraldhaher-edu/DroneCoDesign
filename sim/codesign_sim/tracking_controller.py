@@ -17,8 +17,8 @@ class TrackingController(QuadController):
         self._previous_desired = None
         self._dt = float(model.opt.timestep)
 
-    def position_controller(self, pos, vel, R, ref):
-        thrust, rates = super().position_controller(pos, vel, R, ref)
+    def position_controller(self, pos, vel, R, ref, *, heading_rad=None):
+        thrust, rates = super().position_controller(pos, vel, R, ref, heading_rad=heading_rad)
         desired = self._desired_attitude
         if self._previous_desired is not None:
             derivative = (desired - self._previous_desired) / self._dt

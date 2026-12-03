@@ -1,0 +1,59 @@
+{
+  "cases": [
+    "branch_bright",
+    "branch_dark",
+    "shaft_dark"
+  ],
+  "catalog_id": "cave-assemblies-v1:dba12140241977f8034e7d89d62039cdac7a369ba866b9ef673d1680a6fefc79",
+  "catalog_size": 324,
+  "training": [
+    [
+      0,
+      0
+    ],
+    [
+      11,
+      17
+    ]
+  ],
+  "reserved": [
+    [
+      101,
+      1017
+    ],
+    [
+      102,
+      1029
+    ],
+    [
+      103,
+      1031
+    ],
+    [
+      104,
+      1049
+    ]
+  ],
+  "behaviors": [
+    {
+      "speed_m_s": 1.05,
+      "horizon_m": 2.25,
+      "kp": 5.0
+    },
+    {
+      "speed_m_s": 1.55,
+      "horizon_m": 2.9,
+      "kp": 7.0
+    }
+  ],
+  "backend": "cave-native-live-v2",
+  "fidelity": "mujoco-4.0-native-rays-velocity-odometry-v2",
+  "source_sha256": {
+    "task2drone/cave_live.py": "54a8da4e6a19f82be4a7213eb5dc728bfacc8b4b5f1a9bfb39e08010e6f917bd",
+    "task2drone/cave_trajectory.py": "fa21a3047617c99a65aaf13d1265d1087b6b84284702731e8dc37d552c3ed113",
+    "task2drone/cave_live_study.py": "f24b32011e05645a90eeec30ff2ed215e6360aea84d22ebdaaab3f1212e123ed",
+    "sim/codesign_sim/controller.py": "0e9e9f6aaccb1ada50797db41c83c1b3d787ed653a6d2f279365114a74d60e8d",
+    "sim/codesign_sim/tracking_controller.py": "2c85c734cc1dd20ad7f25a350580dce4a4a0d5be12618801119316d3c8a461e1",
+    "task2drone/cave_replay.py": "8675ab9c1b0e6d62e7566f350f252ba9d93a86dde4c9eb66036b95e32d7d6a30"
+  }
+}

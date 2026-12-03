@@ -1,0 +1,801 @@
+{
+  "case": "shaft_dark",
+  "spec": {
+    "layout": "shaft",
+    "illumination_lux": 0.01,
+    "seed": 0,
+    "max_time_s": 85.0,
+    "reflectivity": 0.65,
+    "resolution_m": 0.4,
+    "task": "rescue"
+  },
+  "candidates": 324,
+  "native_training_runs": 480,
+  "failures_and_feasible": {
+    "feasible": 45,
+    "IMAGER_UNAVAILABLE": 120,
+    "TARGET_NOT_CONFIRMED": 40,
+    "NO_REACHABLE_FRONTIER": 32,
+    "RETURN_TIMEOUT": 3,
+    "build:PROPELLER_CLEARANCE": 72,
+    "STATIC_CONSTRAINT_VIOLATION": 12
+  },
+  "budgets": [
+    {
+      "budget_usd": 450.0,
+      "feasible_designs": 0,
+      "winner": null,
+      "fixed": null
+    },
+    {
+      "budget_usd": 800.0,
+      "feasible_designs": 0,
+      "winner": null,
+      "fixed": null
+    },
+    {
+      "budget_usd": 1250.0,
+      "feasible_designs": 33,
+      "winner": {
+        "index": 109,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 932.95,
+        "mass_kg": 0.8202999999999999,
+        "success": true,
+        "time_s": 39.972500000002,
+        "energy_wh": 2.0913380290012578,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      },
+      "fixed": {
+        "index": 145,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 934.95,
+        "mass_kg": 0.8433,
+        "success": true,
+        "time_s": 39.972500000002,
+        "energy_wh": 2.146213998653244,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "budget_usd": 1600.0,
+      "feasible_designs": 45,
+      "winner": {
+        "index": 116,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in~lidar_3d_thermal~fast"
+        },
+        "cost_usd": 1354.95,
+        "mass_kg": 1.0643,
+        "success": true,
+        "time_s": 39.2000000000016,
+        "energy_wh": 2.876557353026808,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      },
+      "fixed": {
+        "index": 145,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 934.95,
+        "mass_kg": 0.8433,
+        "success": true,
+        "time_s": 39.972500000002,
+        "energy_wh": 2.146213998653244,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    }
+  ],
+  "reserved": {
+    "109": [
+      {
+        "layout_seed": 101,
+        "observation_seed": 1017,
+        "success": true,
+        "failure_code": null,
+        "time_s": 44.75500000000444,
+        "energy_wh": 2.3432476551957193,
+        "distance_m": 31.39169240324484,
+        "depth_m": 4.137971755029191,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 172,
+        "range_points": 29880,
+        "plans": 10,
+        "diagonal_segments": 11,
+        "certified_segments": 11,
+        "observed_cells": 3161,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999955,
+        "max_estimated_tracking_error_m": 0.005801925563144078,
+        "odometry_error_m": 0.030218173503076488,
+        "events": [
+          {
+            "time_s": 19.82500000000034,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.160621091531059,
+              8.051264446426517,
+              1.7753564675774598
+            ]
+          },
+          {
+            "time_s": 44.75500000000444,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.1537012900210706,
+              5.451688135514442,
+              5.750039352979012
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 102,
+        "observation_seed": 1029,
+        "success": true,
+        "failure_code": null,
+        "time_s": 42.37000000000322,
+        "energy_wh": 2.216162473612585,
+        "distance_m": 30.19919711831218,
+        "depth_m": 3.668448985236977,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 163,
+        "range_points": 28419,
+        "plans": 8,
+        "diagonal_segments": 10,
+        "certified_segments": 10,
+        "observed_cells": 3218,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999958,
+        "max_estimated_tracking_error_m": 0.00587712869136796,
+        "odometry_error_m": 0.04381366368920334,
+        "events": [
+          {
+            "time_s": 20.345000000000237,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.743143922970509,
+              8.43105987603009,
+              2.0984911256982683
+            ]
+          },
+          {
+            "time_s": 42.37000000000322,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.1512707520181027,
+              5.4506674112873315,
+              5.750081622152499
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 103,
+        "observation_seed": 1031,
+        "success": false,
+        "failure_code": "TARGET_NOT_CONFIRMED",
+        "time_s": 84.99999999999518,
+        "energy_wh": 4.45119566031124,
+        "distance_m": 56.741282739950925,
+        "depth_m": 4.595679506615637,
+        "contact": null,
+        "target_confirmed": false,
+        "scans": 327,
+        "range_points": 50892,
+        "plans": 18,
+        "diagonal_segments": 27,
+        "certified_segments": 27,
+        "observed_cells": 2853,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999935,
+        "max_estimated_tracking_error_m": 0.009564703897157915,
+        "odometry_error_m": 0.023673929602157192,
+        "events": []
+      },
+      {
+        "layout_seed": 104,
+        "observation_seed": 1049,
+        "success": true,
+        "failure_code": null,
+        "time_s": 42.86500000000348,
+        "energy_wh": 2.241428513628333,
+        "distance_m": 30.626452125770726,
+        "depth_m": 4.328224329518826,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 165,
+        "range_points": 28356,
+        "plans": 8,
+        "diagonal_segments": 10,
+        "certified_segments": 10,
+        "observed_cells": 2944,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999957,
+        "max_estimated_tracking_error_m": 0.005231037612160043,
+        "odometry_error_m": 0.024905233647718225,
+        "events": [
+          {
+            "time_s": 21.12500000000008,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.341946548835468,
+              7.898965018023129,
+              1.6612042097788073
+            ]
+          },
+          {
+            "time_s": 42.86500000000348,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.1532262209993567,
+              5.452540680957472,
+              5.750034876276992
+            ]
+          }
+        ]
+      }
+    ],
+    "145": [
+      {
+        "layout_seed": 101,
+        "observation_seed": 1017,
+        "success": true,
+        "failure_code": null,
+        "time_s": 44.75500000000444,
+        "energy_wh": 2.4048461845841613,
+        "distance_m": 31.391938311235137,
+        "depth_m": 4.1379904336214715,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 172,
+        "range_points": 29880,
+        "plans": 10,
+        "diagonal_segments": 11,
+        "certified_segments": 11,
+        "observed_cells": 3161,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999955,
+        "max_estimated_tracking_error_m": 0.005778819032669239,
+        "odometry_error_m": 0.030218173503072116,
+        "events": [
+          {
+            "time_s": 19.82500000000034,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.160709737709313,
+              8.051257667639533,
+              1.7753329109917348
+            ]
+          },
+          {
+            "time_s": 44.75500000000444,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.153686095354882,
+              5.451681193187131,
+              5.750040618859056
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 102,
+        "observation_seed": 1029,
+        "success": true,
+        "failure_code": null,
+        "time_s": 42.37000000000322,
+        "energy_wh": 2.2741036785347046,
+        "distance_m": 30.199386327685183,
+        "depth_m": 3.6684647233974013,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 163,
+        "range_points": 28419,
+        "plans": 8,
+        "diagonal_segments": 10,
+        "certified_segments": 10,
+        "observed_cells": 3217,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999958,
+        "max_estimated_tracking_error_m": 0.005854296799682258,
+        "odometry_error_m": 0.04381366368923289,
+        "events": [
+          {
+            "time_s": 20.345000000000237,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.743176629135947,
+              8.431071835413537,
+              2.0984759840667966
+            ]
+          },
+          {
+            "time_s": 42.37000000000322,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.1512670607183995,
+              5.450665471417879,
+              5.750081909519816
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 103,
+        "observation_seed": 1031,
+        "success": false,
+        "failure_code": "TARGET_NOT_CONFIRMED",
+        "time_s": 84.99999999999518,
+        "energy_wh": 4.5682715747652605,
+        "distance_m": 56.741669295476925,
+        "depth_m": 4.595685415740659,
+        "contact": null,
+        "target_confirmed": false,
+        "scans": 327,
+        "range_points": 50889,
+        "plans": 18,
+        "diagonal_segments": 27,
+        "certified_segments": 27,
+        "observed_cells": 2853,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999935,
+        "max_estimated_tracking_error_m": 0.009556081440058565,
+        "odometry_error_m": 0.02367386395055668,
+        "events": []
+      },
+      {
+        "layout_seed": 104,
+        "observation_seed": 1049,
+        "success": true,
+        "failure_code": null,
+        "time_s": 42.86500000000348,
+        "energy_wh": 2.3000134416743667,
+        "distance_m": 30.626598672924956,
+        "depth_m": 4.328234304480745,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 165,
+        "range_points": 28356,
+        "plans": 8,
+        "diagonal_segments": 10,
+        "certified_segments": 10,
+        "observed_cells": 2943,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.06289999999999957,
+        "max_estimated_tracking_error_m": 0.0052117465080663995,
+        "odometry_error_m": 0.024905233647877785,
+        "events": [
+          {
+            "time_s": 21.12500000000008,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.342004395150834,
+              7.89894888648642,
+              1.6611904744612807
+            ]
+          },
+          {
+            "time_s": 42.86500000000348,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.1532128801892694,
+              5.452530181254163,
+              5.750036157038123
+            ]
+          }
+        ]
+      }
+    ],
+    "116": [
+      {
+        "layout_seed": 101,
+        "observation_seed": 1017,
+        "success": true,
+        "failure_code": null,
+        "time_s": 39.695000000001855,
+        "energy_wh": 2.9098704351942675,
+        "distance_m": 28.531658778071765,
+        "depth_m": 3.5691724756401175,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 181,
+        "range_points": 49916,
+        "plans": 7,
+        "diagonal_segments": 10,
+        "certified_segments": 10,
+        "observed_cells": 3702,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.02199999999999915,
+        "max_estimated_tracking_error_m": 0.006366783314771243,
+        "odometry_error_m": 0.026801707009386264,
+        "events": [
+          {
+            "time_s": 20.265000000000253,
+            "phase": "confirmed_target",
+            "position_m": [
+              12.82936266113015,
+              7.91011494910424,
+              2.3194699850392126
+            ]
+          },
+          {
+            "time_s": 39.695000000001855,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.151558299919002,
+              5.450360184079553,
+              5.750092545753322
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 102,
+        "observation_seed": 1029,
+        "success": true,
+        "failure_code": null,
+        "time_s": 37.6300000000008,
+        "energy_wh": 2.7633041165139955,
+        "distance_m": 26.723341868990584,
+        "depth_m": 4.192266548157687,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 171,
+        "range_points": 47077,
+        "plans": 8,
+        "diagonal_segments": 10,
+        "certified_segments": 10,
+        "observed_cells": 3628,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.021999999999999187,
+        "max_estimated_tracking_error_m": 0.007058279259310963,
+        "odometry_error_m": 0.03891215871197853,
+        "events": [
+          {
+            "time_s": 18.72500000000056,
+            "phase": "confirmed_target",
+            "position_m": [
+              12.502635959200006,
+              7.614869480444604,
+              1.7634628609057719
+            ]
+          },
+          {
+            "time_s": 37.6300000000008,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.151071346984126,
+              5.450494394606611,
+              5.749433045138335
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 103,
+        "observation_seed": 1031,
+        "success": true,
+        "failure_code": null,
+        "time_s": 42.7100000000034,
+        "energy_wh": 3.1353714869379017,
+        "distance_m": 31.189866137850135,
+        "depth_m": 3.4896813268686775,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 195,
+        "range_points": 53692,
+        "plans": 9,
+        "diagonal_segments": 11,
+        "certified_segments": 11,
+        "observed_cells": 3605,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.021999999999999097,
+        "max_estimated_tracking_error_m": 0.005867377926722356,
+        "odometry_error_m": 0.01111772424749613,
+        "events": [
+          {
+            "time_s": 19.385000000000428,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.276934993055688,
+              8.382639969232049,
+              2.2606007609518497
+            ]
+          },
+          {
+            "time_s": 42.7100000000034,
+            "phase": "returned_to_entry",
+            "position_m": [
+              2.1512862195242386,
+              5.45038890698803,
+              5.750081364816471
+            ]
+          }
+        ]
+      },
+      {
+        "layout_seed": 104,
+        "observation_seed": 1049,
+        "success": false,
+        "failure_code": "RETURN_TIMEOUT",
+        "time_s": 84.99999999999518,
+        "energy_wh": 6.247082949408199,
+        "distance_m": 56.87022549725024,
+        "depth_m": 4.6726497404014475,
+        "contact": null,
+        "target_confirmed": true,
+        "scans": 387,
+        "range_points": 106519,
+        "plans": 18,
+        "diagonal_segments": 27,
+        "certified_segments": 28,
+        "observed_cells": 3690,
+        "initial_unknown_cells": 30702,
+        "mean_compute_latency_s": 0.02200000000000055,
+        "max_estimated_tracking_error_m": 0.00782191397624148,
+        "odometry_error_m": 0.05401604423731631,
+        "events": [
+          {
+            "time_s": 80.32499999999943,
+            "phase": "confirmed_target",
+            "position_m": [
+              13.868151886016378,
+              5.888987486461642,
+              2.050170961470562
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reserved_native_runs": 12,
+  "offline_algorithms": [
+    {
+      "method": "exhaustive",
+      "optimizer_seed": 0,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 21,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1700_hq5543",
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in~lidar_3d_thermal~lightweight"
+        },
+        "cost_usd": 1194.95,
+        "mass_kg": 1.0234999999999999,
+        "success": true,
+        "time_s": 41.24500000000265,
+        "energy_wh": 2.576906505854488,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "exhaustive",
+      "optimizer_seed": 1,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 21,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1700_hq5543",
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in~lidar_3d_thermal~lightweight"
+        },
+        "cost_usd": 1194.95,
+        "mass_kg": 1.0234999999999999,
+        "success": true,
+        "time_s": 41.24500000000265,
+        "energy_wh": 2.576906505854488,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "exhaustive",
+      "optimizer_seed": 2,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 21,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1700_hq5543",
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_6in~lidar_3d_thermal~lightweight"
+        },
+        "cost_usd": 1194.95,
+        "mass_kg": 1.0234999999999999,
+        "success": true,
+        "time_s": 41.24500000000265,
+        "energy_wh": 2.576906505854488,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "random",
+      "optimizer_seed": 0,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 181,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 944.95,
+        "mass_kg": 0.9863000000000001,
+        "success": true,
+        "time_s": 39.972500000002,
+        "energy_wh": 2.5406450501455065,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "random",
+      "optimizer_seed": 1,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 1,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1700_hq5543",
+          "battery_id": "tattu_1050_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 932.95,
+        "mass_kg": 0.8195,
+        "success": true,
+        "time_s": 41.762500000002916,
+        "energy_wh": 2.0401396396698366,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "random",
+      "optimizer_seed": 2,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 181,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 944.95,
+        "mass_kg": 0.9863000000000001,
+        "success": true,
+        "time_s": 39.972500000002,
+        "energy_wh": 2.5406450501455065,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "evolutionary",
+      "optimizer_seed": 0,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 152,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in~lidar_3d_thermal~fast"
+        },
+        "cost_usd": 1356.95,
+        "mass_kg": 1.0873,
+        "success": true,
+        "time_s": 39.2000000000016,
+        "energy_wh": 2.950772050075413,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "evolutionary",
+      "optimizer_seed": 1,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 145,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_1300_6s",
+          "frame_id": "estimated_5in~depth_thermal~lightweight"
+        },
+        "cost_usd": 934.95,
+        "mass_kg": 0.8433,
+        "success": true,
+        "time_s": 39.972500000002,
+        "energy_wh": 2.146213998653244,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    },
+    {
+      "method": "evolutionary",
+      "optimizer_seed": 2,
+      "queries": 36,
+      "physics_runs": 0,
+      "best": {
+        "index": 188,
+        "candidate": {
+          "propulsion_pair_id": "emax_2207_1900_dal5046",
+          "battery_id": "tattu_2200_6s",
+          "frame_id": "estimated_5in~lidar_3d_thermal~fast"
+        },
+        "cost_usd": 1366.95,
+        "mass_kg": 1.2303000000000002,
+        "success": true,
+        "time_s": 39.2000000000016,
+        "energy_wh": 3.4155724453254113,
+        "behavior": {
+          "speed_m_s": 1.55,
+          "horizon_m": 2.9,
+          "kp": 7.0
+        }
+      }
+    }
+  ]
+}

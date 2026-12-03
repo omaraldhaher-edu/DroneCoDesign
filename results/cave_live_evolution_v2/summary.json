@@ -1,0 +1,186 @@
+{
+  "format": "task2drone-native-live-search-v1",
+  "case": "shaft_dark",
+  "budget_usd": 1250.0,
+  "config": {
+    "method": "evolutionary",
+    "optimizer_seed": 2,
+    "objective": "time_s",
+    "population_size": 8,
+    "max_generations": 100,
+    "mutation_rate": 0.25,
+    "crossover_rate": 0.9,
+    "immigrant_rate": 0.15,
+    "tournament_size": 3
+  },
+  "fidelity": "mujoco-4.0-native-rays-velocity-odometry-v2",
+  "runtime_start": {
+    "time_utc": "2026-12-03T01:50:16.940419+00:00",
+    "code_sha256": "84dc92083582030c5a6db18420086adca83a6bfd2eba7f64f6362700a98fc66d",
+    "software": {
+      "python": "3.11.5",
+      "system": "Darwin",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "runtime_end": {
+    "time_utc": "2026-12-03T02:00:58.549906+00:00",
+    "code_sha256": "852562b5d47aa3638c168a8787cd56a3f03c727ffbcba63f0b2a8deb62a271b7",
+    "software": {
+      "python": "3.11.5",
+      "system": "Darwin",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "stopping_reason": "evaluation_budget",
+  "hardware_proposals": 54,
+  "evaluator_calls": 36,
+  "native_flights": 96,
+  "best": {
+    "candidate": {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_5in~depth_thermal~lightweight"
+    },
+    "vehicle": {
+      "components": {
+        "propulsion_pair_id": "emax_2207_1900_dal5046",
+        "battery_id": "tattu_1050_6s",
+        "frame_id": "estimated_5in~depth_thermal~lightweight"
+      },
+      "total_mass_kg": 0.8202999999999999,
+      "payload_mass_kg": 0.0,
+      "inertia_diagonal_kg_m2": [
+        0.0021200199999999994,
+        0.0021200199999999994,
+        0.003257799999999999
+      ],
+      "total_max_thrust_n": 61.49458906349206,
+      "battery_energy_wh": 23.31,
+      "nominal_voltage_v": 22.2,
+      "battery_max_current_a": 136.5,
+      "propulsion_max_power_w": 2797.9752380952377,
+      "arm_length_m": 0.105,
+      "propeller_diameter_m": 0.127,
+      "avionics_mass_kg": 0.12,
+      "avionics_power_w": 8.0,
+      "cost_breakdown_usd": {
+        "four_motor_prop_esc_units": 87.96000000000001,
+        "battery": 33.99,
+        "frame": 771.0,
+        "fixed_avionics": 40.0
+      },
+      "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+      "topology": "quad_x",
+      "rotor_count": 4
+    },
+    "requests": [
+      {
+        "vehicle": {
+          "components": {
+            "propulsion_pair_id": "emax_2207_1900_dal5046",
+            "battery_id": "tattu_1050_6s",
+            "frame_id": "estimated_5in~depth_thermal~lightweight"
+          },
+          "total_mass_kg": 0.8202999999999999,
+          "payload_mass_kg": 0.0,
+          "inertia_diagonal_kg_m2": [
+            0.0021200199999999994,
+            0.0021200199999999994,
+            0.003257799999999999
+          ],
+          "total_max_thrust_n": 61.49458906349206,
+          "battery_energy_wh": 23.31,
+          "nominal_voltage_v": 22.2,
+          "battery_max_current_a": 136.5,
+          "propulsion_max_power_w": 2797.9752380952377,
+          "arm_length_m": 0.105,
+          "propeller_diameter_m": 0.127,
+          "avionics_mass_kg": 0.12,
+          "avionics_power_w": 8.0,
+          "cost_breakdown_usd": {
+            "four_motor_prop_esc_units": 87.96000000000001,
+            "battery": 33.99,
+            "frame": 771.0,
+            "fixed_avionics": 40.0
+          },
+          "model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "topology": "quad_x",
+          "rotor_count": 4
+        },
+        "mission": {
+          "task_id": "cave_rescue",
+          "environment_id": "cave-native-live-v2:5720248e24c7a702c7e3776f",
+          "path_length_m": 30.0,
+          "payload_mass_kg": 0.0,
+          "max_cost_usd": 1250.0,
+          "max_mass_kg": 2.0,
+          "min_thrust_to_weight": 1.5,
+          "energy_reserve_fraction": 0.15,
+          "max_time_s": 85.0
+        },
+        "seed": 0,
+        "backend": "cave-native-live-v2",
+        "fidelity": "mujoco-4.0-native-rays-velocity-odometry-v2",
+        "inner_loop_settings": {
+          "live_spec": "{\"illumination_lux\": 0.01, \"layout\": \"shaft\", \"max_time_s\": 85.0, \"reflectivity\": 0.65, \"resolution_m\": 0.4, \"seed\": 0, \"task\": \"rescue\"}",
+          "training_pairs": "[[0, 0], [11, 17]]",
+          "behaviors": "[{\"speed_m_s\": 1.05, \"horizon_m\": 2.25, \"kp\": 5.0}, {\"speed_m_s\": 1.55, \"horizon_m\": 2.9, \"kp\": 7.0}]",
+          "sensor_catalog_sha256": "dba12140241977f8034e7d89d62039cdac7a369ba866b9ef673d1680a6fefc79"
+        },
+        "schema_version": "1.0"
+      }
+    ],
+    "results": [
+      {
+        "status": "ok",
+        "metrics": {
+          "cost_usd": 932.95,
+          "mass_kg": 0.8202999999999999,
+          "success": true,
+          "time_s": 39.972500000002,
+          "energy_wh": 2.0913380290012578
+        },
+        "constraint_violations": {
+          "live.completion": 0.0
+        },
+        "provenance": {
+          "candidate_id": "f8021f63d566821bbd637997cf3a37aa36160fd74ed8d99750dff0ef02c1a1ea",
+          "request_id": "a2e866080aaecda162fbe6d765e64b2b082d8f7a415f1037f293edf3ce9b8608",
+          "task_id": "cave_rescue",
+          "environment_id": "cave-native-live-v2:5720248e24c7a702c7e3776f",
+          "seed": 0,
+          "backend": "cave-native-live-v2",
+          "fidelity": "mujoco-4.0-native-rays-velocity-odometry-v2",
+          "vehicle_model_version": "manufacturer-static-v1:2badb46f3258dfb80e65c19c6754940fc649efbd198ccb23d0f16fae92a65f36",
+          "inner_loop_settings": {
+            "live_spec": "{\"illumination_lux\": 0.01, \"layout\": \"shaft\", \"max_time_s\": 85.0, \"reflectivity\": 0.65, \"resolution_m\": 0.4, \"seed\": 0, \"task\": \"rescue\"}",
+            "training_pairs": "[[0, 0], [11, 17]]",
+            "behaviors": "[{\"speed_m_s\": 1.05, \"horizon_m\": 2.25, \"kp\": 5.0}, {\"speed_m_s\": 1.55, \"horizon_m\": 2.9, \"kp\": 7.0}]",
+            "sensor_catalog_sha256": "dba12140241977f8034e7d89d62039cdac7a369ba866b9ef673d1680a6fefc79"
+          },
+          "schema_version": "1.0"
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "diagnostics": {
+          "behavior_trials": "[{\"behavior\": {\"speed_m_s\": 1.05, \"horizon_m\": 2.25, \"kp\": 5.0}, \"runs\": [{\"layout_seed\": 0, \"observation_seed\": 0, \"success\": true, \"failure_code\": null, \"time_s\": 64.51500000001381, \"energy_wh\": 3.3678559616373254, \"distance_m\": 32.20298307656041, \"depth_m\": 3.993199148686868, \"contact\": null, \"target_confirmed\": true, \"scans\": 248, \"range_points\": 43648, \"plans\": 11, \"diagonal_segments\": 12, \"certified_segments\": 12, \"observed_cells\": 3336, \"initial_unknown_cells\": 30702, \"mean_compute_latency_s\": 0.06289999999999943, \"max_estimated_tracking_error_m\": 0.004678046153069086, \"odometry_error_m\": 0.03745094343888912, \"events\": [{\"time_s\": 29.964999999998323, \"phase\": \"confirmed_target\", \"position_m\": [13.766727691868622, 7.972008613779944, 1.7778499700015284]}, {\"time_s\": 64.51500000001381, \"phase\": \"returned_to_entry\", \"position_m\": [2.15060200299202, 5.450296196705337, 5.750025143174702]}]}, {\"layout_seed\": 11, \"observation_seed\": 17, \"success\": true, \"failure_code\": null, \"time_s\": 62.780000000013665, \"energy_wh\": 3.2772701650477347, \"distance_m\": 31.499847430106573, \"depth_m\": 3.888970791295587, \"contact\": null, \"target_confirmed\": true, \"scans\": 242, \"range_points\": 41862, \"plans\": 11, \"diagonal_segments\": 12, \"certified_segments\": 12, \"observed_cells\": 3214, \"initial_unknown_cells\": 30702, \"mean_compute_latency_s\": 0.06289999999999941, \"max_estimated_tracking_error_m\": 0.0041540609714974235, \"odometry_error_m\": 0.04580110404526127, \"events\": [{\"time_s\": 28.404999999998633, \"phase\": \"confirmed_target\", \"position_m\": [12.720686031960168, 7.991701412398843, 2.2408145741619596]}, {\"time_s\": 62.780000000013665, \"phase\": \"returned_to_entry\", \"position_m\": [2.1506027986197744, 5.450324088082565, 5.750025446452834]}]}], \"success_count\": 2, \"time_s\": 63.647500000013736, \"energy_wh\": 3.32256306334253}, {\"behavior\": {\"speed_m_s\": 1.55, \"horizon_m\": 2.9, \"kp\": 7.0}, \"runs\": [{\"layout_seed\": 0, \"observation_seed\": 0, \"success\": true, \"failure_code\": null, \"time_s\": 38.10500000000104, \"energy_wh\": 1.9942497940958241, \"distance_m\": 26.925603789473815, \"depth_m\": 4.056954318029877, \"contact\": null, \"target_confirmed\": true, \"scans\": 147, \"range_points\": 26311, \"plans\": 8, \"diagonal_segments\": 9, \"certified_segments\": 9, \"observed_cells\": 3224, \"initial_unknown_cells\": 30702, \"mean_compute_latency_s\": 0.06289999999999964, \"max_estimated_tracking_error_m\": 0.005662382924475681, \"odometry_error_m\": 0.022119944194941978, \"events\": [{\"time_s\": 19.565000000000392, \"phase\": \"confirmed_target\", \"position_m\": [13.09543540836338, 7.748852789192683, 1.7041599899375532]}, {\"time_s\": 38.10500000000104, \"phase\": \"returned_to_entry\", \"position_m\": [2.153584554949089, 5.451923546325869, 5.7500369342262125]}]}, {\"layout_seed\": 11, \"observation_seed\": 17, \"success\": true, \"failure_code\": null, \"time_s\": 41.84000000000295, \"energy_wh\": 2.1884262639066914, \"distance_m\": 29.76521311165212, \"depth_m\": 4.396638505384432, \"contact\": null, \"target_confirmed\": true, \"scans\": 161, \"range_points\": 27997, \"plans\": 8, \"diagonal_segments\": 9, \"certified_segments\": 10, \"observed_cells\": 2972, \"initial_unknown_cells\": 30702, \"mean_compute_latency_s\": 0.06289999999999958, \"max_estimated_tracking_error_m\": 0.005802445992231828, \"odometry_error_m\": 0.030524342039806144, \"events\": [{\"time_s\": 21.38500000000003, \"phase\": \"confirmed_target\", \"position_m\": [13.520830550568324, 8.343865697627654, 1.6879592800084176]}, {\"time_s\": 41.84000000000295, \"phase\": \"returned_to_entry\", \"position_m\": [2.1532717797117953, 5.452481540507868, 5.7500350642262354]}]}], \"success_count\": 2, \"time_s\": 39.972500000002, \"energy_wh\": 2.0913380290012578}]",
+          "selected_behavior": "{\"speed_m_s\": 1.55, \"horizon_m\": 2.9, \"kp\": 7.0}",
+          "native_runs": "4"
+        },
+        "artifacts": {},
+        "schema_version": "1.0"
+      }
+    ],
+    "stage": "evaluate",
+    "backend_evaluations": 1,
+    "cache_hits": 0,
+    "elapsed_s": 8.45965195808094,
+    "build_failure_code": null,
+    "build_failure_message": null
+  }
+}

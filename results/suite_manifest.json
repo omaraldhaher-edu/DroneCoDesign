@@ -27,6 +27,110 @@
       "bytes": 37851,
       "sha256": "b07af8b126639029f0e6c17f505c83624232a98a2d4a5aa843737f3176a79792"
     },
+    "cave_live_evolution_v2/summary.json": {
+      "bytes": 10688,
+      "sha256": "5f432be33c6fad96f882f61fd21db524d89e565e543aaf9f1b2eabf9705ece38"
+    },
+    "cave_live_evolution_v2/trials.jsonl": {
+      "bytes": 276497,
+      "sha256": "7642bf671dec4a8c5f8eb49a40b2cebb7cfafec91ffabdd87717d5aea03edeca"
+    },
+    "cave_live_v1/branch_bright.json": {
+      "bytes": 34346,
+      "sha256": "892ab6209521e34c0a046c686de3151d00d47349173a14a6c97f296a5493b20c"
+    },
+    "cave_live_v1/branch_dark.json": {
+      "bytes": 28817,
+      "sha256": "aa8d55f42d2c10587701586d309f1a45c9f0b20d333b9ec32c9d2ce8af1d6736"
+    },
+    "cave_live_v1/protocol.json": {
+      "bytes": 1377,
+      "sha256": "a8e58d061487a1d16a3e41c7127bb1a609b0347eecce3d3ba281cb61ecc72fe3"
+    },
+    "cave_live_v1/shaft_dark.json": {
+      "bytes": 22654,
+      "sha256": "5237e32b72a4775a1dfaa68a0d6d9979989281d20998d31e0ea5e067eb696d55"
+    },
+    "cave_live_v1/source_snapshot/sim/codesign_sim/controller.py": {
+      "bytes": 4294,
+      "sha256": "0e9e9f6aaccb1ada50797db41c83c1b3d787ed653a6d2f279365114a74d60e8d"
+    },
+    "cave_live_v1/source_snapshot/sim/codesign_sim/tracking_controller.py": {
+      "bytes": 1472,
+      "sha256": "2c85c734cc1dd20ad7f25a350580dce4a4a0d5be12618801119316d3c8a461e1"
+    },
+    "cave_live_v1/source_snapshot/task2drone/cave_live.py": {
+      "bytes": 25908,
+      "sha256": "642185088c2a94bbed076a2d236a3af6bb8d70ffb8cedc58291716dba8b956f3"
+    },
+    "cave_live_v1/source_snapshot/task2drone/cave_live_study.py": {
+      "bytes": 12245,
+      "sha256": "6ce4a732628fd1ac2e945eb53ee75fba130de681549246e6ba1f700923af3b64"
+    },
+    "cave_live_v1/source_snapshot/task2drone/cave_replay.py": {
+      "bytes": 25945,
+      "sha256": "8675ab9c1b0e6d62e7566f350f252ba9d93a86dde4c9eb66036b95e32d7d6a30"
+    },
+    "cave_live_v1/source_snapshot/task2drone/cave_trajectory.py": {
+      "bytes": 10114,
+      "sha256": "fa21a3047617c99a65aaf13d1265d1087b6b84284702731e8dc37d552c3ed113"
+    },
+    "cave_live_v1/summary.json": {
+      "bytes": 99745,
+      "sha256": "66c2c3d70570c9cec3c3ecd33353fc1bd4a75f90f567625e5a07af7b942bd3c9"
+    },
+    "cave_live_v1/trials.jsonl.gz": {
+      "bytes": 435729,
+      "sha256": "f9bc542b159b64296fced490f89bc7c1aaf94ebce0bdbd792c2ec32691a694a1"
+    },
+    "cave_live_v2/branch_bright.json": {
+      "bytes": 34332,
+      "sha256": "dc12451b4527f71f239d38e8927441c99107d725badffbbff36c950e6f2a087c"
+    },
+    "cave_live_v2/branch_dark.json": {
+      "bytes": 28803,
+      "sha256": "4fa8cee263d1b81040c2488af09b41318696a1ec3945513149fbcb5e14c1adc2"
+    },
+    "cave_live_v2/budget_results.png": {
+      "bytes": 106526,
+      "sha256": "2d40a86c50397d3cf71beb4fbed160e928a5e683f349266242fd062836330960"
+    },
+    "cave_live_v2/protocol.json": {
+      "bytes": 1377,
+      "sha256": "846f63f1ec00bde3bdfee03ca967fb8d0222ab2ba50dfc2beb0c0a7a67af3970"
+    },
+    "cave_live_v2/review_comparison.json": {
+      "bytes": 323,
+      "sha256": "4b2fc765fa3ea1942aaeae0fd600a75161073dfed6ed80610a15803dc3b9a668"
+    },
+    "cave_live_v2/shaft_dark.json": {
+      "bytes": 22654,
+      "sha256": "fd8834d1de3106787b41defed17591bc9c4d0b77f892129571b7216c6cd4f15d"
+    },
+    "cave_live_v2/shaft_dark_1250_training.json.gz": {
+      "bytes": 1095918,
+      "sha256": "d3ebefee9825017ae2eeb4c9719cf846e22440f6cfe13f2e1a66894b19f70548"
+    },
+    "cave_live_v2/shaft_dark_1250_training.mp4": {
+      "bytes": 7806968,
+      "sha256": "aa782ca4bcafcd88b1386b7c8a1e0e7d1f80aae13242876a5fb6bca8fcfd1f0e"
+    },
+    "cave_live_v2/shaft_dark_1250_training.png": {
+      "bytes": 89338,
+      "sha256": "2ea1a6c60e51512b3c0f44e18ad78d66c07702a522c17c9e4bca201515440415"
+    },
+    "cave_live_v2/shaft_dark_1250_training_route.png": {
+      "bytes": 106871,
+      "sha256": "e96a9a9f2092730f5bf9e67446d7b01ce4a722f666aeac9f2bdac952fb5ee592"
+    },
+    "cave_live_v2/summary.json": {
+      "bytes": 99717,
+      "sha256": "6492bee731aa2a1f7981c5d18852ffcc89ba8e0c79afff02ccdf5c4f172ca41b"
+    },
+    "cave_live_v2/trials.jsonl.gz": {
+      "bytes": 435914,
+      "sha256": "6ac5c43a630a9d573b7a63325923190e999375ede757442afe7d8414b8a9c714"
+    },
     "cave_path_development_v1/legacy_control.json": {
       "bytes": 547236,
       "sha256": "faa67cea98b45128a0046181add28b6c4180858c0fec409122bfb5d88d4f6dc6"

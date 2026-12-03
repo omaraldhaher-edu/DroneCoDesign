@@ -10,13 +10,21 @@ frame properties and parts of the dynamics remain uncalibrated estimates.
 
 Requires Python 3.11+. From the repository root:
 
-The newest application is the cave sensor/compute suite. After installing
-`.[dev,sim,reports]`, open `results/cave_v3/inspector.html` to inspect its saved
-maps, paths and BOMs. Improved continuous-flight cutaway videos are in
-`results/cave_path_improvement_v3/`; the original executions remain in
-`results/cave_v3/native/`. See [the path repair and paired comparison](docs/cave_path_improvement.md).
-See [cave commands and model boundaries](docs/cave_experiments.md) before
-comparing the fast search times with native flight times.
+The live cave evaluator flies MuJoCo from an unknown map using simulated range,
+bearing and odometry measurements. It chooses continuous viewpoints and
+clearance-checked trajectories during flight. The
+[native cave study](docs/cave_live_experiments.md) compares all catalog designs
+across three conditions and links to the FPV and range-demo evidence.
+Install `.[dev,sim,reports]` for the native study and renderer:
+
+```sh
+python -m task2drone.cave_live_study --output runs/my_native_cave --workers 8
+python -m task2drone.cave_live_report runs/my_native_cave --case shaft_dark --budget 1250 --video
+python -m task2drone.cave_live_search --case shaft_dark --budget 1250 --output runs/my_native_evolution
+```
+
+The historical `results/cave_v3/inspector.html` shows the earlier fast sensing
+model and its separate native replays. See [cave fidelity and data](docs/cave_experiments.md).
 
 ```sh
 python3 -m venv .venv

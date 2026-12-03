@@ -1,0 +1,12 @@
+{
+  "compared_native_training_flights": 1920,
+  "changed_native_training_flights": 0,
+  "compared_fields": [
+    "time_s",
+    "energy_wh",
+    "success",
+    "failure_code",
+    "plans"
+  ],
+  "note": "Same case, catalog index, behavior and paired training seeds. Budget winners can differ after the reviewed tiebreak."
+}

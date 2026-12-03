@@ -312,3 +312,27 @@ heading-induced overshoots; its raw evidence is preserved separately in
 measured results and reproduction. Historical hardware rankings, fast-model
 sensor-policy results and held-out failures remain unchanged. This is better
 native route execution, not a closed-loop native sensing/SLAM implementation.
+
+## 16. Live MuJoCo cave co-design, 2026-12-02
+
+The live cave backend runs the plant, ranging, modeled imager, estimation,
+continuous exploration and trajectory tracking in one MuJoCo evaluation.
+It starts with the entry pose and an unknown map. The onboard planner samples
+real-valued waypoints in the observed corridor, builds bounded C2 legs,
+and returns using observed breadcrumbs. Terrain and marker truth stay on the
+acquisition and scoring side of the adapter. The estimated arrival determines
+when the flight stops. The scorer then checks the actual terminal pose.
+
+The deep shaft and branching caves use seeded geometry. All 324 combinations
+of motor/propeller, battery, frame, sensor stack and compute tier are checked
+per condition. Admitted builds receive the same pair of behavior settings and
+training layout/noise pairs. The frozen winners fly reserved geometry and noise
+draws. See [the native experiment](docs/cave_live_experiments.md) for the new
+figures, FPV and range view, and archive commands. This new fidelity still
+models recognition and odometry. It remains separate from the earlier
+fast surrogate and the saved-route native replays.
+
+[The cooperative experiment protocol](docs/multi_drone_experiment_protocol.md)
+defines the next coupled-plant verification, shared-load baseline and
+scout/communication comparisons. The fleet contract retains the same
+separation between hardware search and the simulator.

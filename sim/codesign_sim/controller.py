@@ -49,7 +49,7 @@ class QuadController:
         self.unmix = np.linalg.inv(mix)
 
     # ---- outer loop -------------------------------------------------------
-    def position_controller(self, pos, vel, R, ref):
+    def position_controller(self, pos, vel, R, ref, *, heading_rad=None):
         p_r, v_r, a_r = ref
         a_cmd = a_r + self.kp * (p_r - pos) + self.kd * (v_r - vel) + np.array([0, 0, G])
         # keep the command within a cone of 60 deg from vertical, and bounded
@@ -61,7 +61,8 @@ class QuadController:
             # Preserve the historical racing policy for existing experiments.
             yaw = math.atan2(v_r[1], v_r[0]) if np.linalg.norm(v_r[:2]) > 0.5 else self._last_yaw
         else:
-            target=math.atan2(v_r[1],v_r[0]) if np.linalg.norm(v_r[:2])>.05 else self._last_yaw
+            target = (heading_rad if heading_rad is not None else
+                      math.atan2(v_r[1], v_r[0]) if np.linalg.norm(v_r[:2]) > .05 else self._last_yaw)
             difference=math.atan2(math.sin(target-self._last_yaw),math.cos(target-self._last_yaw))
             step=self.yaw_rate_limit*self._heading_dt
             yaw=self._last_yaw+float(np.clip(difference,-step,step))
