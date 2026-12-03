@@ -282,3 +282,32 @@ The references are the fixed baseline flown by the same policy, so the baseline 
 - **Optimum at the bounds.** Several optima sit at the design-box limits (motor 11 or 22 N, battery 15 Wh). This is noted as a caveat rather than widening the box, because the limits come from the catalog's part range.
 - **Figures.** Fixed the trade-off colour bar (it showed negative Wh) and added `--figures-only` to redraw from `results.json`.
 - **Generalization result.** `cond_dr_s1`'s figures were regenerated. The generalization JSON in `codesign/` now holds all three policies; the earlier catalog-only file is in `rl/runs/` and not tracked.
+
+### Longer and larger policies (`cont_long`, `cont_big`): new main policy
+
+- **Training** (Colab L4, 2048-design continuous cell, 3e9 steps each):
+  - `cont_long`: 256×256, warm-started from `cond_dr_s1`, seed 2, 38 min at 1.39 M steps/s;
+  - `cont_big`: 512×512, from scratch, lr 3e-4, seed 3, 78 min at 0.66 M steps/s.
+  - In-training evaluation: 60/64 and 62/64 designs lap; mean lap 2.88 s and 2.66 s.
+- **Generalization on the 64 unseen designs** (`codesign/generalization.png`, now with five policies):
+
+  | Policy | Reliable designs | Mean held-out success | Median lap |
+  |---|---:|---:|---:|
+  | `cont_s1` (1e9) | 55/64 | 0.968 | 2.897 s |
+  | `cont_long` (3e9) | 63/64 | 0.995 | 2.877 s |
+  | `cont_big` (512×512, 3e9) | 63/64 | 0.994 | 2.625 s |
+
+- **Paired by design:**
+  - `cont_big` is faster than `cont_long` on all 64 designs (median −8.4%) and faster than `cont_s1` on all 64 (−9.2%);
+  - `cont_long` is about 1% faster than `cont_s1`.
+  - So longer training bought reliability, and network capacity bought speed.
+- **Co-design** (16 more optimizations, plus held-out and MuJoCo checks):
+  - **`cont_big`, 10 laps:** speed −9.8% lap time, efficiency −53% energy, budget −19% cost;
+  - **`cont_big`, 20 laps:** the speed optimum is 10.2% faster than the best catalog design, with a 54 Wh battery; efficient designs use 19–22 Wh;
+  - **`cont_long`:** speed −9.7%, efficiency −56%, budget −19%; 20 laps −6.8%.
+- **Combined gain.** The baseline drone under `cont_s1` laps in 2.829 s. The `cont_big` speed optimum laps in 2.232 s, 21% faster: better training plus co-design together.
+- **Optimizer quality.** Over all 32 runs with continuous policies, CMA-ES beats the best catalog design 32/32 times and random search 31/32. Every MuJoCo flight was 4/4, within 0.04 s of the JAX held-out median.
+- **Decision.** `cont_big` becomes the main policy in CODESIGN.md, which was restructured with a cross-policy table.
+  - **Robust across all four continuous policies:** the speed optimum maxes out motor thrust; the efficiency optimum is the largest prop on the smallest motor; the budget optimum is the smallest frame, about $171.
+  - **Policy-dependent:** the speed optimum's arm and prop.
+- **New caveat.** A few optima pass 95% reliability on the optimizer's 33 scenarios but reach only 37–38/41 held-out. Fix for the report: more scenarios in the optimizer, or re-screening the top candidates.

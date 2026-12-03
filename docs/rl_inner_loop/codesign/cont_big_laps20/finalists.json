@@ -1,0 +1,247 @@
+[
+ {
+  "label": "fixed baseline (catalog rank 7)",
+  "setting": null,
+  "x": [
+   0.105,
+   0.127,
+   15.3736,
+   28.86
+  ],
+  "cost_usd": 211.70918538905676,
+  "mass_kg": 0.9420569575782367,
+  "tw": 6.6563742439259235,
+  "clearance_m": 0.16849999999999998,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.473576307296753,
+   "lap_energy_wh": 1.731482744216919,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 15.001015798021719,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.4716801476282777,
+   "lap_energy_wh": 1.7107274544013724,
+   "failures": []
+  }
+ },
+ {
+  "label": "best catalog design [speed] (rank 4)",
+  "setting": "speed",
+  "x": [
+   0.105,
+   0.127,
+   15.3736,
+   48.84
+  ],
+  "cost_usd": 221.26271614076518,
+  "mass_kg": 1.0754578687399678,
+  "tw": 5.8307106684540555,
+  "clearance_m": 0.16849999999999998,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.665304183959961,
+   "lap_energy_wh": 1.8950169086456299,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 23.195571395410603,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.648798893241661,
+   "lap_energy_wh": 1.877507317282162,
+   "failures": []
+  }
+ },
+ {
+  "label": "CMA-ES optimum [speed]",
+  "setting": "speed",
+  "x": [
+   0.09903295343502803,
+   0.13629135874954498,
+   20.479051591092777,
+   54.17587720817942
+  ],
+  "cost_usd": 250.62054405864745,
+  "mass_kg": 1.1737172480156695,
+  "tw": 7.116814878252501,
+  "clearance_m": 0.16717863280980053,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.3923757076263428,
+   "lap_energy_wh": 2.3813860416412354,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 20.47475236470169,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.3849352132878603,
+   "lap_energy_wh": 2.3513694444674065,
+   "failures": []
+  }
+ },
+ {
+  "label": "best catalog design [balanced] (rank 6) = best catalog design [budget] (rank 6) = best catalog design [efficiency] (rank 6)",
+  "setting": "balanced",
+  "x": [
+   0.105,
+   0.1397,
+   15.0692,
+   48.84
+  ],
+  "cost_usd": 219.3933840449193,
+  "mass_kg": 1.0709442108567329,
+  "tw": 5.739349408057129,
+  "clearance_m": 0.17485,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.68416690826416,
+   "lap_energy_wh": 1.6798852682113647,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 26.16607266685633,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.678821372492656,
+   "lap_energy_wh": 1.6709074376490223,
+   "failures": []
+  }
+ },
+ {
+  "label": "CMA-ES optimum [balanced]",
+  "setting": "balanced",
+  "x": [
+   0.11320240831602883,
+   0.1599557977034205,
+   11.03266742768369,
+   21.85512381286765
+  ],
+  "cost_usd": 187.95139120982242,
+  "mass_kg": 0.8488869672148918,
+  "tw": 5.301148578267486,
+  "clearance_m": 0.1931803071677391,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.7794158458709717,
+   "lap_energy_wh": 0.9479874968528748,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 20.748808920877106,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.7711177350647165,
+   "lap_energy_wh": 0.9465101850640256,
+   "failures": []
+  }
+ },
+ {
+  "label": "CMA-ES optimum [budget]",
+  "setting": "budget",
+  "x": [
+   0.09501824418995199,
+   0.13339253878551813,
+   11.000217752819129,
+   26.304863853763546
+  ],
+  "cost_usd": 176.0251793507322,
+  "mass_kg": 0.8382835017817445,
+  "tw": 5.352413766939568,
+  "clearance_m": 0.16171451358271105,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.772836923599243,
+   "lap_energy_wh": 1.1444132328033447,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 20.686913424091262,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.7595298209731953,
+   "lap_energy_wh": 1.1340714999055002,
+   "failures": []
+  }
+ },
+ {
+  "label": "CMA-ES optimum [efficiency]",
+  "setting": "efficiency",
+  "x": [
+   0.12928065612354656,
+   0.17997609500979705,
+   11.001182776406324,
+   19.065468418463553
+  ],
+  "cost_usd": 198.67424950756572,
+  "mass_kg": 0.8650133759676171,
+  "tw": 5.187473281086017,
+  "clearance_m": 0.21926870362844508,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.851358413696289,
+   "lap_energy_wh": 0.8318437337875366,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 20.627578089083503,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.848885185647449,
+   "lap_energy_wh": 0.8251639818694018,
+   "failures": []
+  }
+ }
+]
