@@ -311,3 +311,12 @@ The references are the fixed baseline flown by the same policy, so the baseline 
   - **Robust across all four continuous policies:** the speed optimum maxes out motor thrust; the efficiency optimum is the largest prop on the smallest motor; the budget optimum is the smallest frame, about $171.
   - **Policy-dependent:** the speed optimum's arm and prop.
 - **New caveat.** A few optima pass 95% reliability on the optimizer's 33 scenarios but reach only 37–38/41 held-out. Fix for the report: more scenarios in the optimizer, or re-screening the top candidates.
+
+### Design renders for the presentation
+
+- **`rl/render_designs.py`** renders the fixed baseline and each CMA-ES optimum from a result folder, with the same camera and scale. Output: `codesign/renders/` (`cont_big_laps10` finalists).
+- **What's true to scale:** arm length and prop diameter come from the simulator's own MJCF builder.
+- **What's illustrative only:** motor radius scales with √(max thrust), and a battery box scales its volume with Wh (baseline = 1300 mAh 6S). Neither changes the dynamics.
+- **Presentation deck.** Restructured around the problem (a co-design environment scoped to one racing track) and the move from a tuned controller to an RL pilot. Changes:
+  - dropped the budget goal and the training details;
+  - added a slide with the design renders.
