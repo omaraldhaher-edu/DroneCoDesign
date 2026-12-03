@@ -1,0 +1,25 @@
+course,cap,grid,cost_usd,lap_time_s,reference_lap_time_s,propulsion_pair_id,battery_id,frame_id
+Open,210,original,208.95,6.085924361403723,6,emax_2207_1900_dal5046,tattu_1300_6s,estimated_5in
+Open,210,expanded,208.95,4.3993483543046406,4.25,emax_2207_1900_dal5046,tattu_1300_6s,estimated_5in
+Open,240,original,218.95,4.225109072486298,4,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Open,240,expanded,221.95,3.9835602324954964,3.75,emax_2207_1700_hq5543,tattu_1050_6s,estimated_6in
+Open,300,original,241.95,4.186006465637948,4,emax_2207_1700_hq5543,tattu_1050_6s,estimated_7in
+Open,300,expanded,221.95,3.9835602324954964,3.75,emax_2207_1700_hq5543,tattu_1050_6s,estimated_6in
+Technical,210,original,208.95,6.063948416670115,6,emax_2207_1700_hq5543,tattu_1300_6s,estimated_5in
+Technical,210,expanded,208.95,4.373322846147339,4.25,emax_2207_1700_hq5543,tattu_1300_6s,estimated_5in
+Technical,240,original,218.95,6.060162095176768,6,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Technical,240,expanded,218.95,4.36840986526895,4.25,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Technical,300,original,218.95,6.060162095176768,6,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Technical,300,expanded,218.95,4.36840986526895,4.25,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Restricted,210,original,208.95,10.022316527993627,10,emax_2207_1700_hq5543,tattu_1300_6s,estimated_5in
+Restricted,210,expanded,208.95,10.022316527993627,10,emax_2207_1700_hq5543,tattu_1300_6s,estimated_5in
+Restricted,240,original,218.95,10.020491022109532,10,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Restricted,240,expanded,218.95,10.020491022109532,10,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Restricted,300,original,218.95,10.020491022109532,10,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Restricted,300,expanded,218.95,10.020491022109532,10,emax_2207_1900_dal5046,tattu_2200_6s,estimated_5in
+Restricted + 300 g,210,original,208.95,10.019281036230389,10,emax_2207_1900_dal5046,tattu_1300_6s,estimated_5in
+Restricted + 300 g,210,expanded,208.95,10.019281036230389,10,emax_2207_1900_dal5046,tattu_1300_6s,estimated_5in
+Restricted + 300 g,240,original,218.95,10.018505357892515,10,emax_2207_1700_hq5543,tattu_2200_6s,estimated_5in
+Restricted + 300 g,240,expanded,218.95,10.018505357892515,10,emax_2207_1700_hq5543,tattu_2200_6s,estimated_5in
+Restricted + 300 g,300,original,218.95,10.018505357892515,10,emax_2207_1700_hq5543,tattu_2200_6s,estimated_5in
+Restricted + 300 g,300,expanded,218.95,10.018505357892515,10,emax_2207_1700_hq5543,tattu_2200_6s,estimated_5in

@@ -10,11 +10,13 @@ The team checked 27 builds in each of 25 conditions. The fixed drone and each el
 
 ## 2. How much speed does a bigger budget buy?
 
-**Result:** On the open course, the best lap was **6.086 s at a $210 cap**, **4.225 s at $240**, and **4.186 s at $300**. On the other three course conditions, raising the cap from $240 to $300 saved **zero additional time**.
+**Result:** On the open course, raising the spending cap from $210 to $240 allowed a $221.95 build to beat the $208.95 build by **0.416 s (9.5%)**. Raising the cap again to $300 bought **no faster lap on any of the four courses**. On the technical and restricted courses, the gain from $210 to $240 was under 0.005 s.
 
-The team tested three caps on each of four courses or load conditions, initially trying five target paces per eligible build. On the open course, trying finer paces for the battery finalists cut the apparent advantage of the $218.95 build over the $208.95 build from **31% to 4%**. The spending cap and the winning build’s actual price are different quantities. [Actual-cost and finer-pace graph](../results/cost_lap_figures/open_course_cost.png) · [Study details](bench_experiments.md)
+![Original and expanded pace results, with spending cap, winning build cost and measured lap times on each course](../results/bench_pace_grid_v1/budget_comparison.png)
 
-![Best measured lap under each spending cap, with a separate panel for each course condition](../results/cost_lap_figures/budget_by_course.png)
+Each eligible build tried the same 16 targets: 3.5 through 6.5 s in 0.25 s steps, plus 8, 10 and 12 s. The study ran 1,024 distinct simulated flights and reused each outcome across all caps that could afford it. All 12 original five-pace winning times reproduced within 0.000001 s. Both restricted-course winners used a 10 s target; intermediate targets near 10 s remain untested.
+
+The earlier **4%** gain was a comparison between two specific battery variants. The **9.5%** gain compares the fastest designs found across the whole eligible catalog at each cap. [Winning parts and lap times](../results/bench_pace_grid_v1/winners.csv) · [Earlier battery comparison](../results/cost_lap_figures/open_course_cost.png) · [Original study](bench_experiments.md)
 
 ## 3. Do the selected parts change sensibly with the task?
 
