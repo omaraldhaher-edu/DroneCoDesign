@@ -1,0 +1,107 @@
+[
+ {
+  "label": "fixed baseline (catalog rank 7)",
+  "setting": null,
+  "x": [
+   0.105,
+   0.127,
+   15.3736,
+   28.86
+  ],
+  "cost_usd": 211.70918538905676,
+  "mass_kg": 0.9420569575782367,
+  "tw": 6.6563742439259235,
+  "clearance_m": 0.16849999999999998,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.473576307296753,
+   "lap_energy_wh": 1.731482744216919,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 15.001015798021719,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.4716801476282755,
+   "lap_energy_wh": 1.710727454401371,
+   "failures": []
+  }
+ },
+ {
+  "label": "best catalog design [speed] (rank 10)",
+  "setting": "speed",
+  "x": [
+   0.105,
+   0.1397,
+   15.0692,
+   23.31
+  ],
+  "cost_usd": 207.18609475106965,
+  "mass_kg": 0.9004874910389653,
+  "tw": 6.825772799521133,
+  "clearance_m": 0.17485,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.422626495361328,
+   "lap_energy_wh": 1.507616400718689,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 13.915343445454159,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.396632052838566,
+   "lap_energy_wh": 1.4865123644056262,
+   "failures": []
+  }
+ },
+ {
+  "label": "CMA-ES optimum [speed]",
+  "setting": "speed",
+  "x": [
+   0.09545170944415311,
+   0.1345513477005046,
+   15.3736,
+   20.36637920407651
+  ],
+  "cost_usd": 200.37303270850848,
+  "mass_kg": 0.8644321072467751,
+  "tw": 7.254107773376421,
+  "clearance_m": 0.1627273832944054,
+  "holdout": {
+   "success_rate": 1.0,
+   "nominal_success": true,
+   "lap_s": 2.346467971801758,
+   "lap_energy_wh": 1.5718830823898315,
+   "fail_codes": [
+    41,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "laps_per_battery": 11.661008053983897,
+  "mujoco": {
+   "laps": "4/4",
+   "lap_s": 2.323401736952138,
+   "lap_energy_wh": 1.5528109597686108,
+   "failures": []
+  }
+ }
+]

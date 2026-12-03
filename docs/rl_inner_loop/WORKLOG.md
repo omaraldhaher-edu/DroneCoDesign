@@ -320,3 +320,34 @@ The references are the fixed baseline flown by the same policy, so the baseline 
 - **Presentation deck.** Restructured around the problem (a co-design environment scoped to one racing track) and the move from a tuned controller to an RL pilot. Changes:
   - dropped the budget goal and the training details;
   - added a slide with the design renders.
+
+### Is the speed optimum just "lighter and more thrust"? (Dec 3)
+
+- **Question.** A reviewer could argue the speed optimization reduces to "lower mass, higher thrust = faster".
+- **Test.** Two new optimizer options, applied to the speed goal (10 laps, `cont_big`):
+  - `--fix motor_thrust_n=15.3736` holds the baseline motor;
+  - `--fix-tw baseline` solves motor thrust so every design has the baseline thrust-to-weight (6.66).
+- **Fixed motor:** the optimum laps in 2.346 s held-out, 5.2% faster than the baseline (2.474 s). It gets there by shedding mass: shortest arm (0.095 m) and a 20 Wh battery, which raises thrust-to-weight to 7.25. So still mostly mass.
+- **Fixed thrust-to-weight:** the optimum laps in 2.438 s, only 1.5% faster, and CMA-ES barely beats random search (J 0.985 vs 0.987). The best catalog design (thrust-to-weight 6.83) is faster still.
+- **Across all 2,962 reliable designs flown** in the `cont_big` searches, a smooth function of thrust-to-weight explains R² = 0.993 of lap time (residual sd 16 ms vs 200 ms total). Adding arm, prop and battery raises it only to 0.997.
+- **Conclusion.** In the 4-D space, the criticism is correct for the speed goal: speed is a thrust-to-weight problem, and the geometry variables barely move lap time.
+  - Geometry does matter for the **energy** goal: the efficiency optimum is the largest prop on the smallest motor, from momentum theory.
+  - It also matters for the **20-lap** battery coupling.
+- **Next.** The arm angle is added to give speed a geometric trade-off. It changes the roll/pitch inertia split and, with the attitude-aware gate check, how the frame fits through gates.
+
+### Arm-angle design space (overnight Colab run)
+
+- **Design vector:** x = (arm, angle 30–60°, prop, motor thrust, battery).
+  - The motors sit at ±angle from the body x axis: 45° is the symmetric X, smaller is long and narrow, larger is wide.
+  - Roll inertia comes from the lateral motor offset, pitch inertia from the longitudinal one.
+  - Rotor overlap uses the closer pair of neighbouring motors.
+  - The static gate-fit constraint uses the nose-first half-width.
+- **Gate rule (`Config.oriented_gates`).** Aperture and frame-ring checks use the airframe footprint rotated by the current attitude: four prop discs (projected radius) plus the core box.
+  - A narrow frame can pass a gate nose-first that it would hit sideways.
+  - Unit test at the 0.50 m gate, 8 cm off centre:
+    - the 30° frame passes nose-first and collides sideways;
+    - the 60° frame does the reverse;
+    - the 45° frame passes both ways.
+- **MuJoCo validation.** `mujoco_verify` wraps the teammates' evaluator at runtime: motors at the angle, and the same oriented aperture rule. Contacts stay MuJoCo's own. The teammates' code is unchanged.
+- **Policy.** The observation gains pitch inertia, angle, half-width and half-length, so the policy is trained from scratch. Notebook cells `angle_big` (512×512, 5e9 steps, seed 4) and optional `angle_big_s1`.
+- **Data.** `rl/data/cell_angle.json`: 2048 feasible designs over the full angle range, thinning near 30° and 60° where props would overlap. The 4-D code path is unchanged (baseline still 2.512 s; design-model fit errors identical).
