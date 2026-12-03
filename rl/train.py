@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--hard-gate-start-frac", type=float, default=0.4)
     ap.add_argument("--stall-s", type=float, default=3.0)
     ap.add_argument("--axis-w", type=float, default=1.0)
+    ap.add_argument("--oriented-gates", action="store_true",
+                    help="gate fit from the attitude-rotated frame footprint (use with the arm-angle cell)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--chunk", type=int, default=10, help="updates per jitted call")
     ap.add_argument("--eval-every", type=int, default=5, help="chunks between evaluations")
@@ -91,7 +93,7 @@ def main():
                        random_start_frac=a.random_start_frac, gate_bonus=a.gate_bonus,
                        crash_penalty=a.crash_penalty, time_penalty=a.time_penalty,
                        wide_gate_frac=a.wide_gate_frac, hard_gate_start_frac=a.hard_gate_start_frac,
-                       stall_s=a.stall_s, axis_w=a.axis_w)
+                       stall_s=a.stall_s, axis_w=a.axis_w, oriented_gates=a.oriented_gates)
     cfg = ppo.PPOConfig(num_envs=a.num_envs, num_steps=a.num_steps, total_steps=int(a.total_steps), lr=a.lr,
                         ent_coef=a.ent_coef, gamma=a.gamma, epochs=a.epochs, minibatches=a.minibatches,
                         hidden=tuple(int(x) for x in a.hidden.split(",")))
@@ -104,7 +106,7 @@ def main():
     print(json.dumps(meta), flush=True)
 
     v_reset, v_step, v_obs = E.make_batched(cell, env_cfg, jnp.asarray(designs))
-    tx, init, update_chunk = ppo.make_trainer(cfg, v_reset, v_step, v_obs, E.OBS_DIM)
+    tx, init, update_chunk = ppo.make_trainer(cfg, v_reset, v_step, v_obs, E.obs_dim(cell))
     runner = jax.jit(init)(jax.random.PRNGKey(a.seed))
     if a.init:
         with open(a.init, "rb") as f:

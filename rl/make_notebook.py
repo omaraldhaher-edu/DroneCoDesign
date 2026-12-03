@@ -140,6 +140,22 @@ command with `--init {RUNS}/<run>/ckpt_latest.pkl --out {RUNS}/<run>_b`.
     code("""
 !python -m rl.train --cell rl/data/cell_continuous.json --designs all --hidden 512,512 --total-steps 3e9 --eval-designs 64 --out {RUNS}/cont_big --seed 3
 """),
+    md("""
+### Arm-angle design space (overnight run)
+
+Adds the arm angle (stretched X: 30-60 deg) as a fifth design variable, and checks gate fit with the
+frame's footprint rotated by the drone's attitude (`--oriented-gates`), so a narrow frame can slip through
+a gate it would not fit sideways. The observation gains four design features (pitch inertia, angle,
+half-width, half-length), so this policy is trained from scratch: 512x512, 5e9 steps
+(about 2.2 h on an L4, longer on a T4). The second cell is an optional second seed.
+"""),
+    code("""
+!python -m rl.train --cell rl/data/cell_angle.json --designs all --oriented-gates --hidden 512,512 --total-steps 5e9 --eval-designs 64 --out {RUNS}/angle_big --seed 4
+"""),
+    code("""
+# Optional second seed
+!python -m rl.train --cell rl/data/cell_angle.json --designs all --oriented-gates --hidden 512,512 --total-steps 5e9 --eval-designs 64 --out {RUNS}/angle_big_s1 --seed 5
+"""),
     md("## Learning curves"),
     code("""
 import json, glob, matplotlib.pyplot as plt

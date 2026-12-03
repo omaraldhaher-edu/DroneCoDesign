@@ -30,6 +30,8 @@ from rl import env as E
 from rl.evaluate import load_ckpt, scenario_pert
 
 INK, MUTED, GRID = "#1f1f1e", "#6b6a64", "#e4e3de"
+LABELS = {"arm_m": ("arm", 3), "arm_angle_deg": ("angle °", 1), "prop_m": ("prop", 3),
+          "motor_thrust_n": ("motor N", 1), "battery_wh": ("battery Wh", 1)}
 COLORS = {"speed": "#2a78d6", "balanced": "#1baf7a", "budget": "#eda100", "efficiency": "#e87ba4"}
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
@@ -67,7 +69,8 @@ def main():
     out = Path(a.result_dir)
     res = json.loads((out / "results.json").read_text())
     run = Path(res["run"])
-    cat_x, raw = DS.catalog_x()
+    cat_x, raw = DS.catalog_x(res.get("space", "4d"))
+    names = res.get("design_names", DS.NAMES)
     if a.figures_only:
         figures(res, out, cat_x)
         return
@@ -106,19 +109,21 @@ def main():
     # ---------------------------------------------------------------- markdown
     t7 = raw["designs"][6]["tuned"]
     md = [f"# Co-design results: `{run.name}`, race of {race_laps:g} laps", "",
-          "Design vector: arm [m], prop diameter [m], motor max thrust per unit [N], battery [Wh] (6S).",
+          "Design vector: " + ", ".join(names) + "." + (f" Fixed: {res['fixed']}." if res.get("fixed") else "")
+          + (f" Motor thrust solved for thrust-to-weight {res['fix_tw']:.3f}." if res.get("fix_tw") else ""),
           f"Objective weights are relative to the fixed baseline flown by the same policy "
           f"(lap {ref['lap_s']:.3f} s, {ref['lap_energy_wh']:.3f} Wh/lap, ${ref['cost_usd']:.2f}).",
           f"Reference: the teammates' tuned controller on the baseline: lap {t7['nominal_lap_time_s']:.3f} s, "
           f"{t7['nominal_lap_energy_wh']:.3f} Wh/lap, $208.95.", "",
           "Held-out = the teammates' 40 held-out scenarios + nominal (41 flights), never used by the optimizer.", "",
-          "| design | arm | prop | motor N | battery Wh | cost $ | T/W | held-out laps | lap s | Wh/lap | laps/battery |"
+          "| design | " + " | ".join(LABELS[n][0] for n in names) + " | cost $ | T/W | held-out laps | lap s | Wh/lap | laps/battery |"
           + (" MuJoCo laps | MuJoCo lap s |" if a.mujoco else ""),
-          "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|" + ("---:|---:|" if a.mujoco else "")]
+          "|---|" + "---:|" * (len(names) + 6) + ("---:|---:|" if a.mujoco else "")]
     for r in rows:
         h, x = r["holdout"], r["x"]
         f = lambda v, p=3: "—" if v is None else f"{v:.{p}f}"
-        line = (f"| {r['label']} | {x[0]:.3f} | {x[1]:.3f} | {x[2]:.1f} | {x[3]:.1f} | {r['cost_usd']:.0f} | {r['tw']:.2f} | "
+        xs = " | ".join(f"{x[i]:.{LABELS[n][1]}f}" for i, n in enumerate(names))
+        line = (f"| {r['label']} | {xs} | {r['cost_usd']:.0f} | {r['tw']:.2f} | "
                 f"{round(h['success_rate'] * 41)}/41 | {f(h['lap_s'])} | {f(h['lap_energy_wh'])} | {f(r['laps_per_battery'], 1)} |")
         if a.mujoco:
             m = r["mujoco"]
@@ -161,9 +166,10 @@ def figures(res, out, cat_x):
     L = np.array([p["lap_s"] for p in pts]); Cc = np.array([p["cost_usd"] for p in pts]); W = np.array([p["lap_energy_wh"] for p in pts])
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
     for a_, X, xl in ((ax[0], Cc, "parts cost [$]"), (ax[1], W, "energy per lap [Wh]")):
-        bw = np.array([p["x"][3] for p in pts])
+        ib = list(res.get("design_names", DS.NAMES)).index("battery_wh")
+        bw = np.array([p["x"][ib] for p in pts])
         grey = matplotlib.colors.LinearSegmentedColormap.from_list("g", ["#c9c8c2", "#1f1f1e"])
-        sc = a_.scatter(X, L, c=bw, cmap=grey, vmin=float(res["lo"][3]), vmax=float(res["hi"][3]), s=12, alpha=0.8,
+        sc = a_.scatter(X, L, c=bw, cmap=grey, vmin=float(res["lo"][ib]), vmax=float(res["hi"][ib]), s=12, alpha=0.8,
                         edgecolors="none")
         cat_ok = [r for r in res["catalog"] if r.get("lap_s") is not None]
         Xc = [r["cost_usd"] if a_ is ax[0] else r["lap_energy_wh"] for r in cat_ok]
@@ -183,11 +189,13 @@ def figures(res, out, cat_x):
     # optimal design vectors, normalized to the search box
     fig, a_ = plt.subplots(figsize=(6, 3))
     lo, hi = np.array(res["lo"]), np.array(res["hi"])
-    labels = ["arm", "prop", "motor thrust", "battery"]
-    a_.plot(range(4), (cat_x[6] - lo) / (hi - lo), "o--", color="#c0392b", label="fixed baseline")
+    names = list(res.get("design_names", DS.NAMES))
+    labels = [LABELS[k][0] for k in names]
+    n = len(names)
+    a_.plot(range(n), (cat_x[6] - lo) / (hi - lo), "o--", color="#c0392b", label="fixed baseline")
     for name, s in res["settings"].items():
-        a_.plot(range(4), (np.array(s["cmaes_best"]["x"]) - lo) / (hi - lo), "o-", color=COLORS[name], label=name, lw=2)
-    a_.set_xticks(range(4), [f"{l}\n[{lo[i]:g}–{hi[i]:g}]" for i, l in enumerate(labels)])
+        a_.plot(range(n), (np.array(s["cmaes_best"]["x"]) - lo) / (hi - lo), "o-", color=COLORS[name], label=name, lw=2)
+    a_.set_xticks(range(n),[f"{l}\n[{lo[i]:g}–{hi[i]:g}]" for i, l in enumerate(labels)])
     a_.set_ylabel("position in search range"); a_.set_ylim(-0.05, 1.05); a_.grid(axis="y", color=GRID)
     a_.legend(frameon=False, fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.25))
     plt.tight_layout(); plt.savefig(out / "designs.png", dpi=150); plt.close()

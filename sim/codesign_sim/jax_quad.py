@@ -99,15 +99,25 @@ def params_from_design(d: dict, drag_lin=0.0, drag_quad=0.0) -> QuadParams:
     )
 
 
+def motor_dirs(arm_angle):
+    """Unit motor directions (FR, BL, FL, BR) for arms at +-arm_angle [rad] from the body x axis.
+    arm_angle = pi/4 is the symmetric X (MOTOR_DIRS); smaller = long and narrow, larger = wide and short."""
+    c, s = jnp.cos(arm_angle), jnp.sin(arm_angle)
+    return jnp.stack([jnp.stack([c, -s]), jnp.stack([-c, s]), jnp.stack([c, s]), jnp.stack([-c, -s])])
+
+
 def params_from_physical(mass, inertia_diag, arm_length, fmax, km, tau_m,
-                         drag_body=(0.0, 0.0, 0.0), wind=(0.0, 0.0, 0.0), thrust_eff=1.0) -> QuadParams:
+                         drag_body=(0.0, 0.0, 0.0), wind=(0.0, 0.0, 0.0), thrust_eff=1.0,
+                         arm_angle=None) -> QuadParams:
     """Params from aggregate mass and diagonal inertia, as the teammates' catalog vehicles define them.
 
     Every argument may be a traced jnp value (for vmap over designs or randomization).
+    arm_angle: None = symmetric X; else the stretched-X arm angle [rad] (see motor_dirs).
     """
     inertia_diag = jnp.asarray(inertia_diag)
     J = jnp.diag(inertia_diag)
-    motor_xy = MOTOR_DIRS * arm_length
+    dirs = MOTOR_DIRS if arm_angle is None else motor_dirs(arm_angle)
+    motor_xy = dirs * arm_length
     km = jnp.asarray(km)
     return QuadParams(
         mass=jnp.asarray(mass), J=J, J_inv=jnp.diag(1.0 / inertia_diag),

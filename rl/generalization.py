@@ -32,11 +32,14 @@ def main():
     ap.add_argument("--n", type=int, default=64)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--gate-margin", type=float, default=0.03, help="only designs with >= this margin per side [m]")
-    ap.add_argument("--out", default=str(ROOT / "docs" / "rl_inner_loop" / "codesign" / "generalization.json"))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--space", default="4d", choices=list(DS.SPACES))
     a = ap.parse_args()
+    a.out = a.out or str(ROOT / "docs" / "rl_inner_loop" / "codesign" /
+                         ("generalization.json" if a.space == "4d" else f"generalization_{a.space}.json"))
     _, raw = DS.catalog_x()
     mission = raw["designs"][0]["mission"]
-    vs = DS.sample_feasible(a.n, mission, seed=a.seed, gate_margin=a.gate_margin)
+    vs = DS.sample_feasible(a.n, mission, seed=a.seed, gate_margin=a.gate_margin, space_name=a.space)
     base, _ = E.load_cell()
     scen = np.array([E.NO_PERT.tolist()] + [scenario_pert(s) for s in raw["holdout_scenarios"]], np.float32)
     out = {"n_designs": len(vs), "seed": a.seed, "gate_margin_m": a.gate_margin,

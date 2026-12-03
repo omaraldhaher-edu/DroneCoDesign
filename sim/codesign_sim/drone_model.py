@@ -27,6 +27,7 @@ class DroneDesign:
     torque_coeff: float = 0.016       # m, yaw torque / thrust ratio
     motor_time_const: float = 0.03    # s, first-order thrust lag
     core_size: tuple = (0.07, 0.035, 0.025)  # half extents of the core box, m
+    arm_angle: float = math.pi / 4    # rad, arms at +-arm_angle from the body x axis (pi/4 = symmetric X)
 
     @property
     def total_mass(self) -> float:
@@ -38,8 +39,8 @@ class DroneDesign:
 
     def motor_positions(self) -> np.ndarray:
         """Motor xy positions, ordered FR, BL, FL, BR (Betaflight-like X)."""
-        a = self.arm_length / math.sqrt(2)
-        return np.array([[a, -a], [-a, a], [a, a], [-a, -a]])
+        cx, cy = self.arm_length * math.cos(self.arm_angle), self.arm_length * math.sin(self.arm_angle)
+        return np.array([[cx, -cy], [-cx, cy], [cx, cy], [-cx, -cy]])
 
     @property
     def spin_dirs(self) -> np.ndarray:
@@ -49,7 +50,7 @@ class DroneDesign:
     def check(self) -> list[str]:
         """Minimal feasibility checks; grows into the constraint checker later."""
         issues = []
-        gap = self.arm_length * math.sqrt(2) - 2 * self.prop_radius  # adjacent motors
+        gap = 2 * self.arm_length * min(math.sin(self.arm_angle), math.cos(self.arm_angle)) - 2 * self.prop_radius  # adjacent motors
         if gap < 0.005:
             issues.append(f"props overlap (adjacent clearance {gap*1000:.1f} mm)")
         if self.thrust_to_weight < 2.0:

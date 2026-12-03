@@ -54,13 +54,16 @@ def design_arrays(vs):
     mass = np.array([v["mass_kg"] for v in vs]); inertia = np.array([v["inertia_diag"] for v in vs])
     fmax = np.array([v["max_thrust_per_motor_n"] for v in vs]); arm = np.array([v["arm_length_m"] for v in vs])
     drag = np.array([v["fluid"]["drag_quad"] for v in vs]); clr = np.array([v["clearance_m"] for v in vs])
-    tw = 4 * fmax / (mass * 9.81)
-    feats = np.stack([mass / 1.0, tw / 6.0, inertia[:, 0] * 300, inertia[:, 2] * 200,
-                      arm / 0.12, clr / 0.2, drag[:, 0] * 100, drag[:, 2] * 60], 1)
+    angled = "arm_angle_deg" in vs[0]
+    angle_deg = np.array([v.get("arm_angle_deg", 45.0) for v in vs])
+    feats = E.design_features(mass, inertia, fmax, arm, clr, drag, *(
+        (angle_deg, np.array([v["half_width_m"] for v in vs]), np.array([v["half_length_m"] for v in vs]))
+        if angled else ()))
     f32 = lambda a: jnp.asarray(a, jnp.float32)
     cell_part = dict(mass=f32(mass), inertia=f32(inertia), arm=f32(arm), fmax=f32(fmax),
                      km=f32([v["torque_coeff_m"] for v in vs]), tau=f32([v["motor_time_const_s"] for v in vs]),
-                     drag=f32(drag), clearance=f32(clr), features=f32(feats))
+                     drag=f32(drag), clearance=f32(clr), features=f32(feats),
+                     angle=f32(np.radians(angle_deg)), prop_r=f32([v["prop_radius_m"] for v in vs]))
     power = f32([v["unit_max_power_w"] for v in vs])
     return cell_part, power
 
@@ -169,12 +172,40 @@ class Problem:
         return recs
 
 
+class Space:
+    """Search box in normalized coordinates over the free design variables.
+    fixed: {name: value} held constant. fix_tw: if set, motor thrust is solved so that every design has this
+    thrust-to-weight (motor thrust is then not a search variable)."""
+
+    def __init__(self, name="4d", fixed=None, fix_tw=None):
+        self.name = name
+        self.names, self.lo, self.hi = DS.space(name)
+        self.fixed = {self.names.index(k): v for k, v in (fixed or {}).items()}
+        self.motor = self.names.index("motor_thrust_n")
+        self.fix_tw = fix_tw
+        held = set(self.fixed) | ({self.motor} if fix_tw else set())
+        self.free = [i for i in range(len(self.names)) if i not in held]
+        self.dim = len(self.free)
+
+    def to_x(self, u):
+        x = self.lo + 0.5 * (self.hi - self.lo)
+        x[self.free] = self.lo[self.free] + np.clip(u, 0, 1) * (self.hi - self.lo)[self.free]
+        for i, v in self.fixed.items():
+            x[i] = v
+        if self.fix_tw:
+            x[self.motor] = DS.thrust_for_tw(x, self.fix_tw, self.motor)
+        return x
+
+
+SPACE = Space()
+
+
 def to_x(u):
-    return DS.LO + np.clip(u, 0, 1) * (DS.HI - DS.LO)
+    return SPACE.to_x(u)
 
 
 def optimize_cmaes(prob, w_e, w_c, ref, a, seed):
-    es = cma.CMAEvolutionStrategy([0.5] * 4, 0.3, {"bounds": [0, 1], "popsize": a.pop, "seed": seed + 1,
+    es = cma.CMAEvolutionStrategy([0.5] * SPACE.dim, 0.3, {"bounds": [0, 1], "popsize": a.pop, "seed": seed + 1,
                                                     "maxiter": a.gens, "verbose": -9})
     hist, best = [], None
     while not es.stop():
@@ -190,7 +221,7 @@ def optimize_cmaes(prob, w_e, w_c, ref, a, seed):
 
 def optimize_random(prob, w_e, w_c, ref, a, seed):
     rng = np.random.default_rng(seed)
-    U = rng.random((a.pop * a.gens, 4))
+    U = rng.random((a.pop * a.gens, SPACE.dim))
     recs = prob.score(np.array([to_x(u) for u in U]), w_e, w_c, ref, a.race_laps, a.min_success)
     best, curve = None, []
     for r in recs:
@@ -214,14 +245,29 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-random", action="store_true", help="skip the random-search baseline")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--space", default=None, choices=list(DS.SPACES),
+                    help="design space (default: 'angle' if the policy was trained on an arm-angle cell, else '4d')")
+    ap.add_argument("--fix", action="append", default=[], metavar="NAME=VALUE",
+                    help="hold a design variable constant, e.g. --fix motor_thrust_n=15.3736 (repeatable)")
+    ap.add_argument("--fix-tw", default=None,
+                    help="solve motor thrust so every design has this thrust-to-weight ('baseline' = rank 7's)")
+    ap.add_argument("--tag", default="", help="suffix for the output folder name")
     a = ap.parse_args()
     run = Path(a.run_dir)
-    out = Path(a.out or ROOT / "docs" / "rl_inner_loop" / "codesign" / f"{run.name}_laps{a.race_laps:g}")
+    out = Path(a.out or ROOT / "docs" / "rl_inner_loop" / "codesign" / f"{run.name}_laps{a.race_laps:g}{a.tag}")
     out.mkdir(parents=True, exist_ok=True)
     ck = load_ckpt(run / f"ckpt_{a.ckpt}.pkl")
     env_cfg = E.Config(**{k: v for k, v in ck["env_cfg"].items() if k in E.Config._fields})
+    space_name = a.space or ("angle" if "angle" in str((ck.get("meta") or {}).get("cell", "")) else "4d")
+    a.space = space_name
     base, _ = E.load_cell()
-    cat_x, raw = DS.catalog_x()
+    cat_x, raw = DS.catalog_x(space_name)
+    global SPACE
+    if a.fix_tw is not None:
+        a.fix_tw = DS.vehicle(cat_x[6])["thrust_to_weight"] if a.fix_tw == "baseline" else float(a.fix_tw)
+    SPACE = Space(space_name, {k: float(v) for k, v in (f.split("=") for f in a.fix)}, a.fix_tw)
+    print(f"space {space_name}: free variables {[SPACE.names[i] for i in SPACE.free]}, fixed "
+          f"{ {SPACE.names[i]: v for i, v in SPACE.fixed.items()} }, fixed T/W {a.fix_tw}", flush=True)
     prob = Problem(ck, raw, base, env_cfg, a.scenarios, a.horizon_s, pop=a.pop)
     t0 = time.time()
 
@@ -238,7 +284,9 @@ def main():
           f"${ref['cost_usd']:.2f}, success {base_rec['success_rate']:.2f}  [{time.time() - t0:.0f}s]", flush=True)
 
     results = {"run": str(run), "ckpt": a.ckpt, "args": vars(a), "ref": ref, "catalog": catalog,
-               "design_names": DS.NAMES, "lo": DS.LO.tolist(), "hi": DS.HI.tolist(), "settings": {}}
+               "design_names": SPACE.names, "lo": SPACE.lo.tolist(), "hi": SPACE.hi.tolist(),
+               "space": space_name, "fixed": {SPACE.names[i]: v for i, v in SPACE.fixed.items()}, "fix_tw": a.fix_tw,
+               "settings": {}}
     for name in a.settings.split(","):
         w_e, w_c = SETTINGS[name]
         best, hist = optimize_cmaes(prob, w_e, w_c, ref, a, a.seed)

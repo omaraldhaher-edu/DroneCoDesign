@@ -55,6 +55,8 @@ class Config(NamedTuple):
     axis_range: float = 3.0          # [m] in front of the gate over which the axis term fades in
     rate_w: float = 0.005
     smooth_w: float = 0.01
+    oriented_gates: bool = False     # gate fit/collisions from the frame footprint rotated by the attitude
+                                     # (False = bounding sphere of radius clearance, the teammates' rule)
 
 
 # ----------------------------------------------------------------------------- cell data
@@ -79,6 +81,26 @@ class Cell(NamedTuple):
     features: jax.Array      # (D,F) normalized design descriptor for the policy
     iid_lo: jax.Array        # (6,) mass, thrust, lag, drag, wind_x, wind_y
     iid_hi: jax.Array
+    angle: jax.Array = None  # (D,) arm angle [rad] (pi/4 = symmetric X)
+    prop_r: jax.Array = None  # (D,) propeller radius [m]
+
+
+CORE_HALF = (0.07, 0.035, 0.025)   # core box half extents [m] (drone_model.DroneDesign.core_size)
+PROP_Z = 0.03                      # prop plane height above the frame [m]
+
+
+def design_features(mass, inertia, fmax, arm, clr, drag, angle_deg=None, half_width=None, half_length=None):
+    """Normalized design descriptor seen by the policy (8 entries; 12 in the arm-angle space)."""
+    tw = 4 * fmax / (mass * 9.81)
+    f = [mass / 1.0, tw / 6.0, inertia[:, 0] * 300, inertia[:, 2] * 200, arm / 0.12, clr / 0.2,
+         drag[:, 0] * 100, drag[:, 2] * 60]
+    if angle_deg is not None:
+        f += [inertia[:, 1] * 300, angle_deg / 45.0, half_width / 0.2, half_length / 0.2]
+    return np.stack(f, 1)
+
+
+def obs_dim(cell: "Cell") -> int:
+    return OBS_DIM - 8 + int(cell.features.shape[1])
 
 
 def load_cell(path: Path = CELL_PATH) -> tuple[Cell, dict]:
@@ -93,9 +115,12 @@ def load_cell(path: Path = CELL_PATH) -> tuple[Cell, dict]:
     arm = np.array([d["arm_length_m"] for d in ds])
     drag = np.array([d["fluid"]["drag_quad"] for d in ds])
     clr = np.array([d["clearance_m"] for d in ds])
-    tw = 4 * fmax / (mass * 9.81)
-    features = np.stack([mass / 1.0, tw / 6.0, inertia[:, 0] * 300, inertia[:, 2] * 200,
-                         arm / 0.12, clr / 0.2, drag[:, 0] * 100, drag[:, 2] * 60], 1)
+    prop_r = np.array([d["prop_radius_m"] for d in ds])
+    angled = any("arm_angle_deg" in d for d in ds)
+    angle_deg = np.array([d.get("arm_angle_deg", 45.0) for d in ds])
+    features = design_features(mass, inertia, fmax, arm, clr, drag, *(
+        (angle_deg, np.array([d["half_width_m"] for d in ds]), np.array([d["half_length_m"] for d in ds]))
+        if angled else ()))
     b = raw["iid_bounds"]
     keys = ("mass_scale", "thrust_scale", "motor_lag_scale", "drag_scale", "wind_x_m_s", "wind_y_m_s")
     cell = Cell(
@@ -111,13 +136,14 @@ def load_cell(path: Path = CELL_PATH) -> tuple[Cell, dict]:
         km=jnp.array([d["torque_coeff_m"] for d in ds]), tau=jnp.array([d["motor_time_const_s"] for d in ds]),
         drag=jnp.array(drag), clearance=jnp.array(clr), features=jnp.array(features, dtype=jnp.float32),
         iid_lo=jnp.array([b[k][0] for k in keys]), iid_hi=jnp.array([b[k][1] for k in keys]),
+        angle=jnp.array(np.radians(angle_deg)), prop_r=jnp.array(prop_r),
     )
     return cell, raw
 
 
 def nominal_params(cell: Cell, d):
     return jq.params_from_physical(cell.mass[d], cell.inertia[d], cell.arm[d], cell.fmax[d],
-                                   cell.km[d], cell.tau[d], drag_body=cell.drag[d])
+                                   cell.km[d], cell.tau[d], drag_body=cell.drag[d], arm_angle=cell.angle[d])
 
 
 def plant_params(cell: Cell, d, pert):
@@ -125,7 +151,8 @@ def plant_params(cell: Cell, d, pert):
     return jq.params_from_physical(cell.mass[d] * pert[0], cell.inertia[d] * pert[0], cell.arm[d],
                                    cell.fmax[d], cell.km[d], cell.tau[d] * pert[2],
                                    drag_body=cell.drag[d] * pert[3],
-                                   wind=jnp.array([pert[4], pert[5], 0.0]), thrust_eff=pert[1])
+                                   wind=jnp.array([pert[4], pert[5], 0.0]), thrust_eff=pert[1],
+                                   arm_angle=cell.angle[d])
 
 
 NO_PERT = jnp.array([1.0, 1.0, 1.0, 1.0, 0.0, 0.0])
@@ -229,8 +256,24 @@ def _action_to_command(nominal: jq.QuadParams, a):
     return thrust, rates
 
 
-def _gate_events(cell: Cell, clr, p0, p1, target, inner):
-    """Ordered-gate crossing (GateRaceTracker rule) and geometric collisions for segment p0->p1."""
+def footprint_extents(R, arm, angle, prop_r, axes):
+    """Half extent of the airframe along each world axis in `axes` (K,3), for attitude R (body->world):
+    four prop discs (radius prop_r, in the body xy plane at the motor positions) and the core box."""
+    c, s = jnp.cos(angle), jnp.sin(angle)
+    m = jnp.stack([jnp.stack([c, -s]), jnp.stack([-c, s]), jnp.stack([c, s]), jnp.stack([-c, -s])]) * arm
+    m = jnp.concatenate([m, jnp.full((4, 1), PROP_Z)], 1) @ R.T            # (4,3) motor hubs in world
+    bz = R[:, 2]
+    disc = prop_r * jnp.sqrt(jnp.clip(1.0 - (axes @ bz) ** 2, 0.0, 1.0))  # (K,) projected disc radius
+    props = jnp.max(jnp.abs(m @ axes.T), 0) + disc
+    core = jnp.abs(axes @ R) @ jnp.array(CORE_HALF)
+    return jnp.maximum(props, core)
+
+
+def _gate_events(cell: Cell, clr, p0, p1, target, inner, ext=None):
+    """Ordered-gate crossing (GateRaceTracker rule) and geometric collisions for segment p0->p1.
+    clr: bounding-sphere radius. ext: optional (lateral, vertical, normal) per-gate half extents of the
+    oriented airframe, replacing the sphere for the aperture and frame-ring checks."""
+    c_lat, c_vert, c_n = (clr, clr, clr) if ext is None else ext
     rel0 = p0 - cell.gate_pos
     rel1 = p1 - cell.gate_pos
     a = jnp.sum(rel0 * cell.gate_n, 1)
@@ -240,21 +283,20 @@ def _gate_events(cell: Cell, clr, p0, p1, target, inner):
     off = rel0 + frac[:, None] * (rel1 - rel0)
     lat = jnp.abs(jnp.sum(off * cell.gate_lat, 1))
     vert = jnp.abs(off[:, 2])
-    half = inner / 2 - clr
-    inside = (lat <= half) & (vert <= half)
+    half_lat, half_vert = inner / 2 - c_lat, inner / 2 - c_vert
+    inside = (lat <= half_lat) & (vert <= half_vert)
     passing = crosses & inside
     idx = jnp.arange(N_GATES)
     target_pass = passing[target]
     wrong = jnp.any(passing & (idx != target))
     # Frame ring (bars) as a square annulus expanded by the airframe radius.
-    ring_out = inner / 2 + cell.gate_bar + clr
-    hit_plane = crosses & ~inside & (jnp.maximum(lat, vert) < ring_out)
+    out_lat, out_vert = inner / 2 + cell.gate_bar + c_lat, inner / 2 + cell.gate_bar + c_vert
+    hit_plane = crosses & ~inside & (lat < out_lat) & (vert < out_vert)
     x1 = jnp.abs(b)
     y1 = jnp.abs(jnp.sum(rel1 * cell.gate_lat, 1))
     z1 = jnp.abs(rel1[:, 2])
-    m1 = jnp.maximum(y1, z1)
-    in_slab = x1 < cell.gate_bar / 2 + clr
-    hit_ring = in_slab & (m1 > half) & (m1 < ring_out)
+    in_slab = x1 < cell.gate_bar / 2 + c_n
+    hit_ring = in_slab & ~((y1 <= half_lat) & (z1 <= half_vert)) & (y1 < out_lat) & (z1 < out_vert)
     post_top = cell.gate_pos[:, 2] - inner / 2 - cell.gate_bar
     hit_post = (jnp.sqrt(b**2 + y1**2) < POST_RADIUS + clr) & (p1[2] < post_top + clr)
     collide = jnp.any(hit_plane | hit_ring | hit_post)
@@ -281,7 +323,14 @@ def step(cell: Cell, cfg: Config, s: EnvState, action):
     p0, p1 = s.quad.p, quad.p
     t1 = s.t + CTRL_DT
     clr = cell.clearance[s.design]
-    passed, frac, wrong, collide = _gate_events(cell, clr, p0, p1, s.target, s.gate_inner)
+    ext = None
+    if cfg.oriented_gates:
+        R = jq.quat_to_R(quad.q)
+        d = s.design
+        ext_of = lambda axes: footprint_extents(R, cell.arm[d], cell.angle[d], cell.prop_r[d], axes)
+        ext = (ext_of(cell.gate_lat), ext_of(jnp.tile(jnp.array([0.0, 0.0, 1.0]), (N_GATES, 1))), ext_of(cell.gate_n))
+        clr = cell.arm[d] + cell.prop_r[d]          # posts: horizontal bounding circle
+    passed, frac, wrong, collide = _gate_events(cell, clr, p0, p1, s.target, s.gate_inner, ext)
 
     t_cross = s.t + frac * CTRL_DT
     passes = s.passes + passed.astype(jnp.int32)
