@@ -1,0 +1,790 @@
+{
+ "checkpoint": {
+  "designs_ranks": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "seed": 1,
+  "git": "50297b5",
+  "device": "Tesla T4",
+  "platform": "gpu",
+  "jax": "0.11.1",
+  "argv": {
+   "designs": "all",
+   "no_randomize": false,
+   "total_steps": 600000000.0,
+   "num_envs": 4096,
+   "num_steps": 64,
+   "minibatches": 8,
+   "epochs": 4,
+   "lr": 0.0003,
+   "ent_coef": 0.0,
+   "gamma": 0.995,
+   "hidden": "256,256",
+   "episode_s": 12.0,
+   "random_start_frac": 0.7,
+   "gate_bonus": 5.0,
+   "crash_penalty": 10.0,
+   "time_penalty": 0.01,
+   "wide_gate_frac": 0.5,
+   "hard_gate_start_frac": 0.4,
+   "stall_s": 3.0,
+   "axis_w": 1.0,
+   "seed": 1,
+   "chunk": 10,
+   "eval_every": 5,
+   "init": null,
+   "out": "/content/drive/MyDrive/drone_rl_runs/cond_dr_s1"
+  },
+  "chunk": 225,
+  "update": 2260,
+  "env_steps": 592445440,
+  "wall_s": 1155.5559368133545,
+  "sps": 539731.3034297046,
+  "episodes": 3233,
+  "ep_return": 132.3430250541293,
+  "gates_per_episode": 15.369935044849985,
+  "crash_frac": 0.3770491803278688,
+  "collision_frac": 0.3705536653263223,
+  "wrong_gate_frac": 0.006186204763377668,
+  "ground_frac": 0.0003093102381688834,
+  "timeout_frac": 0.607485307763687,
+  "stall_frac": 0.01546551190844417,
+  "laps": 6267,
+  "lap_time_mean": 2.959640714755864,
+  "approx_kl": 0.00580101553350687,
+  "vf_loss": 4.078304290771484,
+  "log_std": -3.264547824859619,
+  "eval_success": 18,
+  "eval_n": 20,
+  "eval_mean_lap": 2.991764783859253,
+  "eval_passes_mean": 6.5
+ },
+ "rows": [
+  {
+   "rank": 7,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 2.814461058831431,
+   "lap_energy_wh": 1.5463189086418394,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 7,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 2.8314267469527596,
+   "lap_energy_wh": 1.571292822892335,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 7,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 2.7828869276321324,
+   "lap_energy_wh": 1.5265363847666316,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 7,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 2.801279563679594,
+   "lap_energy_wh": 1.507951948171851,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 7,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 2.922572232488896,
+   "lap_energy_wh": 1.6455242376846357,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 7,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 2.8127955119076473,
+   "lap_energy_wh": 1.5571919559714011,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 8,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 2.82587320456454,
+   "lap_energy_wh": 1.55662306328135,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 8,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 2.8346848103806317,
+   "lap_energy_wh": 1.5766814011462948,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 8,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 2.787195633486082,
+   "lap_energy_wh": 1.5393323098379041,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 8,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 2.8446132319809085,
+   "lap_energy_wh": 1.5396921094718163,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 8,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 2.916222565791141,
+   "lap_energy_wh": 1.6317358936430817,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 8,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 2.8160746490292072,
+   "lap_energy_wh": 1.5660358876168183,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 4,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 2.945756091681308,
+   "lap_energy_wh": 1.6418941991528582,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 4,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 2.9588417267080915,
+   "lap_energy_wh": 1.6620196017633226,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 4,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 2.9122187070134546,
+   "lap_energy_wh": 1.6245908648128873,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 4,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 2.9397423747196716,
+   "lap_energy_wh": 1.6389333089999736,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 4,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 3.071457902458329,
+   "lap_energy_wh": 1.7526210311905541,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 4,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 2.940983568966014,
+   "lap_energy_wh": 1.6520469281627062,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 3.1360340198710976,
+   "lap_energy_wh": 1.5114151266604123,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 3.155999509156667,
+   "lap_energy_wh": 1.5366770668086902,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 3.0848200753726216,
+   "lap_energy_wh": 1.493354547601146,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 3.1367156070747884,
+   "lap_energy_wh": 1.4836195344610241,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 3.2300959258307604,
+   "lap_energy_wh": 1.6102175000068533,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 1,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 3.117090949108977,
+   "lap_energy_wh": 1.5218444425178128,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 2,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 3.0401833757267682,
+   "lap_energy_wh": 1.681091765816328,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 2,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 3.056279287099204,
+   "lap_energy_wh": 1.7158793542824053,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 2,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 2.9990903145656853,
+   "lap_energy_wh": 1.6518746173265733,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 2,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 3.104635611620438,
+   "lap_energy_wh": 1.6622393990297393,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 2,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 3.1613703069229766,
+   "lap_energy_wh": 1.8142434976647164,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 2,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 3.039900958353437,
+   "lap_energy_wh": 1.6966203275279799,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 5,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 3.352180429300713,
+   "lap_energy_wh": 1.718148073746891,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 5,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 3.381794749917287,
+   "lap_energy_wh": 1.6926469741168773,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 5,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 3.340151617162394,
+   "lap_energy_wh": 1.6193024949528714,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 5,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 3.367078153662743,
+   "lap_energy_wh": 1.7162453181846598,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 5,
+   "scenario": "holdout-3004",
+   "success": true,
+   "lap_time_s": 3.5174550605468764,
+   "lap_energy_wh": 1.7476250788069165,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 5,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 3.371695202443076,
+   "lap_energy_wh": 1.663733183075923,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 15,
+   "scenario": "nominal",
+   "success": true,
+   "lap_time_s": 3.18065381566472,
+   "lap_energy_wh": 1.6040536970713575,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 15,
+   "scenario": "holdout-3001",
+   "success": true,
+   "lap_time_s": 3.162505690067307,
+   "lap_energy_wh": 1.599048749183177,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 15,
+   "scenario": "holdout-3002",
+   "success": true,
+   "lap_time_s": 3.100919043039072,
+   "lap_energy_wh": 1.6071755553564224,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 15,
+   "scenario": "holdout-3003",
+   "success": true,
+   "lap_time_s": 3.173080017826585,
+   "lap_energy_wh": 1.5692355928643194,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  },
+  {
+   "rank": 15,
+   "scenario": "holdout-3004",
+   "success": false,
+   "lap_time_s": null,
+   "lap_energy_wh": null,
+   "failure": "COLLISION",
+   "gates": []
+  },
+  {
+   "rank": 15,
+   "scenario": "holdout-3005",
+   "success": true,
+   "lap_time_s": 3.15408112917821,
+   "lap_energy_wh": 1.623582168568324,
+   "failure": null,
+   "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ]
+  }
+ ],
+ "seconds": 37.45570349693298
+}

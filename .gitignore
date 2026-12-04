@@ -22,3 +22,8 @@ desktop.ini
 build/
 dist/
 runs/
+
+# RL training outputs (checkpoints, metrics)
+rl/runs/
+drone_rl_code.zip
+rl/VERSION
