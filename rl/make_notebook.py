@@ -36,7 +36,7 @@ import os; os.makedirs(RUNS, exist_ok=True)
     md("""
 ## Get the code
 
-Option A (default): clone the `rl-inner-loop` branch from the public repo. Re-running this cell
+Option A (default): clone the `main` branch from the public repo. Re-running this cell
 pulls the latest commits.
 
 Option B: upload `drone_rl_code.zip` to `MyDrive/` and unzip it. Build the zip locally with
@@ -51,7 +51,7 @@ if SRC == 'A':
         subprocess.run(['git', '-C', 'DroneCoDesign', 'pull', '-q'], check=True)
     else:
         subprocess.run(['rm', '-rf', 'DroneCoDesign'], check=True)
-        subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', 'rl-inner-loop',
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', 'main',
                         'https://github.com/omaraldhaher-edu/DroneCoDesign.git'], check=True)
     print(subprocess.run(['git', '-C', 'DroneCoDesign', 'log', '-1', '--oneline'],
                          capture_output=True, text=True).stdout)

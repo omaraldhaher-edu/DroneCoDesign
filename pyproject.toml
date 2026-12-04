@@ -11,11 +11,15 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
-reports = ["matplotlib>=3.7"]
+reports = ["matplotlib>=3.7", "Pillow>=10"]
+rl = ["jax>=0.4.35", "optax>=0.2", "cma>=4"]
 sim = ["mujoco==4.0.0", "numpy>=1.24", "imageio", "imageio-ffmpeg"]
 
 [tool.setuptools.packages.find]
-include = ["task2drone*", "sim", "sim.codesign_sim*"]
+include = ["task2drone*", "sim", "sim.codesign_sim*", "rl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+rl = ["data/*.json"]

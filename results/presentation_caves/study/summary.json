@@ -1,0 +1,300 @@
+{
+  "format": "task2drone-cave-arm-evolution-v1",
+  "optimizer_seed": 24,
+  "source_runtime": {
+    "time_utc": "2026-12-03T12:49:44.871870+00:00",
+    "code_sha256": "1f0b62f524ec38a51c44582a1f62687667b08ebfa7afe6010d62a70a22c44f9f",
+    "software": {
+      "python": "3.11.5",
+      "system": "Darwin",
+      "machine": "arm64",
+      "mujoco": "4.0.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "fidelity": "mujoco-4.0-native-rays-velocity-odometry-v2",
+  "budget_usd": 1600.0,
+  "spec": {
+    "layout": "shaft",
+    "illumination_lux": 0.01,
+    "seed": 0,
+    "max_time_s": 85.0,
+    "reflectivity": 0.65,
+    "resolution_m": 0.4,
+    "task": "rescue"
+  },
+  "training_seeds": [
+    [
+      0,
+      0
+    ],
+    [
+      11,
+      17
+    ]
+  ],
+  "reserved": [
+    {
+      "layout_seed": 101,
+      "observation_seed": 1017,
+      "success": true,
+      "failure_code": null,
+      "time_s": 38.755000000001374,
+      "energy_wh": 2.6600273182645364,
+      "distance_m": 27.645834600613036,
+      "depth_m": 3.6392244891793104,
+      "contact": null,
+      "target_confirmed": true,
+      "scans": 144,
+      "range_points": 39730,
+      "plans": 8,
+      "diagonal_segments": 10,
+      "certified_segments": 10,
+      "observed_cells": 3658,
+      "initial_unknown_cells": 30702,
+      "mean_compute_latency_s": 0.07300000000000034,
+      "max_estimated_tracking_error_m": 0.005963228046399238,
+      "odometry_error_m": 0.02616702746311513,
+      "events": [
+        {
+          "time_s": 17.085000000000885,
+          "phase": "confirmed_target",
+          "position_m": [
+            12.506760898018502,
+            7.280601704469716,
+            2.3270798397750623
+          ]
+        },
+        {
+          "time_s": 38.755000000001374,
+          "phase": "returned_to_entry",
+          "position_m": [
+            2.151318647602515,
+            5.450365971090445,
+            5.750080377678952
+          ]
+        }
+      ]
+    },
+    {
+      "layout_seed": 102,
+      "observation_seed": 1029,
+      "success": true,
+      "failure_code": null,
+      "time_s": 43.6900000000039,
+      "energy_wh": 2.998145575952589,
+      "distance_m": 31.815460274513562,
+      "depth_m": 3.895376343736821,
+      "contact": null,
+      "target_confirmed": true,
+      "scans": 162,
+      "range_points": 44593,
+      "plans": 8,
+      "diagonal_segments": 11,
+      "certified_segments": 11,
+      "observed_cells": 3704,
+      "initial_unknown_cells": 30702,
+      "mean_compute_latency_s": 0.07300000000000036,
+      "max_estimated_tracking_error_m": 0.0059615036566947315,
+      "odometry_error_m": 0.045178639758870265,
+      "events": [
+        {
+          "time_s": 21.13500000000008,
+          "phase": "confirmed_target",
+          "position_m": [
+            14.373383441288926,
+            7.026370309049578,
+            1.8738876273035616
+          ]
+        },
+        {
+          "time_s": 43.6900000000039,
+          "phase": "returned_to_entry",
+          "position_m": [
+            2.1513106658141132,
+            5.45031900163284,
+            5.750081603878588
+          ]
+        }
+      ]
+    },
+    {
+      "layout_seed": 103,
+      "observation_seed": 1031,
+      "success": true,
+      "failure_code": null,
+      "time_s": 42.64000000000336,
+      "energy_wh": 2.9247398920199816,
+      "distance_m": 31.149260116108724,
+      "depth_m": 3.873454992906441,
+      "contact": null,
+      "target_confirmed": true,
+      "scans": 158,
+      "range_points": 43512,
+      "plans": 8,
+      "diagonal_segments": 10,
+      "certified_segments": 10,
+      "observed_cells": 3577,
+      "initial_unknown_cells": 30702,
+      "mean_compute_latency_s": 0.07300000000000036,
+      "max_estimated_tracking_error_m": 0.005965504525092012,
+      "odometry_error_m": 0.011099502737371475,
+      "events": [
+        {
+          "time_s": 19.245000000000456,
+          "phase": "confirmed_target",
+          "position_m": [
+            13.012295481557912,
+            7.893160795903878,
+            1.8744990903529475
+          ]
+        },
+        {
+          "time_s": 42.64000000000336,
+          "phase": "returned_to_entry",
+          "position_m": [
+            2.155305715444781,
+            5.451108675535258,
+            5.749831342481573
+          ]
+        }
+      ]
+    },
+    {
+      "layout_seed": 104,
+      "observation_seed": 1049,
+      "success": true,
+      "failure_code": null,
+      "time_s": 38.88000000000144,
+      "energy_wh": 2.6681593728833817,
+      "distance_m": 28.67992639796633,
+      "depth_m": 3.3231652618312544,
+      "contact": null,
+      "target_confirmed": true,
+      "scans": 144,
+      "range_points": 39714,
+      "plans": 7,
+      "diagonal_segments": 9,
+      "certified_segments": 9,
+      "observed_cells": 3607,
+      "initial_unknown_cells": 30702,
+      "mean_compute_latency_s": 0.07300000000000034,
+      "max_estimated_tracking_error_m": 0.005962036708622714,
+      "odometry_error_m": 0.022589886486092257,
+      "events": [
+        {
+          "time_s": 18.97500000000051,
+          "phase": "confirmed_target",
+          "position_m": [
+            13.033398680765865,
+            7.880507687820174,
+            2.5761514884434384
+          ]
+        },
+        {
+          "time_s": 38.88000000000144,
+          "phase": "returned_to_entry",
+          "position_m": [
+            2.1513342138106233,
+            5.450333724832555,
+            5.750081754000389
+          ]
+        }
+      ]
+    }
+  ],
+  "arm_bounds_m": [
+    0.105,
+    0.15
+  ],
+  "generations": [
+    {
+      "index": 1,
+      "candidate_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "parent_ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "elite_id": 3,
+      "runner_up_id": 2
+    },
+    {
+      "index": 2,
+      "candidate_ids": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "parent_ids": [
+        3,
+        3,
+        2,
+        3
+      ],
+      "elite_id": 5,
+      "runner_up_id": 3
+    },
+    {
+      "index": 3,
+      "candidate_ids": [
+        5,
+        8,
+        9,
+        10
+      ],
+      "parent_ids": [
+        5,
+        5,
+        3,
+        5
+      ],
+      "elite_id": 5,
+      "runner_up_id": 9
+    },
+    {
+      "index": 4,
+      "candidate_ids": [
+        5,
+        11,
+        12,
+        13
+      ],
+      "parent_ids": [
+        5,
+        5,
+        9,
+        5
+      ],
+      "elite_id": 5,
+      "runner_up_id": 12
+    },
+    {
+      "index": 5,
+      "candidate_ids": [
+        5,
+        14,
+        15,
+        16
+      ],
+      "parent_ids": [
+        5,
+        5,
+        12,
+        5
+      ],
+      "elite_id": 5,
+      "runner_up_id": 15
+    }
+  ],
+  "winner_id": 5,
+  "training_rollouts": 64,
+  "recorded_replays": 16
+}

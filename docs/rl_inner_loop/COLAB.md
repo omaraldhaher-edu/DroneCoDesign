@@ -2,8 +2,8 @@
 
 ## Setup (once per session)
 
-1. Open the notebook in Colab: **File → Open notebook → GitHub**, enter `omaraldhaher-edu/DroneCoDesign`, choose branch `rl-inner-loop`, then pick `notebooks/colab_train.ipynb`.
-   Direct link: <https://colab.research.google.com/github/omaraldhaher-edu/DroneCoDesign/blob/rl-inner-loop/notebooks/colab_train.ipynb>
+1. Open the notebook in Colab: **File → Open notebook → GitHub**, enter `omaraldhaher-edu/DroneCoDesign`, choose branch `main`, then pick `notebooks/colab_train.ipynb`.
+   Direct link: <https://colab.research.google.com/github/omaraldhaher-edu/DroneCoDesign/blob/main/notebooks/colab_train.ipynb>
 2. **Runtime → Change runtime type → T4 GPU**, or L4/A100 if available.
 3. Run the first three cells in order:
    - **Mount Drive.** Approve access. Results go to `MyDrive/drone_rl_runs/`.
