@@ -351,3 +351,23 @@ The references are the fixed baseline flown by the same policy, so the baseline 
 - **MuJoCo validation.** `mujoco_verify` wraps the teammates' evaluator at runtime: motors at the angle, and the same oriented aperture rule. Contacts stay MuJoCo's own. The teammates' code is unchanged.
 - **Policy.** The observation gains pitch inertia, angle, half-width and half-length, so the policy is trained from scratch. Notebook cells `angle_big` (512×512, 5e9 steps, seed 4) and optional `angle_big_s1`.
 - **Data.** `rl/data/cell_angle.json`: 2048 feasible designs over the full angle range, thinning near 30° and 60° where props would overlap. The 4-D code path is unchanged (baseline still 2.512 s; design-model fit errors identical).
+
+### Arm-angle results (Dec 4)
+
+- **Training (Colab, L4).** `angle_big` (seed 4) and `angle_big_s1` (seed 5): 512×512, 5e9 steps, oriented gates. Final in-training eval: 55/64 and 59/64 designs lapping, mean lap about 2.65 s. Configs and metrics are in `results/run_data/angle_big*`.
+- **Generalization (64 unseen 5-D designs, 41 scenarios each).**
+  - `angle_big_s1`: 60/64 reliable;
+  - `angle_big`: 35/64.
+  - Median lap is about 2.65 s for both. The seed gap is large; `cont_big` reached 63/64 in the easier 4-D task.
+- **Co-design.** Both policies, 10 and 20 laps, speed, balanced and efficiency goals: `codesign/angle_big*_laps{10,20}`.
+  - Same pattern as 4-D: speed −8% and −9%, efficiency −48% and −54% energy (10 laps).
+  - CMA-ES beat random search in 18/18 angle-space searches.
+  - Every optimum flew 4/4 in MuJoCo through the angled-frame adapter.
+- **Does the angle break the thrust-to-weight story? No.**
+  - With T/W fixed at the baseline, the free-angle optimum (2.464 and 2.456 s) is no faster than the 45°-fixed optimum (2.460 and 2.469 s). Both are only about 1% faster than the baseline.
+  - The chosen angle swings between 38° and 49° from one policy to the other, so the objective is flat in the angle.
+  - Without the T/W constraint, angle fixed at 45° (2.261 and 2.248 s) is at least as good as angle free (2.293 and 2.258 s). The extra dimension only dilutes the 400-evaluation budget.
+  - All 12 unconstrained optima sit at 41–47°.
+  - R² of lap time on a T/W polynomial, over 3,632 reliable angle-space designs: 0.990. Adding all geometry gives 0.994, and adding (angle−45)² changes nothing. The 4-D figure is 0.992 (3,032 designs). Script: `rl/runs/r2_angle.py` (gitignored), over `cmaes_history` evals.
+- **Decision.** Report it as a finding: on this track the speed goal is a thrust-to-weight problem, and geometry matters through the energy and battery trade-offs. Written up in CODESIGN.md, "Is the speed optimum just lighter and more thrust?".
+  - Making geometry matter for speed would need sim effects we don't model: tighter gates or turns, prop-wash or rotor interference, voltage sag.

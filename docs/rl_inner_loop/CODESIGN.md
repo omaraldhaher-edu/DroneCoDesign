@@ -126,6 +126,57 @@ Across all 32 runs with the four continuous policies:
 
 **MuJoCo:** every co-design winner and reference flew its 4/4 MuJoCo flights, with lap times within 0.04 s of the JAX held-out median.
 
+## Is the speed optimum just "lighter and more thrust"?
+
+The concern is that the speed goal reduces to "less mass, more thrust". We tested it in two design spaces. Both answers agree: **for lap time on this track, yes.**
+
+**4-D space (`cont_big`, 10 laps, baseline 2.474 s held-out).**
+
+| speed search | held-out lap | vs baseline |
+|---|---:|---:|
+| free | 2.232 s | −9.8% |
+| motor fixed at baseline (15.4 N) | 2.346 s | −5.2% (gets there by shedding mass: T/W 7.25) |
+| thrust-to-weight fixed at baseline (6.66) | 2.438 s | −1.5% |
+
+**5-D space with arm angle (30–60°) and attitude-aware gate fit (`angle_big`, `angle_big_s1`).** The angle splits roll and pitch inertia and changes how the frame fits through a gate, which gives the speed goal a geometric trade-off it can use. Same-policy comparisons, 10 laps, held-out lap:
+
+| speed search | angle_big | angle_big_s1 |
+|---|---:|---:|
+| baseline drone | 2.482 s | 2.493 s |
+| free (angle chosen) | 2.293 s (46.0°) | 2.258 s (42.8°) |
+| angle fixed at 45° | 2.261 s | 2.248 s |
+| T/W fixed, angle free | 2.464 s (49.0°) | 2.456 s (38.3°) |
+| T/W fixed, angle 45° | 2.460 s | 2.469 s |
+
+- With thrust-to-weight held, the free angle gains nothing over 45°: the differences are ±0.01 s, and the chosen angle swings from 38° to 49° between policies, which points to a flat objective.
+- Freeing the angle doesn't beat fixing it at 45°. The larger space just spends the same 400-evaluation budget less efficiently.
+- Every unconstrained optimum, for every goal, lands at 41–47°.
+- **Regression over every reliable design CMA-ES evaluated:**
+
+  | designs | n | R², T/W only | R², + all geometry |
+  |---|---:|---:|---:|
+  | 4-D (`cont_big`) | 3,032 | 0.992 | 0.997 |
+  | angle space (both policies) | 3,632 | 0.990 | 0.994 (adding (angle−45)² changes nothing) |
+
+  Residual sd is about 20 ms, against a lap-time spread of about 230 ms.
+
+**Takeaway.** Within this model, the speed goal is a thrust-to-weight problem, and the arm angle doesn't change that. The co-design is non-trivial in the other goals:
+- **energy:** the largest prop on the smallest motor, which follows from momentum theory;
+- **20-lap race:** battery size trades endurance against mass;
+- **balanced:** both at once.
+
+Geometry could start to matter for speed with a tighter track or narrower gates, gate-orientation constraints, prop-wash, or a voltage-sag model. Those are not in the current sim.
+
+**Arm-angle results, full goals.** `codesign/angle_big_laps{10,20}` and `codesign/angle_big_s1_laps{10,20}` contain the full goal set.
+- They reproduce the 4-D findings at 10 laps: speed −8% and −9% lap time, efficiency −48% and −54% energy.
+- CMA-ES beat random search in all 18 angle-space searches.
+- It beat the best catalog design in all 12 unconstrained searches. In the T/W-fixed runs the catalog isn't held to T/W 6.66, so it can be faster.
+- **MuJoCo:** every optimum flew 4/4. The `angle_big` policy crashes the baseline drone in 1 of 4 MuJoCo flights.
+- **Generalization (64 unseen 5-D designs):**
+  - `angle_big_s1`: 60/64 reliable, median lap 2.650 s;
+  - `angle_big`: 35/64 reliable at the same lap time (seed variance, see `codesign/generalization_angle.json`).
+  - The oriented-gate task is harder than the 4-D one: `cont_big` reached 63/64.
+
 ## Caveats
 
 - **Held-out reliability of some optima.** A few optima pass the 95% requirement on the optimizer's 33 scenarios but reach only 37–38/41 (90–93%) on the held-out set. The optimizer slightly overfits its scenario sample. Examples: `cont_big` speed and efficiency at 10 laps, and `cont_long` efficiency. A larger scenario set, or re-checking the top candidates on fresh scenarios, would fix this.
