@@ -1,0 +1,97 @@
+{
+  "experiment_end": {
+    "code_sha256": "e867ca1448d854a52614b7c92f536dc829ffe03f69b33ea65e62dca68b03e946",
+    "software": {
+      "machine": "AMD64",
+      "mujoco": "4.0.0",
+      "numpy": "2.5.5",
+      "python": "3.12.7",
+      "system": "Windows"
+    },
+    "time_utc": "2026-11-27T21:36:24.070011+00:00"
+  },
+  "experiment_start": {
+    "code_sha256": "e867ca1448d854a52614b7c92f536dc829ffe03f69b33ea65e62dca68b03e946",
+    "software": {
+      "machine": "AMD64",
+      "mujoco": "4.0.0",
+      "numpy": "2.5.5",
+      "python": "3.12.7",
+      "system": "Windows"
+    },
+    "time_utc": "2026-11-27T21:34:51.105471+00:00"
+  },
+  "files": {
+    "flights.jsonl": {
+      "bytes": 44900,
+      "sha256": "2c8674aeb1c209f468e87ed6d6d960ba28714dc508ee443f7337397c7fff8734"
+    },
+    "frozen_plans.json": {
+      "bytes": 14722,
+      "sha256": "491f53215bb5a63df5cb8a1683003eabc5634e46b620196886a1cdc19e5306c6"
+    },
+    "physics_checks.json": {
+      "bytes": 5459,
+      "sha256": "f353dad859e3d2f095c27087b76e08eb97169162605fae038ee3754cb45847f2"
+    },
+    "robustness.png": {
+      "bytes": 116505,
+      "sha256": "e8eb0935d34809e4bf2c0794054d1dd7e3c0492f044979162a15c624a98eac46"
+    },
+    "robustness.svg": {
+      "bytes": 87897,
+      "sha256": "9d85b253c75e1f17fd64225e92fdb49999cfc5b6495a811341510857945ca57c"
+    },
+    "scenarios.json": {
+      "bytes": 3181,
+      "sha256": "35eab57314947f808ffcf4277b11898906b5dc14682a41cfa17520becebbb71f"
+    },
+    "summary.json": {
+      "bytes": 13284,
+      "sha256": "172d4e6f9aab3f31bacc54ff5cb22810b95319a3f0084600509efa2dc30db83a"
+    }
+  },
+  "format": "task2drone-frozen-racing-v1",
+  "iid_count": 1,
+  "iid_parameters_uniform_independent": {
+    "drag_scale": [
+      0.7,
+      1.3
+    ],
+    "mass_scale": [
+      0.95,
+      1.05
+    ],
+    "motor_lag_scale": [
+      0.8,
+      1.25
+    ],
+    "thrust_scale": [
+      0.9,
+      1.05
+    ],
+    "wind_x_m_s": [
+      -2.0,
+      2.0
+    ],
+    "wind_y_m_s": [
+      -2.0,
+      2.0
+    ]
+  },
+  "iid_seed": 20261127,
+  "source_files": {
+    "joint_refinement_v1\\winners\\case_0\\best_flight.json": {
+      "bytes": 208501,
+      "sha256": "6f9d39cdea3bb84afc53856e3af2db95ae1ffeba663b3dae842c5ea9a30d95b8"
+    },
+    "joint_tuning_v1\\sweep.json": {
+      "bytes": 56409,
+      "sha256": "3e9c4e7ee2ebb370c100bcfe4056d5e49044b6d981ff2e3084b3fd3f8cb6c713"
+    },
+    "joint_tuning_v1\\trials.jsonl.gz": {
+      "bytes": 1219003,
+      "sha256": "4008c18fec32c48cf3ec8339c326ff22b5593dd1d3aeb0732799189105e7d900"
+    }
+  }
+}

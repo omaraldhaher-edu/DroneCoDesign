@@ -1,0 +1,398 @@
+[
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "STATIC_CONSTRAINT_VIOLATION"
+  ],
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Open",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "STATIC_CONSTRAINT_VIOLATION"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Technical",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2207_1700_hq5543",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2207_1700_hq5543",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2207_1700_hq5543",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "STATIC_CONSTRAINT_VIOLATION"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2207_1700_hq5543",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2207_1700_hq5543",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2207_1700_hq5543",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2207_1900_dal5046",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1050_6s",
+      "frame_id": "estimated_7in"
+    },
+    "STATIC_CONSTRAINT_VIOLATION"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_1300_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_5in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_6in"
+    },
+    "PROPELLER_CLEARANCE"
+  ],
+  [
+    "Restricted + 300 g",
+    {
+      "propulsion_pair_id": "emax_2807_1300_hq743",
+      "battery_id": "tattu_2200_6s",
+      "frame_id": "estimated_7in"
+    },
+    "GATE_CLEARANCE"
+  ]
+]
